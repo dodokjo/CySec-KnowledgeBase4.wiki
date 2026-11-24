@@ -1,5 +1,3 @@
-# Lecture Notes
-
 Collaborative notes from our Cyber Security lectures.
 
 ## Lectures
