@@ -6,7 +6,7 @@ CIA triad
 * Integrity → keeping information correct and unchanged by unauthorised users.
 * Availability → being able to access information when needed.
 
-* Attack surface = all the possible ways someone could attack a system.
+- Attack surface = all the possible ways someone could attack a system.
 
 Important security principles:
 * Least privilege: only give necessary permissions.
@@ -37,4 +37,4 @@ No. A vulnerability can have a high CVSS score, but the actual risk also depends
 Software inventory and updates
 * `winget list`: It lists installed software. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
 * `winget upgrade`: It shows available upgrades. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
-* `system_profiler SPApplicationsDataType`: It lists applications and versions. (OS: macOS, Documentation: man system profiler).
+* `system_profiler SPApplicationsDataType`: It lists applications and versions. (OS: macOS, Documentation: man system_profiler).
