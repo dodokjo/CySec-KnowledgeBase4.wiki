@@ -28,11 +28,11 @@ Is severity the same as risk?
 No. A vulnerability can have a high CVSS score, but the actual risk also depends on the system and its exposure.
 
 ### **Online Resources**
-NVD: searching for CVEs and affected versions. Tags: CVE, vulnerabilities.
-FIRST: understanding CVSS scores. Tags: severity, CVSS.
+[NVD](https://nvd.nist.gov/): searching for CVEs and affected versions. Tags: CVE, vulnerabilities.
+[FIRST](https://www.first.org/cvss/): understanding CVSS scores. Tags: severity, CVSS.
 
 ### **Tools & Commands**
 Software inventory and updates
-winget list: It lists installed software. (OS: Windows, Documentation: WinGet).
-winget upgrade: It shows available upgrades. (OS: Windows, Documentation: WinGet).
-system profiler SPApplicationsDataType: It lists applications and versions. (OS: macOS, Documentation: man system profiler).
+winget list: It lists installed software. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
+winget upgrade: It shows available upgrades. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
+system_profiler SPApplicationsDataType: It lists applications and versions. (OS: macOS, Documentation: man system profiler).
