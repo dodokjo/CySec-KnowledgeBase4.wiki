@@ -5,13 +5,15 @@ CIA triad
 * Confidentiality → keeping information private.
 * Integrity → keeping information correct and unchanged by unauthorised users.
 * Availability → being able to access information when needed.
-Attack surface = all the possible ways someone could attack a system.
+
+* Attack surface = all the possible ways someone could attack a system.
+
 Important security principles:
 * Least privilege: only give necessary permissions.
 * Defence in depth: more than one layer of security.
 * Keep software updated and remove unnecessary services.
-Mirai → default passwords.
-WannaCry → importance of security patches
+* Mirai → default passwords.
+* WannaCry → importance of security patches
 
 lab 1: We worked with software inventory, patch management and vulnerability assessment.
 1. Find installed software and versions.
@@ -28,11 +30,11 @@ Is severity the same as risk?
 No. A vulnerability can have a high CVSS score, but the actual risk also depends on the system and its exposure.
 
 ### **Online Resources**
-[NVD](https://nvd.nist.gov/): searching for CVEs and affected versions. Tags: CVE, vulnerabilities.
-[FIRST](https://www.first.org/cvss/): understanding CVSS scores. Tags: severity, CVSS.
+* [NVD](https://nvd.nist.gov/): searching for CVEs and affected versions. Tags: CVE, vulnerabilities.
+* [FIRST](https://www.first.org/cvss/): understanding CVSS scores. Tags: severity, CVSS.
 
 ### **Tools & Commands**
 Software inventory and updates
-winget list: It lists installed software. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
-winget upgrade: It shows available upgrades. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
-system_profiler SPApplicationsDataType: It lists applications and versions. (OS: macOS, Documentation: man system profiler).
+* `winget list`: It lists installed software. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
+* `winget upgrade`: It shows available upgrades. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
+* `system_profiler SPApplicationsDataType`: It lists applications and versions. (OS: macOS, Documentation: man system profiler).
