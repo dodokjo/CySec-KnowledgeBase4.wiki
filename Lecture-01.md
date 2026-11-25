@@ -6,7 +6,7 @@ CIA triad
 * Integrity → keeping information correct and unchanged by unauthorised users.
 * Availability → being able to access information when needed.
 
-- Attack surface = all the possible ways someone could attack a system.
+Attack surface = all the possible ways someone could attack a system.
 
 Important security principles:
 * Least privilege: only give necessary permissions.
