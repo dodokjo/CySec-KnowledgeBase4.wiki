@@ -63,6 +63,21 @@ Example: Attacker puts a virus named ls in a shared folder. You type ls and the 
 chmod777 trap: granting rwx permissions to everyone to fix a permission denied problem.
 __Principle of least privilege__ -> Always log in as a standard user. Use sudo only when necessary.
 
+## CLI Text Editors
+
+### Nano
+
+Modeless like notepad. With instructions at the bottom, beginner friendly.
+
+### Vim
+
+Standard, modal, extremely fast and installed on 99% of servers.
+
+#### Shebang
+
+#!/bin/bash __shebang__ (on .sh extension files)
+Must be executable (permission: chmod +x file.sh)
+To run: `./file.sh`
 
 ## Components of commands
 
@@ -122,17 +137,17 @@ __Principle of least privilege__ -> Always log in as a standard user. Use sudo o
 
 #### Redirection
 
+- <, >, >>, 2>, tee
 
-
+- `cmd > out.txt` writes stdout to the file and truncates it first.
+__Careful__: `cmd < out.txt > out.txt` always reads an empty file.
+- `cmd >> out.txt` appends instead of overwriting.
+- `cmd 2> err.txt` sends stderr to the file
+- `find . -name '*.conf' 2>/dev/null` keeps the matches and drops the permission errors.
+- `cmd | tee log.txt` writes the file and passes the stream on, so a long run can be watched and saved at the same time.
 
 ## Definitions
-<!-- one or two liner definitions, if needed provide context!
-example:
-### Pipes: 
-- A mechanism that connects the output of
-one program to the input of another.
-- Context: CLI functionality
-use dash (-) (bullet point) for multiple lines of plain text-->
+
 
 ## Tools & Commands
 
