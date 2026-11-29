@@ -148,59 +148,114 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 
 ## Definitions
 
+- CLI (Command Line Interface): A text-based interface for interacting with a computer through commands.
+- GUI (Graphical User Interface): An interface for interacting with a computer.
+- Terminal: An interface through which a user interacts with a shell or other text-based programs.
+- Shell: A command interpreter that processes user input and executes commands.
+- Headless server: A server operating without a local graphical interface, typically administered remotely.
+- Bash: A Unix shell and scripting language commonly used on Linux.
+- Zsh: A Unix shell similar to Bash, offering additional customization and interactive features.
+- PowerShell: An administration shell and scripting language whose pipelines carry .NET objects rather than text.
+- WSL (Windows Subsystem for Linux): A Windows feature enabling Linux environments to run within Windows.
+- REPL (Read-Eval-Print Loop): An interactive environment that evaluates individual expressions and displays their results.
+- Command: An instruction to perform an operation, typically consisting of a command name and optional arguments.
+- Argument: A piece of information supplied to a command.
+- Option (Flag): An argument that modifies the default behaviour of a command.
+- Operand: An argument specifying the data or object a command operates on.
+- Option terminator (--): A standalone argument indicating the end of options for programs supporting this convention.
+- stdin (Standard input): The standard stream through which a program receives input.
+- stdout (Standard output): The standard stream through which a program outputs results.
+- stderr (Standard error): A separate output stream used primarily for errors and diagnostics.
+- Pipe: A mechanism connecting the stdout of one command to the stdin of another.
+- Pipeline: A sequence of commands connected through pipes.
+- Redirection: Changing the source or destination of a program's input or output streams.
+- /dev/null: A special Unix device that discards all data written to it.
+- Shell expansion: Transformation of shell expressions into their resulting values before command execution.
+- Word splitting: Division of unquoted expansion results into separate words.
+- Quoting: Controlling how the shell interprets characters, spaces and expansions.
+- Single quotes: Preserve the literal contents of a string, preventing shell expansion.
+- Double quotes: Allow certain expansions while preventing word splitting and pathname expansion of their results.
+- Wildcard: A special character used to match variable portions of a pattern.
+- Globbing (Pathname expansion): Expansion of wildcard patterns into matching file or directory paths.
+- Regular expression (Regex): A pattern describing a set of strings for text matching and manipulation.
+- Capture group: A portion of a regular expression whose matched text can be referenced separately.
+- Delimiter: A character or sequence of characters separating fields or values.
+- JSON (JavaScript Object Notation): A text-based format for storing and exchanging structured data.
+- Cryptographic hash: A fixed-length digest computed from input data, useful for verifying integrity.
+
+- Script: A file containing instructions intended to be executed by an interpreter.
+- Shebang: A sequence beginning with `#!` specifying a script's interpreter.
+- Exit status: A numeric value indicating the outcome of a command, conventionally 0 for success.
+- Command substitution: Executing a command and substituting its output into another expression.
+- Environment variable: A named value available to a process through its execution environment.
+- PATH: An environment variable specifying directories searched when locating executable commands.
+- Modal editor: A text editor whose input behaviour depends on its current operating mode.
+- Modeless editor: A text editor that does not require switching between distinct editing and command modes.
+
+- Root: The privileged superuser account on Unix-like systems.
+- Principle of least privilege: Granting users and processes only the permissions necessary for their intended tasks.
+- Unquoted variable expansion: Expansion of a variable without quotes, potentially causing unintended word splitting and pathname expansion in Bash.
+- Option injection: Exploiting supplied input that a program interprets as unintended command options.
+- Wildcard injection: Exploiting wildcard expansion through filenames that are interpreted as command options.
+- Path hijacking: Exploiting executable search paths to cause an unintended program to execute instead of the intended one.
+- History file leak: Exposure of sensitive information through commands recorded in shell history.
+- Unsafe remote script execution: Executing remotely obtained code without first verifying its contents or integrity.
+- Excessive permissions: Granting permissions beyond what is necessary, increasing the potential for unauthorized actions.
+- Obfuscation: Altering the representation of code or data to make its contents or purpose harder to recognize.
+- Base64: A reversible encoding scheme representing binary data as text; it is not encryption.
 
 ## Tools & Commands
 
 Context: Bash/Zsh (Linux, macOS, WSL) unless otherwise specified.
 
 **Navigation and file manipulation**
-- `pwd` — Print current working directory.
-- `ls` — List directory contents.
-- `ls -a` — Include hidden files.
-- `ls -l` — Detailed directory listing.
-- `cd directory` — Change directory.
-- `touch file.txt` — Create a file or update its timestamps.
-- `cp source destination` — Copy a file.
-- `mv source destination` — Move or rename a file.
-- `rm file.txt` — Delete a file.
-- `rm -rf directory` — Force recursive deletion.
-- `man command` — Display command manual.
-- `history` — Display command history.
-- `Ctrl+R` — Reverse search through command history.
+- `pwd` - Print current working directory.
+- `ls` - List directory contents.
+- `ls -a` - Include hidden files.
+- `ls -l` - Detailed directory listing.
+- `cd directory` - Change directory.
+- `touch file.txt` - Create a file or update its timestamps.
+- `cp source destination` - Copy a file.
+- `mv source destination` - Move or rename a file.
+- `rm file.txt` - Delete a file.
+- `rm -rf directory` - Force recursive deletion.
+- `man command` - Display command manual.
+- `history` - Display command history.
+- `Ctrl+R` - Reverse search through command history.
 
 **Reading and searching**
-- `cat file.txt` — Output file contents.
-- `less file.txt` — View file contents interactively.
-- `head -n 10 file.txt` — Output first 10 lines.
-- `tail -n 10 file.txt` — Output last 10 lines.
-- `tail -f log.txt` — Follow a file as new lines are written.
-- `command | tee log.txt` — Write output to a file while passing it through stdout.
+- `cat file.txt` - Output file contents.
+- `less file.txt` - View file contents interactively.
+- `head -n 10 file.txt` - Output first 10 lines.
+- `tail -n 10 file.txt` - Output last 10 lines.
+- `tail -f log.txt` - Follow a file as new lines are written.
+- `command | tee log.txt` - Write output to a file while passing it through stdout.
 
 **Scripting and miscellaneous**
-- `chmod +x file.sh` — Make a script executable.
-- `./file.sh` — Execute a script in the current directory.
-- `sudo command` — Execute a command with elevated privileges (normally root).
-- `echo "text"` — Output text followed by a newline.
-- `echo -n "text"` — Output text without a trailing newline.
-- `echo $?` — Print exit status of the previous command.
-- `nano file.txt` — Open file in Nano (modeless text editor).
-- `vim file.txt` — Open file in Vim (modal text editor).
+- `chmod +x file.sh` - Make a script executable.
+- `./file.sh` - Execute a script in the current directory.
+- `sudo command` - Execute a command with elevated privileges (normally root).
+- `echo "text"` - Output text followed by a newline.
+- `echo -n "text"` - Output text without a trailing newline.
+- `echo $?`- Print exit status of the previous command.
+- `nano file.txt` - Open file in Nano (modeless text editor).
+- `vim file.txt` - Open file in Vim (modal text editor).
 
 ### find
 Recursively search a directory tree.
 
-- `find . -name 'file.txt'` — Search by filename.
-- `find . -name '*.tmp' -type f` — Find regular files with the .tmp extension.
-- `find . -maxdepth 2 -name '*.log'` — Limit search depth.
-- `find . -name '*.tmp' -exec rm {} \;` — Execute a command on each matching file.
+- `find . -name 'file.txt'` - Search by filename.
+- `find . -name '*.tmp' -type f` - Find regular files with the .tmp extension.
+- `find . -maxdepth 2 -name '*.log'` - Limit search depth.
+- `find . -name '*.tmp' -exec rm {} \;` - Execute a command on each matching file.
 
 Options and syntax:
 - `-type f` — Regular files.
-- `-type d` — Directories.
-- `-maxdepth N` — Maximum traversal depth.
-- `-exec` — Execute a command on matching results.
-- `{}` — Placeholder for the matching path.
-- `\;` — Terminate the command supplied to -exec.
+- `-type d` - Directories.
+- `-maxdepth N` - Maximum traversal depth.
+- `-exec` - Execute a command on matching results.
+- `{}` - Placeholder for the matching path.
+- `\;` - Terminate the command supplied to -exec.
 
 Run find without -exec first and inspect the results
 before executing destructive commands.
@@ -209,26 +264,26 @@ before executing destructive commands.
 Search for lines matching a pattern.
 
 - `grep 'pattern' file.txt` — Find matching lines.
-- `grep -R 'pattern' .` — Search recursively through a directory.
-- `grep -E 'pattern' file.txt` — Use extended regular expressions.
-- `grep -q 'pattern' file.txt` — Suppress output, return result through exit status.
+- `grep -R 'pattern' .` - Search recursively through a directory.
+- `grep -E 'pattern' file.txt` - Use extended regular expressions.
+- `grep -q 'pattern' file.txt` - Suppress output, return result through exit status.
 
 Uses basic regular expressions by default.
 
 ### tr
 Translate or delete individual characters.
 
-- `tr 'old' 'new'` — Translate characters between sets.
-- `echo "hi" | tr 'a-z' 'A-Z'` — Convert lowercase to uppercase.
+- `tr 'old' 'new'` - Translate characters between sets.
+- `echo "hi" | tr 'a-z' 'A-Z'` - Convert lowercase to uppercase.
 
 Operates on individual characters, not words.
 
 ### sed
 Transform text using pattern matching and substitution.
 
-- `sed 's/find/replace/g' file.txt` — Replace all matches on each line.
-- `sed -E 's/find/replace/g' file.txt` — Use extended regular expressions.
-- `sed 's,find,replace,g' file.txt` — Alternative delimiter, useful when patterns contain slashes.
+- `sed 's/find/replace/g' file.txt` - Replace all matches on each line.
+- `sed -E 's/find/replace/g' file.txt` - Use extended regular expressions.
+- `sed 's,find,replace,g' file.txt` - Alternative delimiter, useful when patterns contain slashes.
 
 Capture group example:
 
@@ -241,9 +296,9 @@ Parentheses capture groups; `\1`, `\2`, etc. reference them.
 ### cut and awk
 Tools for extracting fields from text.
 
-- `cut -d ',' -f1 data.csv` — Extract first comma-separated field.
-- `awk '{print $2}' file.txt` — Extract second whitespace-separated field.
-- `ps aux | awk '{print $2}'` — Extract PID column from process listing.
+- `cut -d ',' -f1 data.csv` - Extract first comma-separated field.
+- `awk '{print $2}' file.txt` - Extract second whitespace-separated field.
+- `ps aux | awk '{print $2}'` - Extract PID column from process listing.
 
 Use cut for consistent delimiters and awk for irregular
 whitespace or more advanced processing.
@@ -253,21 +308,21 @@ awk uses extended regular expressions.
 ### sort
 Sort lines of text.
 
-- `sort file.txt` — Sort lines lexicographically.
-- `sort -n file.txt` — Sort numerically.
-- `sort -nk5` — Sort numerically by the fifth field.
-- `sort -t, -k2 -n data.csv` — Sort numerically by the second comma-separated field.
+- `sort file.txt` - Sort lines lexicographically.
+- `sort -n file.txt` - Sort numerically.
+- `sort -nk5` - Sort numerically by the fifth field.
+- `sort -t, -k2 -n data.csv` - Sort numerically by the second comma-separated field.
 
 Options:
-- `-n` — Numeric sorting.
-- `-k` — Sorting field.
-- `-t` — Field separator.
+- `-n` - Numeric sorting.
+- `-k` - Sorting field.
+- `-t` - Field separator.
 
 ### uniq
 Identify or remove adjacent duplicate lines.
 
-- `uniq file.txt` — Collapse adjacent duplicates.
-- `sort list.txt | uniq -d` — Display repeated lines.
+- `uniq file.txt` - Collapse adjacent duplicates.
+- `sort list.txt | uniq -d` - Display repeated lines.
 
 Only compares adjacent lines, so sort the input first
 when identifying duplicates throughout a file.
@@ -275,37 +330,37 @@ when identifying duplicates throughout a file.
 ### comm
 Compare two sorted files.
 
-- `comm a.txt b.txt` — Output three columns:
+- `comm a.txt b.txt` - Output three columns:
   - Lines unique to a.txt.
   - Lines unique to b.txt.
   - Lines shared by both files.
-- `comm -23 a.txt b.txt` — Output only lines unique to a.txt.
+- `comm -23 a.txt b.txt` - Output only lines unique to a.txt.
 
 Options -1, -2 and -3 suppress their respective columns.
 
 ### jq
 Query and manipulate JSON data.
 
-- `jq . example.json` — Validate and format JSON.
-- `jq '.items[] | {id, name}' example.json` — Extract selected fields from each element.
-- `jq -r '.items[].name' example.json` — Output names as raw strings.
-- `jq '.items[] | select(.status == "failed")' example.json` — Return elements matching a condition.
+- `jq . example.json` - Validate and format JSON.
+- `jq '.items[] | {id, name}' example.json` - Extract selected fields from each element.
+- `jq -r '.items[].name' example.json` - Output names as raw strings.
+- `jq '.items[] | select(.status == "failed")' example.json` - Return elements matching a condition.
 
 Syntax:
 - `.` — Current JSON value.
-- `.items` — Access items field.
-- `.items[]` — Iterate through array elements.
-- `{id, name}` — Construct an object containing selected fields.
+- `.items` - Access items field.
+- `.items[]` - Iterate through array elements.
+- `{id, name}` - Construct an object containing selected fields.
 - `select(condition)` — Filter elements.
 - `-r` — Output strings without JSON quotation marks.
 
 ### sha256sum
 Compute a SHA-256 hash of input data.
 
-- `sha256sum file.txt` — Hash file contents.
-- `echo "hello" | sha256sum` — Hash string including trailing newline.
-- `echo -n "hello" | sha256sum` — Hash string without trailing newline.
-- `cat file.txt | sha256sum` — Hash file contents through stdin.
+- `sha256sum file.txt` - Hash file contents.
+- `echo "hello" | sha256sum` - Hash string including trailing newline.
+- `echo -n "hello" | sha256sum` - Hash string without trailing newline.
+- `cat file.txt | sha256sum` - Hash file contents through stdin.
 
 Hashes depend on exact input bytes, including newlines.
 
@@ -313,25 +368,25 @@ Hashes depend on exact input bytes, including newlines.
 Context: Windows administration and scripting.
 
 **Navigation**
-- `Get-Alias ls` — Identify the cmdlet behind an alias.
-- `Get-ChildItem` — List directory contents.
-- `ls -Force` — Include hidden items.
+- `Get-Alias ls` - Identify the cmdlet behind an alias.
+- `Get-ChildItem` - List directory contents.
+- `ls -Force` - Include hidden items.
 
 **Text and object processing**
-- `"hello".ToUpper()` — Convert to uppercase.
-- `" hi ".Trim()` — Remove surrounding whitespace.
-- `"cat" -replace 'c','b'` — Replace matching text.
-- `Select-Object Name, Id` — Select object properties.
-- `ls | Where-Object Extension -eq ".txt"` — Filter by file extension.
-- `ForEach-Object` — Process individual objects from the pipeline.
+- `"hello".ToUpper()` - Convert to uppercase.
+- `" hi ".Trim()` - Remove surrounding whitespace.
+- `"cat" -replace 'c','b'` - Replace matching text.
+- `Select-Object Name, Id` - Select object properties.
+- `ls | Where-Object Extension -eq ".txt"` - Filter by file extension.
+- `ForEach-Object` - Process individual objects from the pipeline.
 
 **Structured data**
-- `(Import-Csv f.csv).Email` — Extract Email property from CSV data.
-- `ConvertFrom-Json` — Convert JSON to PowerShell objects.
-- `ConvertTo-Json` — Convert PowerShell objects to JSON.
+- `(Import-Csv f.csv).Email` - Extract Email property from CSV data.
+- `ConvertFrom-Json` - Convert JSON to PowerShell objects.
+- `ConvertTo-Json` - Convert PowerShell objects to JSON.
 
 **Scripting**
-- `.\file.ps1` — Execute a PowerShell script.
+- `.\file.ps1` - Execute a PowerShell script.
 
 ## Additional research
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
