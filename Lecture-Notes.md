@@ -4,5 +4,5 @@ Collaborative notes from our Cyber Security lectures.
 
 - [[Lecture 01]]
 - [[Lecture 02]]
-- [[Lecture 03 - CLI]]
+- [[Lecture 03]]
 - [[Lecture 04]]
