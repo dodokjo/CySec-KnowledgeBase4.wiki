@@ -1,5 +1,6 @@
 ### Information: 
 Feel free to use this template, hopefully it'll keep all our notes looking uniform and readable for everyone :)
+(press edit above and copy/paste etc you get it)
 
 # Lecture number and topic
 <!-- for example: Lecture 2: Virtualization-->
