@@ -48,19 +48,25 @@ The fix: rm - "$filename" quoting keeps the value as one arg, prevents a leading
 ### Operational security: History file leaks.
 
 Shells save command history to disk, example: .bash_history
+
 Danger: typing secrets in flags mysql -pSecret123.
+
 Result: password is stored in plain text.
+
 Fix: use interactive prompts or environment vars.
 
 #### Path hijacking:
 
 The `$PATH` variable controls where the shell looks for programs.
+
 Danger: Adding __.__ (current dir) to start of PATH 
+
 Example: Attacker puts a virus named ls in a shared folder. You type ls and the virus runs instead of the real command.
 
 #### Permission laziness:
 
 chmod777 trap: granting rwx permissions to everyone to fix a permission denied problem.
+
 __Principle of least privilege__ -> Always log in as a standard user. Use sudo only when necessary.
 
 ## CLI Text Editors
@@ -73,7 +79,7 @@ Modeless like notepad. With instructions at the bottom, beginner friendly.
 
 Standard, modal, extremely fast and installed on 99% of servers.
 
-#### Shebang
+## Shebang
 
 #!/bin/bash __shebang__ (on .sh extension files)
 Must be executable (permission: chmod +x file.sh)
