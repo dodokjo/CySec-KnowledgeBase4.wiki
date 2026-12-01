@@ -51,12 +51,13 @@ Containers | Share host kernel, isolate applications | Weaker isolation |
 Emulation | Simulates a different hardware architecture | Very slow compared to native execution |
 
 ### VM vs Container
-Virtual Machine | Container
-Has its own guest OS/kernel | Shares host kernel
-More isolated | Less isolated
-Higher resource overhead | Lightweight
-Runs whole operating systems | Primarily isolates applications
-Managed by hypervisor | Example: Docker, Podman
+Virtual Machine | Container |
+| --- | --- |
+Has its own guest OS/kernel | Shares host kernel |
+More isolated | Less isolated |
+Higher resource overhead | Lightweight |
+Runs whole operating systems | Primarily isolates applications |
+Managed by hypervisor | Example: Docker, Podman |
 
 ## Chapter
 <!-- example: Virtualization, topic definition would go here somewhere -->
