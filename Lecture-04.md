@@ -1,4 +1,4 @@
-### Operating Systems
+## Operating Systems
 An operating system (OS) manages hardware, software and system resources. It acts as a bridge between applications and hardware.
 - Kernel Mode (Ring 0): Full access to hardware and memory.
 - User Mode (Ring 3): Restricted access for normal applications.
