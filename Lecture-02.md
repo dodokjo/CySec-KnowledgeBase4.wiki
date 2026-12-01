@@ -33,6 +33,7 @@ Runs as an application on top of an operating system.
 
 ## Definitions
 Term | Meaning
+| --- | --- |
 Host| Physical computer running virtual environments
 Guest / VM | Virtual computer running on the host
 Hypervisor / VMM | Software that creates and manages VMs
