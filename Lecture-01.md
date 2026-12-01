@@ -25,7 +25,7 @@ Important security principles:
 * Common malware mechanisms include worms, which self-replicate across networks, trojans disguised as safe software, and ransomware, which locks data for payment. To maintain access, attackers use persistence techniques to survive reboots and Command and Control (C2) channels to remotely operate infected devices.
 * CIA triad limitations: The CIA triad is a simplified security model that does not cover other important concepts, such as authenticity, accountability and privacy.
 
-### Lab 1: 
+Lab 1: 
 We worked with software inventory, patch management and vulnerability assessment.
 1. Find installed software and versions.
 2. Check available updates.
