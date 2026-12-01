@@ -65,10 +65,10 @@ Software inventory and updates
 * `winget list`: It lists installed software. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
 * `winget upgrade`: It shows available upgrades. (OS: Windows, [WinGet documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/)).
 * `system_profiler SPApplicationsDataType`: It lists applications and versions. (OS: macOS, Documentation: man system_profiler).
-* `brew list --versions`: List installed Homebrew packages and version. (OS: macOS, Documentation: https://brew.sh/).
-* `softwareupdate --list`: Check available macOS updates. (OS: macOS, Documentation: `man softwareupdate`).
-* `brew outdated`: List outdated Homebrew packages. (OS: macOS, Documentation: https://brew.sh/).
-* `brew update`: Refresh Homebrew package information. (OS: macOS, Documentation: https://brew.sh/).
-* `brew upgrade`: Upgrade outdated packages. (OS: macOS, Documentation: https://brew.sh/).
-* `brew cleanup`: Remove old package versions and stale downloads. (OS: macOS, Documentation: https://brew.sh/).
+* `brew list --versions`: List installed Homebrew packages and version. (OS: macOS, Documentation: [Homebrew Manual](https://brew.sh/)).
+* `softwareupdate --list`: Check available macOS updates. (OS: macOS, Documentation: `man softwareupdate`).Homebrew Manual
+* `brew outdated`: List outdated Homebrew packages. (OS: macOS, Documentation: [Homebrew Manual](https://brew.sh/)).
+* `brew update`: Refresh Homebrew package information. (OS: macOS, Documentation: [Homebrew Manual](https://brew.sh/)).
+* `brew upgrade`: Upgrade outdated packages. (OS: macOS, Documentation: [Homebrew Manual](https://brew.sh/)).
+* `brew cleanup`: Remove old package versions and stale downloads. (OS: macOS, Documentation: [Homebrew Manual](https://brew.sh/)).
 
