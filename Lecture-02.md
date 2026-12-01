@@ -42,12 +42,13 @@ Kubernetes | Example of an orchestrator
 
 
 ## Virtualization Methods
-Method | How it works| Main disadvantage
-Full virtualization | Simulates hardware, guest OS unchanged | CPU/RAM overhead
-Hardware-assisted | Uses Intel VT-x or AMD-V | Depends on CPU support
-Paravirtualization | Guest knows it is virtualized and uses hypercalls | Requires modifications or drivers
-Containers | Share host kernel, isolate applications | Weaker isolation
-Emulation | Simulates a different hardware architecture | Very slow compared to native execution
+Method | How it works| Main disadvantage |
+| --- | --- | --- |
+Full virtualization | Simulates hardware, guest OS unchanged | CPU/RAM overhead |
+Hardware-assisted | Uses Intel VT-x or AMD-V | Depends on CPU support |
+Paravirtualization | Guest knows it is virtualized and uses hypercalls | Requires modifications or drivers |
+Containers | Share host kernel, isolate applications | Weaker isolation |
+Emulation | Simulates a different hardware architecture | Very slow compared to native execution |
 
 ### VM vs Container
 Virtual Machine | Container
