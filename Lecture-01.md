@@ -41,6 +41,8 @@ note: Outdated software does not always mean vulnerable software. Check the exac
 * Botnet: A network of compromised devices controlled by an attacker. Example Mirai botnet. It's related to C2, DDoS.
 * Ransomware: Malware that locks or encrypts data and demands payment. Example WannaCry. It's related to Malware, encryption.
 * DDoS: An attack that overwhelms a service with traffic from multiple sources. Example A botnet flooding a website with traffic. It's related to Botnet, availability.
+* Least Privilege: Giving users and programs only the permissions they need to perform their tasks. Example: A regular user cannot install system software. It's related to Access control and authorisation.
+* Defence in Depth: Using multiple layers of security so that if one fails, another can still protect the system. Example: Using a firewall, antivirus and multi-factor authentication. It's related to security controls.
 
 ### **Further Research**
 Is severity the same as risk?
