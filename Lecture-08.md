@@ -199,7 +199,7 @@ __Combines with OAuth__: OAuth delegates access, a passkey proves identity.
 
 What the browser tells you before you send anything yourself.
 
-- __Browser developer tools (f12):
+- __Browser developer tools (f12)__:
     - *Network tab*: see api requests, headers, and parameters hidden from the UI.
     - *Storage tab*: check for sensitive data in LocalStorage or Cookies.
 
