@@ -22,12 +22,12 @@
 
 ### CLI Ecosystems
 
-#### Unix: one shell language, several shells.
+**Unix**: one shell language, several shells.
 
 - Bash: the default on most Linux systems.
 - Zsh: The same language with more to configure; macOS default.
 
-#### Windows
+**Windows**
 
 - PowerShell (PS): Administration shell; its pipe carries .NET objects not text.
 - CMD: legacy and unmaintained, not deprecated.
