@@ -397,7 +397,6 @@ Context: Windows administration and scripting.
 
 ## Additional research
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
-## Further Studies
 
 **How can you prevent wildcard injection attacks?**
 Wildcard injection can happen when filenames are interpreted as command options. Using `--` tells the program to stop interpreting arguments as options and treat the remaining arguments as filenames.
