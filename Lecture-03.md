@@ -153,7 +153,8 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 - `find . -name '*.conf' 2>/dev/null` keeps the matches and drops the permission errors.
 - `cmd | tee log.txt` writes the file and passes the stream on, so a long run can be watched and saved at the same time.
 
-## Lecture 03 – Command Line Interface
+## Terminology Glossary
+
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
