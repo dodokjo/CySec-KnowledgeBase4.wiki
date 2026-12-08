@@ -16,12 +16,12 @@ Gray literature (Technical reports,whitepapers,)
 Mass Media
 
 ## Applications in CySec
-## Red Team
+### Red Team
 Reconnosence phase: Gathering information before touching a server
 Mapping network infrastructure through public DNS networks
 Identifying people
 
-## Blue Team
+### Blue Team
 Monitoring paste sites for leaked credentials
 Tracking threat actors on dark web forums
 Scanning for accidental code leaks
