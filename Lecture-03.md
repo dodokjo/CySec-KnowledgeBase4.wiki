@@ -153,63 +153,41 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 - `find . -name '*.conf' 2>/dev/null` keeps the matches and drops the permission errors.
 - `cmd | tee log.txt` writes the file and passes the stream on, so a long run can be watched and saved at the same time.
 
-## Definitions
+## Lecture 03 – Command Line Interface
 
-- CLI (Command Line Interface): A text-based interface for interacting with a computer through commands.
-- GUI (Graphical User Interface): An interface for interacting with a computer.
-- Terminal: An interface through which a user interacts with a shell or other text-based programs.
-- Shell: A command interpreter that processes user input and executes commands.
-- Headless server: A server operating without a local graphical interface, typically administered remotely.
-- Bash: A Unix shell and scripting language commonly used on Linux.
-- Zsh: A Unix shell similar to Bash, offering additional customization and interactive features.
-- PowerShell: An administration shell and scripting language whose pipelines carry .NET objects rather than text.
-- WSL (Windows Subsystem for Linux): A Windows feature enabling Linux environments to run within Windows.
-- REPL (Read-Eval-Print Loop): An interactive environment that evaluates individual expressions and displays their results.
-- Command: An instruction to perform an operation, typically consisting of a command name and optional arguments.
-- Argument: A piece of information supplied to a command.
-- Option (Flag): An argument that modifies the default behaviour of a command.
-- Operand: An argument specifying the data or object a command operates on.
-- Option terminator (--): A standalone argument indicating the end of options for programs supporting this convention.
-- stdin (Standard input): The standard stream through which a program receives input.
-- stdout (Standard output): The standard stream through which a program outputs results.
-- stderr (Standard error): A separate output stream used primarily for errors and diagnostics.
-- Pipe: A mechanism connecting the stdout of one command to the stdin of another.
-- Pipeline: A sequence of commands connected through pipes.
-- Redirection: Changing the source or destination of a program's input or output streams.
-- /dev/null: A special Unix device that discards all data written to it.
-- Shell expansion: Transformation of shell expressions into their resulting values before command execution.
-- Word splitting: Division of unquoted expansion results into separate words.
-- Quoting: Controlling how the shell interprets characters, spaces and expansions.
-- Single quotes: Preserve the literal contents of a string, preventing shell expansion.
-- Double quotes: Allow certain expansions while preventing word splitting and pathname expansion of their results.
-- Wildcard: A special character used to match variable portions of a pattern.
-- Globbing (Pathname expansion): Expansion of wildcard patterns into matching file or directory paths.
-- Regular expression (Regex): A pattern describing a set of strings for text matching and manipulation.
-- Capture group: A portion of a regular expression whose matched text can be referenced separately.
-- Delimiter: A character or sequence of characters separating fields or values.
-- JSON (JavaScript Object Notation): A text-based format for storing and exchanging structured data.
-- Cryptographic hash: A fixed-length digest computed from input data, useful for verifying integrity.
+| Term | Definition | Context / Example | Related Concepts | Source |
+|---|---|---|---|---|
+| CLI (Command Line Interface) | A text-based interface for interacting with a computer through commands. | Managing files and running programs through a terminal. | GUI, Shell, Terminal | Lecture 03 slides |
+| Shell | A command interpreter that processes user input and executes commands. | Using Bash to navigate directories and process files. | CLI, Bash, Zsh | [The Linux Command Line](https://linuxcommand.org/tlcl.php) |
+| Terminal | An interface through which users interact with a shell or other text-based programs. | Opening a terminal to execute Linux commands. | CLI, Shell | Lecture 03 slides |
+| Unix Philosophy | A design philosophy based on creating small, specialised programs that work together. | Combining several utilities to analyse text files. | Pipe, Pipeline, Automation | [Basics of the Unix Philosophy](http://www.catb.org/~esr/writings/taoup/html/ch01s06.html); Lab 3 |
+| Bash and Zsh | Unix shells used to execute commands and write scripts. | Bash is commonly used on Linux, while Zsh is the default on modern macOS. | Shell, Script, CLI | Lecture 03 slides |
+| PowerShell | A command-line shell and scripting language whose native pipelines carry .NET objects rather than plain text. | Filtering files according to their properties. | Object Stream, Cmdlet, Windows | Lecture 03 slides |
+| WSL (Windows Subsystem for Linux) | A Windows feature that enables Linux environments to run within Windows. | Using Linux command-line utilities on a Windows computer. | Linux, Bash, Windows | Lecture 03 slides; Lab 3 |
+| Command and Arguments | A command specifies an operation, while arguments provide options, operands or other values. | In `ls -a /home`, `ls` is the command, `-a` is an option and `/home` is an operand. | Option, Operand, Shell | [explainshell](https://explainshell.com/) |
+| Option Terminator (--) | A standalone argument indicating the end of options for programs supporting this convention. | Ensuring a filename beginning with a dash is treated as an operand. | Option Injection, Operand, Quoting | Lecture 03 slides |
+| Standard Streams | Standard input (stdin), standard output (stdout) and standard error (stderr) are channels used by programs to receive input and produce results or errors. | Reading text, displaying results and reporting errors separately. | Pipe, Redirection | [The Linux Command Line](https://linuxcommand.org/tlcl.php) |
+| Pipe and Pipeline | A pipe connects the output of one command to the input of another. A pipeline connects multiple commands. | Filtering, sorting and counting entries in a log file. | stdin, stdout, Unix Philosophy | Lecture 03 slides; Lab 3 |
+| Redirection | Changing the source or destination of a program's input or output streams. | Saving command output to a text file. | stdin, stdout, stderr | [The Linux Command Line](https://linuxcommand.org/tlcl.php) |
+| Shell Expansion | Transforming shell expressions into their resulting values before command execution. | Replacing a variable reference with its stored value. | Variable, Globbing, Quoting | Lecture 03 slides |
+| Word Splitting | Dividing unquoted expansion results into separate words in shells such as Bash. | A filename containing spaces being interpreted as multiple arguments. | Shell Expansion, Quoting | Lecture 03 slides |
+| Quoting | Controlling how the shell interprets characters, spaces and expansions. Single quotes preserve literal text, while double quotes allow certain expansions. | Preserving a filename containing spaces as one argument. | Word Splitting, Shell Expansion | [The Linux Command Line](https://linuxcommand.org/tlcl.php) |
+| Wildcard and Globbing | Wildcards are pattern characters, while globbing expands filename patterns into matching paths. | Using `*.txt` to match text files. | Shell Expansion, Wildcard Injection | Lecture 03 slides |
+| Regular Expression (Regex) | A pattern used to describe and match text. | Identifying lines beginning with the word Error. | BRE, ERE, grep, sed | Lecture 03 slides; Lab 3 |
+| JSON (JavaScript Object Notation) | A text-based format used to represent and exchange structured data. | Reading records containing identifiers, names and status values. | Structured Data, jq | [jq Manual](https://jqlang.org/manual/); Lab 3 |
+| Log Analysis | Examining logs to identify relevant events, patterns and problems. | Counting repeated error messages in a log file. | Filtering, Event Correlation, Monitoring | Lab 3 |
+| SHA-256 and Cryptographic Hashing | SHA-256 is a cryptographic hash function that produces a 256-bit digest from input data. | Checking file integrity. Adding a trailing newline changes the input and normally produces a different hash. | Integrity, Hash, Trailing Newline | Lecture 03 slides; Lab 3 |
+| Script and Shebang | A script contains instructions for an interpreter. A shebang specifies which interpreter executes a Unix script. | Using `#!/bin/bash` at the beginning of a Bash script. | Bash, Automation, Interpreter | Lecture 03 slides; Lab 3 |
+| Exit Status | A numeric value indicating the outcome of a command, conventionally zero for success. | Using `echo $?` to check the previous command's status. | Script, Conditional Execution | Lecture 03 slides |
+| Command Substitution | Executing a command and substituting its output into another shell expression. | Using `now=$(date)` to store the current date. | Variable, Shell Expansion, Script | Lecture 03 slides |
+| PATH and Path Hijacking | PATH specifies executable search directories. Path hijacking occurs when an unintended program is executed because of an unsafe search path. | Preventing untrusted directories from taking priority over trusted system directories. | Environment Variable, Executable, Shell | Lecture 03 slides |
+| Unquoted Variable Expansion | Expanding a variable without quotes, potentially causing unintended word splitting and pathname expansion in Bash. | A filename containing spaces being interpreted as multiple arguments. | Quoting, Word Splitting, Option Injection | Lecture 03 slides |
+| Option and Wildcard Injection | Option injection occurs when supplied data is interpreted as unintended command options. Wildcard injection involves filenames produced by wildcard expansion. | Using the option terminator to prevent unintended option interpretation. | Globbing, Option Terminator, Input Validation | Lecture 03 slides |
+| Operational Security and History File Leaks | Operational security protects sensitive operational information. History file leaks occur when sensitive information is exposed through recorded commands. | Avoiding passwords and other secrets in command history. | OPSEC, Confidentiality, Credentials | Lecture 03 slides |
+| Unsafe Remote Script Execution | Executing remotely obtained code without first establishing its trustworthiness. | Reviewing and verifying an installation script before executing it. | Script, Supply Chain Security, Integrity | Lecture 03 slides |
+| Excessive Permissions | Granting permissions beyond those required for a legitimate task. | Giving every user permission to modify an administrative script. | Least Privilege, Root, Access Control | Lecture 03 slides |
+| Obfuscation and Base64 | Obfuscation makes code or data harder to understand. Base64 is a reversible encoding scheme, not encryption, that can be used to obscure readable content. | Encoded script content being harder to inspect manually. | Encoding, Malware Detection | Lecture 03 slides; Lab 3 |
 
-- Script: A file containing instructions intended to be executed by an interpreter.
-- Shebang: A sequence beginning with `#!` specifying a script's interpreter.
-- Exit status: A numeric value indicating the outcome of a command, conventionally 0 for success.
-- Command substitution: Executing a command and substituting its output into another expression.
-- Environment variable: A named value available to a process through its execution environment.
-- PATH: An environment variable specifying directories searched when locating executable commands.
-- Modal editor: A text editor whose input behaviour depends on its current operating mode.
-- Modeless editor: A text editor that does not require switching between distinct editing and command modes.
-
-- Root: The privileged superuser account on Unix-like systems.
-- Principle of least privilege: Granting users and processes only the permissions necessary for their intended tasks.
-- Unquoted variable expansion: Expansion of a variable without quotes, potentially causing unintended word splitting and pathname expansion in Bash.
-- Option injection: Exploiting supplied input that a program interprets as unintended command options.
-- Wildcard injection: Exploiting wildcard expansion through filenames that are interpreted as command options.
-- Path hijacking: Exploiting executable search paths to cause an unintended program to execute instead of the intended one.
-- History file leak: Exposure of sensitive information through commands recorded in shell history.
-- Unsafe remote script execution: Executing remotely obtained code without first verifying its contents or integrity.
-- Excessive permissions: Granting permissions beyond what is necessary, increasing the potential for unauthorized actions.
-- Obfuscation: Altering the representation of code or data to make its contents or purpose harder to recognize.
-- Base64: A reversible encoding scheme representing binary data as text; it is not encryption.
 
 ## Tools & Commands
 
