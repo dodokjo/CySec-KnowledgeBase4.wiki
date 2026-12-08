@@ -213,6 +213,8 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 
 ## Tools & Commands
 
+### Linux
+
 Context: Bash/Zsh (Linux, macOS, WSL) unless otherwise specified.
 
 **Navigation and file manipulation**
