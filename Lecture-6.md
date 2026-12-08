@@ -15,7 +15,7 @@ Government and public records
 Gray literature (Technical reports,whitepapers,)
 Mass Media
 
-# Applications in CySec
+## Applications in CySec
 ## Red Team
 Reconnosence phase: Gathering information before touching a server
 Mapping network infrastructure through public DNS networks
@@ -34,7 +34,7 @@ Scanning for accidental code leaks
 
 
 
-# Advanced search techniques (Dorking)
+## Advanced search techniques (Dorking)
 
 ## Search operators (google)
 *site:linkedin.com "project manager*
@@ -58,7 +58,7 @@ Engines are biased, so cross check with other search engines.
 * Google earth
 
 
-# Certificate Transparency
+## Certificate Transparency
 
 Every CA that is public must publish every certificate it issues, so the logs can be searched without sending any packet to the target
 
@@ -80,7 +80,7 @@ Worth in a report:
 who wrote what and when in a report and with what, and wether it was sanitized before
 
 
-# technology stack fingerpriting
+## technology stack fingerpriting
 What a site already serves tells you what it runs, before anything is tested
 * Response headers: Server, X-powered-by, cookie names
 * HTML: the *generator* meta tag, script and asset paths
