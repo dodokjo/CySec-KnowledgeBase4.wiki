@@ -74,9 +74,6 @@ add as many as you feel is necessary :)-->
 add as many as you feel is necessary :)-->
 
 ## Terminology Glossary
-
-## Lecture 02 – Virtualization
-
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
 | Virtualization | Abstracting physical computing resources to create virtual computing environments. | Running multiple virtual machines on one physical computer. | Hypervisor, VM | [Red Hat](https://www.redhat.com/en/topics/virtualization/what-is-virtualization) |
