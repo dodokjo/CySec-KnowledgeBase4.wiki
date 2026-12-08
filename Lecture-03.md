@@ -247,7 +247,7 @@ Context: Bash/Zsh (Linux, macOS, WSL) unless otherwise specified.
 - `nano file.txt` - Open file in Nano (modeless text editor).
 - `vim file.txt` - Open file in Vim (modal text editor).
 
-### find
+**find**
 Recursively search a directory tree.
 
 - `find . -name 'file.txt'` - Search by filename.
@@ -266,7 +266,7 @@ Options and syntax:
 Run find without -exec first and inspect the results
 before executing destructive commands.
 
-### grep
+**grep**
 Search for lines matching a pattern.
 
 - `grep 'pattern' file.txt` — Find matching lines.
@@ -276,7 +276,7 @@ Search for lines matching a pattern.
 
 Uses basic regular expressions by default.
 
-### tr
+**tr**
 Translate or delete individual characters.
 
 - `tr 'old' 'new'` - Translate characters between sets.
@@ -284,7 +284,7 @@ Translate or delete individual characters.
 
 Operates on individual characters, not words.
 
-### sed
+**sed**
 Transform text using pattern matching and substitution.
 
 - `sed 's/find/replace/g' file.txt` - Replace all matches on each line.
@@ -299,7 +299,7 @@ Converts YYYY-MM-DD to DD.MM.YYYY.
 
 Parentheses capture groups; `\1`, `\2`, etc. reference them.
 
-### cut and awk
+**cut and awk**
 Tools for extracting fields from text.
 
 - `cut -d ',' -f1 data.csv` - Extract first comma-separated field.
@@ -311,7 +311,7 @@ whitespace or more advanced processing.
 
 awk uses extended regular expressions.
 
-### sort
+**sort**
 Sort lines of text.
 
 - `sort file.txt` - Sort lines lexicographically.
@@ -324,7 +324,7 @@ Options:
 - `-k` - Sorting field.
 - `-t` - Field separator.
 
-### uniq
+**uniq**
 Identify or remove adjacent duplicate lines.
 
 - `uniq file.txt` - Collapse adjacent duplicates.
@@ -333,7 +333,7 @@ Identify or remove adjacent duplicate lines.
 Only compares adjacent lines, so sort the input first
 when identifying duplicates throughout a file.
 
-### comm
+**comm**
 Compare two sorted files.
 
 - `comm a.txt b.txt` - Output three columns:
@@ -344,8 +344,7 @@ Compare two sorted files.
 
 Options -1, -2 and -3 suppress their respective columns.
 
-### jq
-Query and manipulate JSON data.
+**jq** Query and manipulate JSON data.
 
 - `jq . example.json` - Validate and format JSON.
 - `jq '.items[] | {id, name}' example.json` - Extract selected fields from each element.
@@ -360,8 +359,7 @@ Syntax:
 - `select(condition)` — Filter elements.
 - `-r` — Output strings without JSON quotation marks.
 
-### sha256sum
-Compute a SHA-256 hash of input data.
+**sha256sum** Compute a SHA-256 hash of input data.
 
 - `sha256sum file.txt` - Hash file contents.
 - `echo "hello" | sha256sum` - Hash string including trailing newline.
