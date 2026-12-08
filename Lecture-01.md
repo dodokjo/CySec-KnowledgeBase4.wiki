@@ -33,7 +33,6 @@ We worked with software inventory, patch management and vulnerability assessment
 
 note: Outdated software does not always mean vulnerable software. Check the exact version first.
 ### **Terminology Glossary**
-## Lecture 01 – Introduction to Cyber Security
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
