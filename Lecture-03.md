@@ -213,64 +213,12 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 
 ## Tools & Commands
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Lecture 3 – Commands Cheat Sheet</title>
-<style>
-  @page { size: A4; margin: 8mm; }
-  * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    font-size: 8pt;
-    line-height: 1.25;
-    color: #111;
-    margin: 0 auto;
-    max-width: 1200px;
-    padding: 8px;
-  }
-  h1 { font-size: 11pt; margin: 0 0 4px; }
-  .os { columns: 3; column-gap: 10px; column-rule: 1px solid #ddd; margin-bottom: 8px; }
-  .os > h2 {
-    column-span: all;
-    font-size: 9.5pt;
-    margin: 6px 0 4px;
-    padding: 2px 4px;
-    background: #222;
-    color: #fff;
-  }
-  section { break-inside: avoid; margin: 0 0 6px; }
-  h3 { font-size: 8.5pt; margin: 0 0 2px; border-bottom: 1px solid #999; }
-  h3 span { font-weight: normal; color: #555; font-size: 7.5pt; }
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  td { padding: 1px 3px; vertical-align: top; border-bottom: 1px solid #eee; }
-  td:first-child { width: 60%; }
-  code {
-    font-family: ui-monospace, Consolas, "DejaVu Sans Mono", monospace;
-    font-size: 7.5pt;
-    background: #f3f3f3;
-    padding: 0 2px;
-    border-radius: 2px;
-    overflow-wrap: anywhere;
-  }
-  tr:nth-child(even) td { background: #fafafa; }
-  @media print {
-    body { padding: 0; max-width: none; }
-    .os > h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-</style>
-</head>
-<body>
+# Lecture 3 – Commands
 
-<h1>Lecture 3 – Commands</h1>
+## Linux (Bash/Zsh)
 
-<div class="os">
-<h2>Linux <span style="font-weight:normal;font-size:7.5pt">(Bash/Zsh)</span></h2>
-
-<section>
-<h3>Files &amp; navigation</h3>
 <table>
+<tr><th colspan="2">Files &amp; navigation</th></tr>
 <tr><td><code>pwd</code></td><td>Current directory</td></tr>
 <tr><td><code>ls -la</code></td><td>List all, detailed</td></tr>
 <tr><td><code>cd dir</code></td><td>Change directory</td></tr>
@@ -281,144 +229,84 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 <tr><td><code>rm -rf dir</code></td><td>Force delete dir</td></tr>
 <tr><td><code>man cmd</code></td><td>Command manual</td></tr>
 <tr><td><code>Ctrl+R</code></td><td>Search history</td></tr>
-</table>
-</section>
 
-<section>
-<h3>Reading</h3>
-<table>
+<tr><th colspan="2">Reading</th></tr>
 <tr><td><code>cat file.txt</code></td><td>Print file</td></tr>
 <tr><td><code>less file.txt</code></td><td>Scroll file</td></tr>
 <tr><td><code>head -n 10 file.txt</code></td><td>First 10 lines</td></tr>
 <tr><td><code>tail -f log.txt</code></td><td>Follow file live</td></tr>
 <tr><td><code>cmd | tee log.txt</code></td><td>Output to file + screen</td></tr>
-</table>
-</section>
 
-<section>
-<h3>Scripting</h3>
-<table>
+<tr><th colspan="2">Scripting</th></tr>
 <tr><td><code>chmod +x file.sh</code></td><td>Make executable</td></tr>
 <tr><td><code>./file.sh</code></td><td>Run script</td></tr>
 <tr><td><code>sudo cmd</code></td><td>Run as root</td></tr>
 <tr><td><code>echo -n "text"</code></td><td>Print, no newline</td></tr>
 <tr><td><code>echo $?</code></td><td>Last exit status</td></tr>
 <tr><td><code>nano</code> / <code>vim file.txt</code></td><td>Edit file</td></tr>
-</table>
-</section>
 
-<section>
-<h3>find <span>– search file tree</span></h3>
-<table>
+<tr><th colspan="2">find – search file tree</th></tr>
 <tr><td><code>find . -name '*.log'</code></td><td>Find by name</td></tr>
 <tr><td><code>find . -name '*.tmp' -type f</code></td><td>Files only (<code>d</code> = dirs)</td></tr>
 <tr><td><code>find . -name '*.tmp' -exec rm {} \;</code></td><td>Run cmd per match</td></tr>
-</table>
-</section>
 
-<section>
-<h3>grep <span>– search lines by pattern</span></h3>
-<table>
+<tr><th colspan="2">grep – search lines by pattern</th></tr>
 <tr><td><code>grep 'pattern' file.txt</code></td><td>Matching lines</td></tr>
 <tr><td><code>grep -R 'pattern' .</code></td><td>Search recursively</td></tr>
 <tr><td><code>grep -E 'a|b' file.txt</code></td><td>Extended regex</td></tr>
-</table>
-</section>
 
-<section>
-<h3>sed <span>– find &amp; replace text</span></h3>
-<table>
+<tr><th colspan="2">sed – find &amp; replace text</th></tr>
 <tr><td><code>sed 's/find/replace/g' file.txt</code></td><td>Replace all</td></tr>
 <tr><td><code>sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/' dates.txt</code></td><td>Capture groups: YYYY-MM-DD → DD.MM.YYYY</td></tr>
-</table>
-</section>
 
-<section>
-<h3>tr <span>– swap characters</span></h3>
-<table>
+<tr><th colspan="2">tr – swap characters</th></tr>
 <tr><td><code>tr 'a-z' 'A-Z'</code></td><td>To uppercase</td></tr>
-</table>
-</section>
 
-<section>
-<h3>cut / awk <span>– extract fields</span></h3>
-<table>
+<tr><th colspan="2">cut / awk – extract fields</th></tr>
 <tr><td><code>cut -d ',' -f1 data.csv</code></td><td>1st "," field</td></tr>
 <tr><td><code>awk '{print $2}' file.txt</code></td><td>2nd whitespace field</td></tr>
-</table>
-</section>
 
-<section>
-<h3>sort / uniq <span>– order &amp; dedupe</span></h3>
-<table>
+<tr><th colspan="2">sort / uniq – order &amp; dedupe</th></tr>
 <tr><td><code>sort file.txt</code></td><td>Sort alphabetically</td></tr>
 <tr><td><code>sort -n file.txt</code></td><td>Sort numerically</td></tr>
 <tr><td><code>sort -t, -k2 -n data.csv</code></td><td>Numeric by 2nd "," field</td></tr>
 <tr><td><code>sort file.txt | uniq</code></td><td>Remove duplicates</td></tr>
 <tr><td><code>sort file.txt | uniq -d</code></td><td>Show duplicates only</td></tr>
-</table>
-</section>
 
-<section>
-<h3>comm <span>– compare sorted files</span></h3>
-<table>
+<tr><th colspan="2">comm – compare sorted files</th></tr>
 <tr><td><code>comm a.txt b.txt</code></td><td>Cols: only a | only b | both</td></tr>
 <tr><td><code>comm -23 a.txt b.txt</code></td><td>Only in a</td></tr>
-</table>
-</section>
 
-<section>
-<h3>jq <span>– query JSON</span></h3>
-<table>
+<tr><th colspan="2">jq – query JSON</th></tr>
 <tr><td><code>jq . file.json</code></td><td>Pretty-print / validate</td></tr>
 <tr><td><code>jq -r '.items[].name' file.json</code></td><td>Field as raw text</td></tr>
 <tr><td><code>jq '.items[] | select(.status == "failed")' file.json</code></td><td>Filter by condition</td></tr>
-</table>
-</section>
 
-<section>
-<h3>sha256sum <span>– hash data</span></h3>
-<table>
+<tr><th colspan="2">sha256sum – hash data</th></tr>
 <tr><td><code>sha256sum file.txt</code></td><td>Hash file</td></tr>
 <tr><td><code>echo -n "hello" | sha256sum</code></td><td>Hash string (no newline)</td></tr>
 </table>
-</section>
-</div>
 
-<div class="os">
-<h2>PowerShell</h2>
+## PowerShell
 
-<section>
-<h3>Navigation</h3>
 <table>
+<tr><th colspan="2">Navigation</th></tr>
 <tr><td><code>ls -Force</code></td><td>List incl. hidden</td></tr>
 <tr><td><code>Get-Alias ls</code></td><td>Cmdlet behind alias</td></tr>
 <tr><td><code>.\file.ps1</code></td><td>Run script</td></tr>
-</table>
-</section>
 
-<section>
-<h3>Pipeline &amp; objects</h3>
-<table>
+<tr><th colspan="2">Pipeline &amp; objects</th></tr>
 <tr><td><code>ls | Where-Object Extension -eq ".txt"</code></td><td>Filter objects</td></tr>
 <tr><td><code>Select-Object Name, Id</code></td><td>Pick properties</td></tr>
 <tr><td><code>ForEach-Object { ... }</code></td><td>Run per object</td></tr>
 <tr><td><code>"cat" -replace 'c','b'</code></td><td>Replace text</td></tr>
-</table>
-</section>
 
-<section>
-<h3>Structured data</h3>
-<table>
+<tr><th colspan="2">Structured data</th></tr>
 <tr><td><code>(Import-Csv f.csv).Email</code></td><td>CSV column</td></tr>
 <tr><td><code>ConvertFrom-Json</code></td><td>JSON → objects</td></tr>
 <tr><td><code>ConvertTo-Json</code></td><td>Objects → JSON</td></tr>
 </table>
-</section>
-</div>
 
-</body>
-</html>
 
 ## Additional research
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
