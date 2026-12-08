@@ -155,13 +155,12 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 
 ## Terminology Glossary
 
-
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
 | CLI (Command Line Interface) | A text-based interface for interacting with a computer through commands. | Managing files and running programs through a terminal. | GUI, Shell, Terminal | Lecture 03 slides |
 | Shell | A command interpreter that processes user input and executes commands. | Using Bash to navigate directories and process files. | CLI, Bash, Zsh | [The Linux Command Line](https://linuxcommand.org/tlcl.php) |
 | Terminal | An interface through which users interact with a shell or other text-based programs. | Opening a terminal to execute Linux commands. | CLI, Shell | Lecture 03 slides |
-| Unix Philosophy | A design philosophy based on creating small, specialised programs that work together. | Combining several utilities to analyse text files. | Pipe, Pipeline, Automation | [Basics of the Unix Philosophy](http://www.catb.org/~esr/writings/taoup/html/ch01s06.html); Lab 3 |
+| Unix Philosophy | A design philosophy based on creating small, specialised programs that work together. | Combining several utilities to analyse text files. | Pipe, Pipeline, Automation | Lecture 03 slides; Lab 3 |
 | Bash and Zsh | Unix shells used to execute commands and write scripts. | Bash is commonly used on Linux, while Zsh is the default on modern macOS. | Shell, Script, CLI | Lecture 03 slides |
 | PowerShell | A command-line shell and scripting language whose native pipelines carry .NET objects rather than plain text. | Filtering files according to their properties. | Object Stream, Cmdlet, Windows | Lecture 03 slides |
 | WSL (Windows Subsystem for Linux) | A Windows feature that enables Linux environments to run within Windows. | Using Linux command-line utilities on a Windows computer. | Linux, Bash, Windows | Lecture 03 slides; Lab 3 |
