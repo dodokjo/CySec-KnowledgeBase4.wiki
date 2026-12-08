@@ -22,7 +22,7 @@
 
 ### CLI Ecosystems
 
-**Unix**: one shell language, several shells.
+**Unix** one shell language, several shells.
 
 - Bash: the default on most Linux systems.
 - Zsh: The same language with more to configure; macOS default.
@@ -35,7 +35,7 @@
 
 ## Vulnerabilities in CLI
 
-**Unquoted variable expansion**.
+**Unquoted variable expansion**
 
 Unquoted expansions undergo word splitting and pathname expansion; their contents are not reparsed as shell syntax. Example: `rm $filename`.
 
@@ -47,7 +47,7 @@ The fix: rm - "$filename" quoting keeps the value as one arg, prevents a leading
 
 ### Operational security: 
 
-**History file leaks**.
+**History file leaks**
 
 Shells save command history to disk, example: .bash_history
 
@@ -57,7 +57,7 @@ Result: password is stored in plain text.
 
 Fix: use interactive prompts or environment vars.
 
-**Path hijacking**:
+**Path hijacking**
 
 The `$PATH` variable controls where the shell looks for programs.
 
@@ -73,9 +73,9 @@ __Principle of least privilege__ -> Always log in as a standard user. Use sudo o
 
 ## CLI Text Editors
 
-**Nano*: Modeless like notepad. With instructions at the bottom, beginner friendly.
+**Nano** Modeless like notepad. With instructions at the bottom, beginner friendly.
 
-**Vim**: Standard, modal, extremely fast and installed on 99% of servers.
+**Vim** Standard, modal, extremely fast and installed on 99% of servers.
 
 ## Components of commands
 
@@ -85,7 +85,8 @@ __Principle of least privilege__ -> Always log in as a standard user. Use sudo o
 Must be executable (permission: chmod +x file.sh)
 To run: `./file.sh`
 
-### The program
+**The program**
+
 - An example: `ls` (list files), however it is actually a program that takes in arguments (options, operands) that allows it to perform its function.
 
 **Option**
