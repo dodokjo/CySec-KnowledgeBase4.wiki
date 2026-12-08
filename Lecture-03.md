@@ -213,100 +213,208 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 
 ## Tools & Commands
 
-# Lecture 3 – Commands
-
 ## Linux (Bash/Zsh)
 
 <table>
-<tr><th colspan="2">Files &amp; navigation</th></tr>
-<tr><td><code>pwd</code></td><td>Current directory</td></tr>
-<tr><td><code>ls -la</code></td><td>List all, detailed</td></tr>
-<tr><td><code>cd dir</code></td><td>Change directory</td></tr>
-<tr><td><code>touch file.txt</code></td><td>Create file</td></tr>
-<tr><td><code>cp src dest</code></td><td>Copy file</td></tr>
-<tr><td><code>mv src dest</code></td><td>Move / rename</td></tr>
-<tr><td><code>rm file.txt</code></td><td>Delete file</td></tr>
-<tr><td><code>rm -rf dir</code></td><td>Force delete dir</td></tr>
-<tr><td><code>man cmd</code></td><td>Command manual</td></tr>
-<tr><td><code>Ctrl+R</code></td><td>Search history</td></tr>
+<tr>
+<th>Files &amp; navigation</th>
+<th>Scripting</th>
+</tr>
+<tr>
+<td>
 
-<tr><th colspan="2">Reading</th></tr>
-<tr><td><code>cat file.txt</code></td><td>Print file</td></tr>
-<tr><td><code>less file.txt</code></td><td>Scroll file</td></tr>
-<tr><td><code>head -n 10 file.txt</code></td><td>First 10 lines</td></tr>
-<tr><td><code>tail -f log.txt</code></td><td>Follow file live</td></tr>
-<tr><td><code>cmd | tee log.txt</code></td><td>Output to file + screen</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `pwd` | Current directory |
+| `ls -la` | List all, detailed |
+| `cd dir` | Change directory |
+| `touch file.txt` | Create file |
+| `cp src dest` | Copy file |
+| `mv src dest` | Move / rename |
+| `rm file.txt` | Delete file |
+| `rm -rf dir` | Force delete dir |
+| `man cmd` | Command manual |
+| `Ctrl+R` | Search history |
 
-<tr><th colspan="2">Scripting</th></tr>
-<tr><td><code>chmod +x file.sh</code></td><td>Make executable</td></tr>
-<tr><td><code>./file.sh</code></td><td>Run script</td></tr>
-<tr><td><code>sudo cmd</code></td><td>Run as root</td></tr>
-<tr><td><code>echo -n "text"</code></td><td>Print, no newline</td></tr>
-<tr><td><code>echo $?</code></td><td>Last exit status</td></tr>
-<tr><td><code>nano</code> / <code>vim file.txt</code></td><td>Edit file</td></tr>
+</td>
+<td>
 
-<tr><th colspan="2">find – search file tree</th></tr>
-<tr><td><code>find . -name '*.log'</code></td><td>Find by name</td></tr>
-<tr><td><code>find . -name '*.tmp' -type f</code></td><td>Files only (<code>d</code> = dirs)</td></tr>
-<tr><td><code>find . -name '*.tmp' -exec rm {} \;</code></td><td>Run cmd per match</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `chmod +x file.sh` | Make executable |
+| `./file.sh` | Run script |
+| `sudo cmd` | Run as root |
+| `echo -n "text"` | Print, no newline |
+| `echo $?` | Last exit status |
+| `nano` / `vim file.txt` | Edit file |
 
-<tr><th colspan="2">grep – search lines by pattern</th></tr>
-<tr><td><code>grep 'pattern' file.txt</code></td><td>Matching lines</td></tr>
-<tr><td><code>grep -R 'pattern' .</code></td><td>Search recursively</td></tr>
-<tr><td><code>grep -E 'a|b' file.txt</code></td><td>Extended regex</td></tr>
+</td>
+</tr>
+<tr>
+<th>Reading</th>
+<th>find – search file tree</th>
+</tr>
+<tr>
+<td>
 
-<tr><th colspan="2">sed – find &amp; replace text</th></tr>
-<tr><td><code>sed 's/find/replace/g' file.txt</code></td><td>Replace all</td></tr>
-<tr><td><code>sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/' dates.txt</code></td><td>Capture groups: YYYY-MM-DD → DD.MM.YYYY</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `cat file.txt` | Print file |
+| `less file.txt` | Scroll file |
+| `head -n 10 file.txt` | First 10 lines |
+| `tail -f log.txt` | Follow file live |
+| `cmd \| tee log.txt` | Output to file + screen |
 
-<tr><th colspan="2">tr – swap characters</th></tr>
-<tr><td><code>tr 'a-z' 'A-Z'</code></td><td>To uppercase</td></tr>
+</td>
+<td>
 
-<tr><th colspan="2">cut / awk – extract fields</th></tr>
-<tr><td><code>cut -d ',' -f1 data.csv</code></td><td>1st "," field</td></tr>
-<tr><td><code>awk '{print $2}' file.txt</code></td><td>2nd whitespace field</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `find . -name '*.log'` | Find by name |
+| `find . -name '*.tmp' -type f` | Files only (`d` = dirs) |
+| `find . -name '*.tmp' -exec rm {} \;` | Run cmd per match |
 
-<tr><th colspan="2">sort / uniq – order &amp; dedupe</th></tr>
-<tr><td><code>sort file.txt</code></td><td>Sort alphabetically</td></tr>
-<tr><td><code>sort -n file.txt</code></td><td>Sort numerically</td></tr>
-<tr><td><code>sort -t, -k2 -n data.csv</code></td><td>Numeric by 2nd "," field</td></tr>
-<tr><td><code>sort file.txt | uniq</code></td><td>Remove duplicates</td></tr>
-<tr><td><code>sort file.txt | uniq -d</code></td><td>Show duplicates only</td></tr>
+</td>
+</tr>
+<tr>
+<th>grep – search lines by pattern</th>
+<th>sed – find &amp; replace text</th>
+</tr>
+<tr>
+<td>
 
-<tr><th colspan="2">comm – compare sorted files</th></tr>
-<tr><td><code>comm a.txt b.txt</code></td><td>Cols: only a | only b | both</td></tr>
-<tr><td><code>comm -23 a.txt b.txt</code></td><td>Only in a</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `grep 'pattern' file.txt` | Matching lines |
+| `grep -R 'pattern' .` | Search recursively |
+| `grep -E 'a\|b' file.txt` | Extended regex |
 
-<tr><th colspan="2">jq – query JSON</th></tr>
-<tr><td><code>jq . file.json</code></td><td>Pretty-print / validate</td></tr>
-<tr><td><code>jq -r '.items[].name' file.json</code></td><td>Field as raw text</td></tr>
-<tr><td><code>jq '.items[] | select(.status == "failed")' file.json</code></td><td>Filter by condition</td></tr>
+</td>
+<td>
 
-<tr><th colspan="2">sha256sum – hash data</th></tr>
-<tr><td><code>sha256sum file.txt</code></td><td>Hash file</td></tr>
-<tr><td><code>echo -n "hello" | sha256sum</code></td><td>Hash string (no newline)</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `sed 's/find/replace/g' file.txt` | Replace all |
+| `sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/' dates.txt` | Capture groups: YYYY-MM-DD → DD.MM.YYYY |
+
+</td>
+</tr>
+<tr>
+<th>tr – swap characters</th>
+<th>cut / awk – extract fields</th>
+</tr>
+<tr>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `tr 'a-z' 'A-Z'` | To uppercase |
+
+</td>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `cut -d ',' -f1 data.csv` | 1st "," field |
+| `awk '{print $2}' file.txt` | 2nd whitespace field |
+
+</td>
+</tr>
+<tr>
+<th>sort / uniq – order &amp; dedupe</th>
+<th>comm – compare sorted files</th>
+</tr>
+<tr>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `sort file.txt` | Sort alphabetically |
+| `sort -n file.txt` | Sort numerically |
+| `sort -t, -k2 -n data.csv` | Numeric by 2nd "," field |
+| `sort file.txt \| uniq` | Remove duplicates |
+| `sort file.txt \| uniq -d` | Show duplicates only |
+
+</td>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `comm a.txt b.txt` | Cols: only a / only b / both |
+| `comm -23 a.txt b.txt` | Only in a |
+
+</td>
+</tr>
+<tr>
+<th>jq – query JSON</th>
+<th>sha256sum – hash data</th>
+</tr>
+<tr>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `jq . file.json` | Pretty-print / validate |
+| `jq -r '.items[].name' file.json` | Field as raw text |
+| `jq '.items[] \| select(.status == "failed")' file.json` | Filter by condition |
+
+</td>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `sha256sum file.txt` | Hash file |
+| `echo -n "hello" \| sha256sum` | Hash string (no newline) |
+
+</td>
+</tr>
 </table>
 
 ## PowerShell
 
 <table>
-<tr><th colspan="2">Navigation</th></tr>
-<tr><td><code>ls -Force</code></td><td>List incl. hidden</td></tr>
-<tr><td><code>Get-Alias ls</code></td><td>Cmdlet behind alias</td></tr>
-<tr><td><code>.\file.ps1</code></td><td>Run script</td></tr>
+<tr>
+<th>Navigation</th>
+<th>Pipeline &amp; objects</th>
+</tr>
+<tr>
+<td>
 
-<tr><th colspan="2">Pipeline &amp; objects</th></tr>
-<tr><td><code>ls | Where-Object Extension -eq ".txt"</code></td><td>Filter objects</td></tr>
-<tr><td><code>Select-Object Name, Id</code></td><td>Pick properties</td></tr>
-<tr><td><code>ForEach-Object { ... }</code></td><td>Run per object</td></tr>
-<tr><td><code>"cat" -replace 'c','b'</code></td><td>Replace text</td></tr>
+| Command | Description |
+| :--- | :--- |
+| `ls -Force` | List incl. hidden |
+| `Get-Alias ls` | Cmdlet behind alias |
+| `.\file.ps1` | Run script |
 
-<tr><th colspan="2">Structured data</th></tr>
-<tr><td><code>(Import-Csv f.csv).Email</code></td><td>CSV column</td></tr>
-<tr><td><code>ConvertFrom-Json</code></td><td>JSON → objects</td></tr>
-<tr><td><code>ConvertTo-Json</code></td><td>Objects → JSON</td></tr>
+</td>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `ls \| Where-Object Extension -eq ".txt"` | Filter objects |
+| `Select-Object Name, Id` | Pick properties |
+| `ForEach-Object { ... }` | Run per object |
+| `"cat" -replace 'c','b'` | Replace text |
+
+</td>
+</tr>
+<tr>
+<th>Structured data</th>
+<th></th>
+</tr>
+<tr>
+<td>
+
+| Command | Description |
+| :--- | :--- |
+| `(Import-Csv f.csv).Email` | CSV column |
+| `ConvertFrom-Json` | JSON → objects |
+| `ConvertTo-Json` | Objects → JSON |
+
+</td>
+<td></td>
+</tr>
 </table>
-
 
 ## Additional research
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
