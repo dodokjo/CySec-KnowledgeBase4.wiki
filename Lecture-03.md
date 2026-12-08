@@ -213,208 +213,223 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 
 ## Tools & Commands
 
-## Linux (Bash/Zsh)
+### Linux
 
-<table>
-<tr>
-<th>Files &amp; navigation</th>
-<th>Scripting</th>
-</tr>
-<tr>
-<td>
+Context: Bash/Zsh (Linux, macOS, WSL) unless otherwise specified.
+
+**Navigation and file manipulation**
 
 | Command | Description |
-| :--- | :--- |
-| `pwd` | Current directory |
-| `ls -la` | List all, detailed |
-| `cd dir` | Change directory |
-| `touch file.txt` | Create file |
-| `cp src dest` | Copy file |
-| `mv src dest` | Move / rename |
-| `rm file.txt` | Delete file |
-| `rm -rf dir` | Force delete dir |
-| `man cmd` | Command manual |
-| `Ctrl+R` | Search history |
+|---------|-------------|
+| `pwd` | Print current working directory. |
+| `ls` | List directory contents. |
+| `ls -a` | Include hidden files. |
+| `ls -l` | Detailed directory listing. |
+| `cd directory` | Change directory. |
+| `touch file.txt` | Create a file or update its timestamps. |
+| `cp source destination` | Copy a file. |
+| `mv source destination` | Move or rename a file. |
+| `rm file.txt` | Delete a file. |
+| `rm -rf directory` | Force recursive deletion. |
+| `man command` | Display command manual. |
+| `history` | Display command history. |
+| `Ctrl+R` | Reverse search through command history. |
 
-</td>
-<td>
-
-| Command | Description |
-| :--- | :--- |
-| `chmod +x file.sh` | Make executable |
-| `./file.sh` | Run script |
-| `sudo cmd` | Run as root |
-| `echo -n "text"` | Print, no newline |
-| `echo $?` | Last exit status |
-| `nano` / `vim file.txt` | Edit file |
-
-</td>
-</tr>
-<tr>
-<th>Reading</th>
-<th>find – search file tree</th>
-</tr>
-<tr>
-<td>
+**Reading and searching**
 
 | Command | Description |
-| :--- | :--- |
-| `cat file.txt` | Print file |
-| `less file.txt` | Scroll file |
-| `head -n 10 file.txt` | First 10 lines |
-| `tail -f log.txt` | Follow file live |
-| `cmd \| tee log.txt` | Output to file + screen |
+|---------|-------------|
+| `cat file.txt` | Output file contents. |
+| `less file.txt` | View file contents interactively. |
+| `head -n 10 file.txt` | Output first 10 lines. |
+| `tail -n 10 file.txt` | Output last 10 lines. |
+| `tail -f log.txt` | Follow a file as new lines are written. |
+| `command \| tee log.txt` | Write output to a file while passing it through stdout. |
 
-</td>
-<td>
-
-| Command | Description |
-| :--- | :--- |
-| `find . -name '*.log'` | Find by name |
-| `find . -name '*.tmp' -type f` | Files only (`d` = dirs) |
-| `find . -name '*.tmp' -exec rm {} \;` | Run cmd per match |
-
-</td>
-</tr>
-<tr>
-<th>grep – search lines by pattern</th>
-<th>sed – find &amp; replace text</th>
-</tr>
-<tr>
-<td>
+**Scripting and miscellaneous**
 
 | Command | Description |
-| :--- | :--- |
-| `grep 'pattern' file.txt` | Matching lines |
-| `grep -R 'pattern' .` | Search recursively |
-| `grep -E 'a\|b' file.txt` | Extended regex |
+|---------|-------------|
+| `chmod +x file.sh` | Make a script executable. |
+| `./file.sh` | Execute a script in the current directory. |
+| `sudo command` | Execute a command with elevated privileges (normally root). |
+| `echo "text"` | Output text followed by a newline. |
+| `echo -n "text"` | Output text without a trailing newline. |
+| `echo $?` | Print exit status of the previous command. |
+| `nano file.txt` | Open file in Nano (modeless text editor). |
+| `vim file.txt` | Open file in Vim (modal text editor). |
 
-</td>
-<td>
+**find**
 
-| Command | Description |
-| :--- | :--- |
-| `sed 's/find/replace/g' file.txt` | Replace all |
-| `sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/' dates.txt` | Capture groups: YYYY-MM-DD → DD.MM.YYYY |
-
-</td>
-</tr>
-<tr>
-<th>tr – swap characters</th>
-<th>cut / awk – extract fields</th>
-</tr>
-<tr>
-<td>
+Recursively search a directory tree.
 
 | Command | Description |
-| :--- | :--- |
-| `tr 'a-z' 'A-Z'` | To uppercase |
+|---------|-------------|
+| `find . -name 'file.txt'` | Search by filename. |
+| `find . -name '*.tmp' -type f` | Find regular files with the .tmp extension. |
+| `find . -maxdepth 2 -name '*.log'` | Limit search depth. |
+| `find . -name '*.tmp' -exec rm {} \;` | Execute a command on each matching file. |
 
-</td>
-<td>
+| Option | Meaning |
+|--------|---------|
+| `-type f` | Regular files. |
+| `-type d` | Directories. |
+| `-maxdepth N` | Maximum traversal depth. |
+| `-exec` | Execute a command on matching results. |
+| `{}` | Placeholder for the matching path. |
+| `\;` | Terminate the command supplied to -exec. |
 
-| Command | Description |
-| :--- | :--- |
-| `cut -d ',' -f1 data.csv` | 1st "," field |
-| `awk '{print $2}' file.txt` | 2nd whitespace field |
+Run find without -exec first and inspect the results before executing destructive commands.
 
-</td>
-</tr>
-<tr>
-<th>sort / uniq – order &amp; dedupe</th>
-<th>comm – compare sorted files</th>
-</tr>
-<tr>
-<td>
+**grep**
 
-| Command | Description |
-| :--- | :--- |
-| `sort file.txt` | Sort alphabetically |
-| `sort -n file.txt` | Sort numerically |
-| `sort -t, -k2 -n data.csv` | Numeric by 2nd "," field |
-| `sort file.txt \| uniq` | Remove duplicates |
-| `sort file.txt \| uniq -d` | Show duplicates only |
-
-</td>
-<td>
+Search for lines matching a pattern. Uses basic regular expressions by default.
 
 | Command | Description |
-| :--- | :--- |
-| `comm a.txt b.txt` | Cols: only a / only b / both |
-| `comm -23 a.txt b.txt` | Only in a |
+|---------|-------------|
+| `grep 'pattern' file.txt` | Find matching lines. |
+| `grep -R 'pattern' .` | Search recursively through a directory. |
+| `grep -E 'pattern' file.txt` | Use extended regular expressions. |
+| `grep -q 'pattern' file.txt` | Suppress output, return result through exit status. |
 
-</td>
-</tr>
-<tr>
-<th>jq – query JSON</th>
-<th>sha256sum – hash data</th>
-</tr>
-<tr>
-<td>
+**tr**
+
+Translate or delete individual characters. Operates on individual characters, not words.
 
 | Command | Description |
-| :--- | :--- |
-| `jq . file.json` | Pretty-print / validate |
-| `jq -r '.items[].name' file.json` | Field as raw text |
-| `jq '.items[] \| select(.status == "failed")' file.json` | Filter by condition |
+|---------|-------------|
+| `tr 'old' 'new'` | Translate characters between sets. |
+| `echo "hi" \| tr 'a-z' 'A-Z'` | Convert lowercase to uppercase. |
 
-</td>
-<td>
+**sed**
 
-| Command | Description |
-| :--- | :--- |
-| `sha256sum file.txt` | Hash file |
-| `echo -n "hello" \| sha256sum` | Hash string (no newline) |
-
-</td>
-</tr>
-</table>
-
-## PowerShell
-
-<table>
-<tr>
-<th>Navigation</th>
-<th>Pipeline &amp; objects</th>
-</tr>
-<tr>
-<td>
+Transform text using pattern matching and substitution.
 
 | Command | Description |
-| :--- | :--- |
-| `ls -Force` | List incl. hidden |
-| `Get-Alias ls` | Cmdlet behind alias |
-| `.\file.ps1` | Run script |
+|---------|-------------|
+| `sed 's/find/replace/g' file.txt` | Replace all matches on each line. |
+| `sed -E 's/find/replace/g' file.txt` | Use extended regular expressions. |
+| `sed 's,find,replace,g' file.txt` | Alternative delimiter, useful when patterns contain slashes. |
+| `sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/' dates.txt` | Convert YYYY-MM-DD to DD.MM.YYYY. |
 
-</td>
-<td>
+Parentheses capture groups; `\1`, `\2`, etc. reference them.
 
-| Command | Description |
-| :--- | :--- |
-| `ls \| Where-Object Extension -eq ".txt"` | Filter objects |
-| `Select-Object Name, Id` | Pick properties |
-| `ForEach-Object { ... }` | Run per object |
-| `"cat" -replace 'c','b'` | Replace text |
+**cut and awk**
 
-</td>
-</tr>
-<tr>
-<th>Structured data</th>
-<th></th>
-</tr>
-<tr>
-<td>
+Tools for extracting fields from text. awk uses extended regular expressions.
 
 | Command | Description |
-| :--- | :--- |
-| `(Import-Csv f.csv).Email` | CSV column |
-| `ConvertFrom-Json` | JSON → objects |
-| `ConvertTo-Json` | Objects → JSON |
+|---------|-------------|
+| `cut -d ',' -f1 data.csv` | Extract first comma-separated field. |
+| `awk '{print $2}' file.txt` | Extract second whitespace-separated field. |
+| `ps aux \| awk '{print $2}'` | Extract PID column from process listing. |
 
-</td>
-<td></td>
-</tr>
-</table>
+Use cut for consistent delimiters and awk for irregular whitespace or more advanced processing.
+
+**sort**
+
+Sort lines of text.
+
+| Command | Description |
+|---------|-------------|
+| `sort file.txt` | Sort lines lexicographically. |
+| `sort -n file.txt` | Sort numerically. |
+| `sort -nk5` | Sort numerically by the fifth field. |
+| `sort -t, -k2 -n data.csv` | Sort numerically by the second comma-separated field. |
+
+| Option | Meaning |
+|--------|---------|
+| `-n` | Numeric sorting. |
+| `-k` | Sorting field. |
+| `-t` | Field separator. |
+
+**uniq**
+
+Identify or remove adjacent duplicate lines.
+
+| Command | Description |
+|---------|-------------|
+| `uniq file.txt` | Collapse adjacent duplicates. |
+| `sort list.txt \| uniq -d` | Display repeated lines. |
+
+Only compares adjacent lines, so sort the input first when identifying duplicates throughout a file.
+
+**comm**
+
+Compare two sorted files. Options -1, -2 and -3 suppress their respective columns.
+
+| Command | Description |
+|---------|-------------|
+| `comm a.txt b.txt` | Output three columns: lines unique to a.txt, lines unique to b.txt, lines shared by both files. |
+| `comm -23 a.txt b.txt` | Output only lines unique to a.txt. |
+
+**jq**
+
+Query and manipulate JSON data.
+
+| Command | Description |
+|---------|-------------|
+| `jq . example.json` | Validate and format JSON. |
+| `jq '.items[] \| {id, name}' example.json` | Extract selected fields from each element. |
+| `jq -r '.items[].name' example.json` | Output names as raw strings. |
+| `jq '.items[] \| select(.status == "failed")' example.json` | Return elements matching a condition. |
+
+| Syntax | Meaning |
+|--------|---------|
+| `.` | Current JSON value. |
+| `.items` | Access items field. |
+| `.items[]` | Iterate through array elements. |
+| `{id, name}` | Construct an object containing selected fields. |
+| `select(condition)` | Filter elements. |
+| `-r` | Output strings without JSON quotation marks. |
+
+**sha256sum**
+
+Compute a SHA-256 hash of input data. Hashes depend on exact input bytes, including newlines.
+
+| Command | Description |
+|---------|-------------|
+| `sha256sum file.txt` | Hash file contents. |
+| `echo "hello" \| sha256sum` | Hash string including trailing newline. |
+| `echo -n "hello" \| sha256sum` | Hash string without trailing newline. |
+| `cat file.txt \| sha256sum` | Hash file contents through stdin. |
+
+### PowerShell
+
+Context: Windows administration and scripting.
+
+**Navigation**
+
+| Command | Description |
+|---------|-------------|
+| `Get-Alias ls` | Identify the cmdlet behind an alias. |
+| `Get-ChildItem` | List directory contents. |
+| `ls -Force` | Include hidden items. |
+
+**Text and object processing**
+
+| Command | Description |
+|---------|-------------|
+| `"hello".ToUpper()` | Convert to uppercase. |
+| `" hi ".Trim()` | Remove surrounding whitespace. |
+| `"cat" -replace 'c','b'` | Replace matching text. |
+| `Select-Object Name, Id` | Select object properties. |
+| `ls \| Where-Object Extension -eq ".txt"` | Filter by file extension. |
+| `ForEach-Object` | Process individual objects from the pipeline. |
+
+**Structured data**
+
+| Command | Description |
+|---------|-------------|
+| `(Import-Csv f.csv).Email` | Extract Email property from CSV data. |
+| `ConvertFrom-Json` | Convert JSON to PowerShell objects. |
+| `ConvertTo-Json` | Convert PowerShell objects to JSON. |
+
+**Scripting**
+
+| Command | Description |
+|---------|-------------|
+| `.\file.ps1` | Execute a PowerShell script. |
 
 ## Additional research
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
