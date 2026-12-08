@@ -120,4 +120,3 @@
 | Excessive Permissions | Granting permissions beyond those required for a legitimate task. | Giving every user permission to modify an administrative script. | Least Privilege, Root, Access Control | Lecture 03 slides |
 | Obfuscation and Base64 | Obfuscation makes code or data harder to understand. Base64 is a reversible encoding scheme, not encryption, that can be used to obscure readable content. | Encoded script content being harder to inspect manually. | Encoding, Malware Detection | Lecture 03 slides; Lab 3 |
 
-
