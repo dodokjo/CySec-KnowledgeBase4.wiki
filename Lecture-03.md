@@ -6,7 +6,7 @@
 - The importance of understanding how the shell interprets user input and how poor usage and/or syntax can expose the system to attackers.
 - Excessive permissions and the principle of least privilege.
 
-## Why use the command line?
+### Why use the command line?
 
 - Individual commands piped | together solve problems no single program was designed for, with more combinations solving increasingly complex problems. "Programming but fast".
 - A GUI will not show you every single option, it's dependent on the developer to hand them to you, the CLI however leaves everything accessible with scripting included.
@@ -20,14 +20,14 @@
 - 80's to 90's: GUI origins and the desktop, Windows 95 the first to hide the command prompt.
 - 2000's: big comeback for the CLI with internet servers being mainly accessible via a shell and not a GUI.
 
-## CLI Ecosystems
+### CLI Ecosystems
 
-### Unix: one shell language, several shells.
+#### Unix: one shell language, several shells.
 
 - Bash: the default on most Linux systems.
 - Zsh: The same language with more to configure; macOS default.
 
-### Windows
+#### Windows
 
 - PowerShell (PS): Administration shell; its pipe carries .NET objects not text.
 - CMD: legacy and unmaintained, not deprecated.
@@ -35,7 +35,7 @@
 
 ## Vulnerabilities in CLI
 
-### Unquoted variable expansion.
+**Unquoted variable expansion**.
 
 Unquoted expansions undergo word splitting and pathname expansion; their contents are not reparsed as shell syntax. Example: `rm $filename`.
 
@@ -45,7 +45,9 @@ This results in spaces splitting the expansion into multiple args, rm interprets
 
 The fix: rm - "$filename" quoting keeps the value as one arg, prevents a leading dash from being treated as an option.
 
-### Operational security: History file leaks.
+### Operational security: 
+
+**History file leaks**.
 
 Shells save command history to disk, example: .bash_history
 
@@ -55,7 +57,7 @@ Result: password is stored in plain text.
 
 Fix: use interactive prompts or environment vars.
 
-#### Path hijacking:
+**Path hijacking**:
 
 The `$PATH` variable controls where the shell looks for programs.
 
@@ -63,7 +65,7 @@ Danger: Adding __.__ (current dir) to start of PATH
 
 Example: Attacker puts a virus named ls in a shared folder. You type ls and the virus runs instead of the real command.
 
-#### Permission laziness:
+**Permission laziness**:
 
 chmod777 trap: granting rwx permissions to everyone to fix a permission denied problem.
 
@@ -71,40 +73,36 @@ __Principle of least privilege__ -> Always log in as a standard user. Use sudo o
 
 ## CLI Text Editors
 
-### Nano
+**Nano*: Modeless like notepad. With instructions at the bottom, beginner friendly.
 
-Modeless like notepad. With instructions at the bottom, beginner friendly.
+**Vim**: Standard, modal, extremely fast and installed on 99% of servers.
 
-### Vim
+## Components of commands
 
-Standard, modal, extremely fast and installed on 99% of servers.
-
-## Shebang
+**Shebang**
 
 #!/bin/bash __shebang__ (on .sh extension files)
 Must be executable (permission: chmod +x file.sh)
 To run: `./file.sh`
 
-## Components of commands
-
 ### The program
 - An example: `ls` (list files), however it is actually a program that takes in arguments (options, operands) that allows it to perform its function.
 
-#### Option
+**Option**
 
 - `ls -a /home`
 - -a = option, /home = operand. These are arguments passed to the ls program.
 - the dash (-) signifies the option (flag), it modifies the default behaviour of a program. `ls` lists files, `ls -a` lists hidden files.
 - Options can take arguments! Example: `head -n 10 file.txt` here -n is taken in by the head program to specify a number of lines, the value 10 is the number of lines and finally the file operated on.
 
-#### Operand
+**Operand**
 
 - Arguments are pieces of information supplied to a command.
 - Example: `cp file.txt backup.txt`
 - Program: cp, arg1: file.txt, arg2: backup.txt
 - The program knows: the 1st operand is the source, the 2nd is the destination.
 
-#### Pipe
+**Pipe**
 
 - command1 | command2 -> stdout of cmd1 becomes stdin of cmd2!
 - example: `ls -l | sort -nk5 | tail -n3`
@@ -114,7 +112,7 @@ To run: `./file.sh`
 4. pipe2 passes sorted list to `tail`
 5. tail discards everything but the 3 final lines.
 
-#### Quotes
+**Quotes**
 
 - Bash for example, uses unquoted spaces to separate words in a cmd.
 - Quotes control how the shell interprets input
@@ -125,14 +123,16 @@ To run: `./file.sh`
 - __Double quotes__ = allow variable expansion but preserve resulting value as one arg.
 - __Single quotes__ = treat the contents literally `echo '$name' -> prints literally $name.
 
-#### Wildcard
+**Wildcard**
+
 - Asterisk * Wildcard 
 - Example: `find . -name *.txt`
 - Suppose a directory contains a.txt, b.txt, a subdirectory contains c.txt
 - Unquoted: `find . -name *.txt` -> Bash expands wildcard, may return an error.
 - Quoted: `find . -name '*.txt'` -> Bash preserves pattern, find interprets the pattern and searches *recursively*.
 
-#### Dash in a command
+**Dash in a command**
+
 - the dash (-) signifies the option (flag), it modifies the default behaviour of a program. `ls` lists files, `ls -a` lists hidden files.
 - the double dash (--) signifies LONG options `-a` = `--all`
 - The program interprets the dash, not the shell! Bash passes the option to the program, and the program determines the meaning. This means similar options can return different behaviours for different programs.
@@ -141,7 +141,7 @@ To run: `./file.sh`
 - Everything after -- is treated as an operand, rather than an option, for programs that support the convention.
 - `ls -a` -> interpreted as an option, `ls -- -a` -> interpreted as a filename, quotes would not solve this issue, Bash removes the quotes before it's passed as an argument to ls. In other words, double dash tells the receiving program to stop interpreting options.
 
-#### Redirection
+**Redirection**
 
 - <, >, >>, 2>, tee
 
