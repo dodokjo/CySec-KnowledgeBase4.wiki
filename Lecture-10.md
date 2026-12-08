@@ -52,13 +52,14 @@ numbers and split them into parts with \x.
 - In real-world attackers can combine this technique with ROP (Return-oriented programming) to gain code execution
 
 ## Tools & Commands
-- Objdump - lets you examine assembly code of given bianry, common usage "objdump -d ./program"
-- ROPGadget - lets you extract all 'ret' gadgets from the program, common usage "ROPGadget -binary ./program", useful for the lab.
-- Pwntools - Python library we will use for some example exploits, comes with a lot of functions that make life easier.
-- Checksec - allows us to check what protections binary is using, common usage "checksec file ./program"
 
-### Debugging
-- GDB (GNU Debugger)
+| Tool | Command | Purpose |
+|---|---|---|
+| Objdump | `objdump -d ./program` | Examine the assembly code of a given binary. |
+| ROPGadget | `ROPGadget --binary ./program` | Extract all `ret` gadgets from the program (useful for the lab). |
+| Pwntools | `from pwn import *` | Python library for writing exploits; handles address conversion, sending payloads, reading output. |
+| Checksec | `checksec --file=./program` | Check what protections the binary uses (NX, PIE, canary, RELRO). |
+| GDB | `gdb ./program` | GNU Debugger — step through the program and inspect the stack/crashes. |
 
 ## Additional research
 
