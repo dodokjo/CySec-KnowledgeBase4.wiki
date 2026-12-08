@@ -45,7 +45,7 @@ This results in spaces splitting the expansion into multiple args, rm interprets
 
 The fix: rm - "$filename" quoting keeps the value as one arg, prevents a leading dash from being treated as an option.
 
-### Operational security: 
+**Operational security**
 
 **History file leaks**
 
