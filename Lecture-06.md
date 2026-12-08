@@ -113,6 +113,25 @@ Copy/Paste disicpline: dont paste stuff thats personal
 
 
 
+# Definitions
+
+**Open source Intelligence - OSINT**
+
+The practice of collecting, analyzing and deciding on information that is publicly available
+Does NOT Involve hacking or spyware, relies entierly on public data
+
+**Operational security - OPSEC** 
+The process of protecting individual pieces of data that could be grouped together to give away critical information(identity and location ex)
+
+# Tools and Commands
+* find accounts by username or email: Sherlock, epieos
+* Reverse Image Search: Yandex images, google lens, TinEye
+* Image metadata(EXIF): camera model, time, date, GPS coordinates
+* Whois: domain registration
+* DNSDumpster: finds (hidden) subdomains
+* The Wayback Machine: deleted or older versions of pages
+* Google earth
+
 
 
 # Summary
