@@ -73,6 +73,23 @@ Example: 755
 * Cron: Automatically runs scheduled tasks.
 Incorrectly configured SUID, sudo and cron permissions can create security vulnerabilities
 
+
+### DAC vs MAC
+
+| Feature | DAC | MAC |
+|---|---|---|
+| Full name | Discretionary Access Control | Mandatory Access Control |
+| Controlled by | Resource owner | System security policy |
+| Flexibility | More flexible | More restrictive |
+| Example | Linux file permissions | SELinux |
+| Security benefit | User-controlled resource sharing | Enforced security restrictions |
+
+### Time and Space Multiplexing
+
+- **Time Multiplexing:** Multiple processes share CPU time through scheduling and context switching.
+- **Space Multiplexing:** Memory and storage are divided between different processes and users.
+- **Isolation:** Prevents processes from interfering with each other's protected resources.
+
 ### Lab 4: Monitoring, Logging & Reporting
 The objective was to use AIDE to detect deleted, modified and created files inside a filesystem.
 
