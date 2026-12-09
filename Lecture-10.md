@@ -131,4 +131,4 @@ print(out.decode(errors="ignore"))
 
 ## Online Resources
 - Pwntools documentation
-- GDB intro document (linked on the "Tooling - Debugging" slide)
+- [GDB intro document](https://beej.us/guide/bggdb/)
