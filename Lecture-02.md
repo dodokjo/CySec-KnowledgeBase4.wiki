@@ -157,6 +157,116 @@ example:
 use dash (-) (bullet point) for multiple lines of plain text-->
 
 ## Additional research
+
+**1. Compare Meltdown, Spectre, and Downfall. What do they exploit, what can they reveal, and how do they challenge isolation between VMs?**
+
+
+**Exploit**
+
+- Meltdown: out of order execution: load from kernel memory runs before the user/kernel permission check stops it.
+- Spectre: *branch prediction*: the attacker trains the predictor so the victim speculatively runs code that touches secrets
+- Downfall: AVX gather instruction speculatively leaks stale data from an internal vector register buffer shared on the core
+
+**Who leaks**
+
+- Meltdown: the attacker reads memory directly
+- Spectre: the attacker tricks the victim into leaking its own memory
+- Downfall: data left on the same physical core by other processes, the kernel or VMs
+
+**What it can reveal**
+
+- Meltdown: kernel memory, often all physical memory mapped by the kernel (passwords, keys)
+- Spectre: any memory in the victim's address space: another process, the kernel, a browser tab, the hypervisor from a guest.
+- Downfall: recently used data such as AES keys, across users, kernel, VMs.
+
+**Affected**
+
+- Meltdown: Intel, some ARM and IBM power
+- Spectre: Nearly everything: Intel, AMD, ARM
+- Downfall: intel 6-11th gen
+
+**Mitigation**
+
+- Meltdown: KPTI (kernel page table isolation): kernel is unmapped from user page tables. Fixed in newer CPU hardware. Costs performance on syscalls.
+- Spectre: no single fix: site isolation, coarser timers, index masking.
+- Downfall: intel microcode update (up to 50% slowdown on gather heavy code)
+
+**Key idea**
+
+- Meltdown: a bug: permission check happens too late, so it can be patched.
+- Spectre: class of attacks built into speculation itself, new variants keep appearing.
+- Downfall: MDS family (ZombieLoad/RIDL): leaking from internal buffers, not just cache.
+
+**How they break isolation between VMs**:
+
+1. Isolation assumes architecture is the boundary. These attacks go underneath it. Hypervisor EPT mappings are perfect, data leaks through shared silicon anyway.
+2. Co residency in public cloud: your VM can be on a shared physical host, or even same core, as attacker's VM. 
+3. Software can only mitigate, not fix:
+    - Flush buffers and caches on VM entry/exit
+    - Use core scheduling so different tenants never share cores.
+    - Dedicated/single-tenant hosts
+    - Microcode updates
+
+2. Can you trust a container image? 
+
+**How could an image be compromised before it runs? What can provenance, signatures, version pinning, and scanning protect against and what might they miss?**
+
+**Overview**
+
+Image = mainfest + config + stacked filesystem layers, passing through a chain before it runs
+
+Base image author --> dockerfile + dependencies --> pipeline (CI) --> registry --> pull --> run
+
+Every link in the chain can be compromised.
+
+**Vulnerabilities**
+
+- Malicious public images. Poisoned upstream (base image or dependency). Compromised build pipeline. Registry or account takeover. Mutable tags. Insecure Transport. 
+
+**Provenance**: Signed attestations of how/where/from what image was built
+
+- **Protects against**: images of unknown origin
+- **Misses**: Faithfully records malicious source, only as trustworthy as the build platform.
+
+**Signatures**: Cryptographic proof of publisher and integrity.
+
+- **Protects against**: tampering in the registry or in transit.
+- **Misses**: stolen signing keys; legitimate signer signing bad or vuln image; signatures that are never checked.
+
+**Version pinning**: Reference by digest (immutable):
+
+- **Protects against**: silent tag re-pointing, unexpected upstream changes.
+- **Misses**: Pinned image might already be bad. Pinning freezes vulns: no patches until you update.
+
+**Scanning**: Check layers against vuln dbs and rules
+
+- **Protects against**: known CVEs in OS/lang packages, leaked secrets, misconfigs.
+- **Misses**: zero-days, novel or custom malware, backdoors with no CVE.
+
+**Key points**
+
+- Provenance: where dit it come from
+- Signature: has it been changed, who vouches for it
+- Pinning: same image as last time?
+- Scanning: does it contain known problems?
+
+- **Cheatsheet candidate**
+
+Transient execution: speculative work gets rolled back architecturally, but cache/buffer state stays, so secrets leak through timing (Flush+Reload).
+
+Meltdown: out-of-order load ignores the kernel permission check; user reads kernel memory; mostly Intel; fix: KPTI.
+
+Spectre: mistrained branch predictor makes the victim leak its own memory; nearly all CPUs; a class, not a bug; fixes: retpoline, IBRS/IBPB, lfence; guest→host shown.
+
+Downfall (GDS): AVX gather leaks stale vector-buffer data on the same core; Intel Skylake–Ice Lake; steals keys across VMs/SGX; fix: microcode (slow) or disable AVX/SMT.
+
+VM impact: hypervisor isolates architecture, not shared silicon (cache, predictors, SMT). Mitigations: disable SMT, core scheduling, flush on VM exit, dedicated hosts; all cost performance.
+
+Image attack surface: malicious/typosquatted images, poisoned base/dependencies, compromised CI, registry takeover, mutable tags, baked-in secrets, runtime downloads.
+
+Provenance = origin (misses malicious source). Signature = integrity + who (misses stolen key, signed-but-bad, unenforced). Digest pin = immutability (misses already-bad, freezes CVEs). Scan = known CVEs (misses zero-days, novel malware). Layer them, then add runtime hardening.
+
+
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
 
 ## Online Resources
