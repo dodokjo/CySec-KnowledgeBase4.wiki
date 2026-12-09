@@ -59,19 +59,44 @@ Higher resource overhead | Lightweight |
 Runs whole operating systems | Primarily isolates applications |
 Managed by hypervisor | Example: Docker, Podman |
 
-## Chapter
-<!-- example: Virtualization, topic definition would go here somewhere -->
+
+### Security Risks in Virtualization
+
+| Security risk | Description | Mitigation |
+|---|---|---|
+| VM / Container Escape | Software breaks out of its isolated environment. | Keep hypervisors and container runtimes updated. |
+| Hypervisor Vulnerability | A weakness in the shared virtualization layer. | Patch and harden the hypervisor. |
+| Resource Exhaustion | A guest consumes excessive shared resources. | Enforce CPU and memory limits. |
+| Side-Channel Attack | Information leaks indirectly through shared hardware. | Apply CPU security updates and restrict hardware sharing where necessary. |
+| Insecure Images | Images contain vulnerable or malicious software. | Use trusted sources and scan images. |
+| Management Plane Attacks | Unauthorized access to virtualization administration interfaces. | Strong authentication and network segmentation. |
 
 
-### Topic <!-- optional -->
-<!-- for layered topics with many definitions :)
-example: why virtualize? (see lecture 2 slides)
-example2: Virtualization methods, hypervisors, issues concerning security  
-add as many as you feel is necessary :)-->
+### Components of a Virtual Machine
 
-#### Subtopic <!-- optional -->
-<!-- if directly relevant to a specific topic but doesn't warrant its own subchapter 
-add as many as you feel is necessary :)-->
+- **Disk image:** Contains the guest's partitions, filesystems and stored data.
+- **Configuration:** Defines virtual CPUs, RAM and virtual devices.
+- **Firmware state:** Stores information such as UEFI variables and boot order.
+- **Memory state:** Contains saved RAM and device state when supported by the hypervisor.
+
+
+### Disk Images
+
+| Format | Common platform |
+|---|---|
+| QCOW2 | QEMU / KVM |
+| VDI | VirtualBox |
+| VMDK | VMware |
+| RAW | Raw disk representation |
+
+
+### Snapshots
+
+- Disk snapshots preserve a previous disk state.
+- Memory snapshots preserve RAM and device state.
+- Rollback restores a previous state but does not repair existing vulnerabilities.
+- A snapshot is not a replacement for an independent backup.
+
 
 ## Terminology Glossary
 | Term | Definition | Context / Example | Related Concepts | Source |
