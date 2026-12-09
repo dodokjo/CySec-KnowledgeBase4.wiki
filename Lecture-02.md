@@ -250,7 +250,7 @@ Every link in the chain can be compromised.
 - Pinning: same image as last time?
 - Scanning: does it contain known problems?
 
-- **Cheatsheet candidate**
+### Cheatsheet candidate
 
 Transient execution: speculative work gets rolled back architecturally, but cache/buffer state stays, so secrets leak through timing (Flush+Reload).
 
