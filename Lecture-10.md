@@ -130,5 +130,5 @@ print(out.decode(errors="ignore"))
 - Sending a payload over the network using pwntools.
 
 ## Online Resources
-- Pwntools documentation
+- [Pwntools documentation](https://docs.pwntools.com/en/stable/)
 - [GDB intro document](https://beej.us/guide/bggdb/)
