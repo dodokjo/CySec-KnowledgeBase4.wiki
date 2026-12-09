@@ -68,7 +68,7 @@ numbers and split them into parts with \x.
 - Character 'A' = 0x41 in hex, easy to spot in a crashed address.
 - Feed 31*A, crash, check if the faulting address ends in 41 -> one byte into RIP.
 - Confirm with 32*A -> last four digits are 4141.
-- Or calculate it from input size + alignment + architecture (see Additional research).
+- Or calculate it from input size + alignment + architecture.
 
 ### Crafting the exploit (ret2win demo)
 Goal: call reachMe(), which is never called normally.
