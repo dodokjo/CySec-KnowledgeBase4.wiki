@@ -25,6 +25,21 @@ Important security principles:
 * Common malware mechanisms include worms, which self-replicate across networks, trojans disguised as safe software, and ransomware, which locks data for payment. To maintain access, attackers use persistence techniques to survive reboots and Command and Control (C2) channels to remotely operate infected devices.
 * CIA triad limitations: The CIA triad is a simplified security model that does not cover other important concepts, such as authenticity, accountability and privacy.
 
+## Signature-based vs behaviour-based
+Detection method | Explanation | Limitation
+-- | -- | --
+Signature-based | Identifies malware by matching known patterns. | May miss previously unknown malware.
+Behaviour-based | Identifies suspicious activity performed by software. | Can incorrectly flag legitimate activity.
+
+## Cyber defence domains
+Domain | Purpose
+-- | --
+Anticipation | Identify vulnerabilities and threats before incidents occur.
+Cyber domain | Protect technical systems and infrastructure.
+Cognitive domain | Protect people from manipulation, social engineering and disinformation.
+
+
+
 Lab 1: 
 We worked with software inventory, patch management and vulnerability assessment.
 1. Find installed software and versions.
@@ -77,6 +92,21 @@ note: Outdated software does not always mean vulnerable software. Check the exac
 | Attack Vector | A method or path through which an attacker attempts to compromise a system. | A malicious email attachment used to deliver malware. | Attack Surface, Exploit, Phishing | [NIST Glossary](https://csrc.nist.gov/glossary) |
 | Containment | Actions taken to limit the spread and impact of a security incident. | Disconnecting an infected computer from the network. | Incident Response, Network Segmentation | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
 | Recovery | Restoring affected systems, data and services to normal and secure operation after an incident. | Restoring encrypted files from clean backups. | Availability, Incident Response, Backups | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+
+
+Term | Meaning
+-- | --
+Bug bounty | Reward offered for responsibly reporting security vulnerabilities.
+Honeypot | Decoy system designed to attract and detect malicious activity.
+Threat intelligence | Information used to understand and defend against cybersecurity threats.
+Signature-based detection | Detection using known malware patterns.
+Behaviour-based detection | Detection using suspicious software activity.
+IoT | Internet-connected physical devices.
+Zero Trust | Security model based on explicit verification rather than implicit trust.
+Corporate espionage | Obtaining confidential business information without authorisation.
+Security awareness | Educating users about security risks and safe practices.
+Forgery | Fraudulent creation or alteration of information.
+
 
 ### **Further Research**
 Is severity the same as risk?
