@@ -264,6 +264,7 @@ __The liar's dividend__
 
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-09---ai-security)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
