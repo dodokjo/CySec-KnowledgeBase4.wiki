@@ -234,6 +234,7 @@ __Start from a real one__: f12 -> Network -> right click -> copy as cURL. Then c
 
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-08---web-security)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
