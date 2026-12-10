@@ -235,4 +235,170 @@ __Start from a real one__: f12 -> Network -> right click -> copy as cURL. Then c
 
 ## Definitions
 
+| Term | Definition |
+|---|---|
+| Attack Surface | All potential entry points through which a system can be attacked. |
+| OWASP | A non-profit foundation focused on improving software security. |
+| SQL Injection (SQLi) | A vulnerability where untrusted input is interpreted as part of an SQL command. |
+| Parameterised Query | A database query that separates SQL instructions from user-supplied data. |
+| IDOR | Insecure Direct Object Reference. A vulnerability caused by missing authorization checks when accessing objects. |
+| BOLA | Broken Object Level Authorization. An API vulnerability where access permissions for individual objects are not properly verified. |
+| Path Traversal | A vulnerability that allows access to files outside the intended directory. |
+| Local File Inclusion (LFI) | A vulnerability where an application includes unintended local files. |
+| Cross-Site Scripting (XSS) | A vulnerability that allows malicious scripts to execute in another user's browser. |
+| Stored XSS | Malicious input is stored by an application and executed when users view the affected content. |
+| Reflected XSS | Malicious input is immediately returned in an application's response. |
+| DOM-based XSS | XSS caused by unsafe processing of data within the browser's Document Object Model. |
+| Authentication | Verifying the identity of a user or system. |
+| Authorization | Determining which resources and actions a user is permitted to access. |
+| Session ID | An identifier used to associate requests with an established session. |
+| Session Hijacking | Taking control of another user's authenticated session. |
+| JWT | JSON Web Token. A compact format for representing claims between systems. |
+| HttpOnly | A cookie attribute that prevents client-side JavaScript from reading the cookie. |
+| CSP | Content Security Policy. A browser security mechanism that restricts which resources and scripts may be loaded or executed. |
+| MFA | Multi-Factor Authentication. Authentication using two or more distinct types of verification factors. |
+| OAuth 2.0 | A framework for delegating authorization without sharing user credentials with the application. |
+| OIDC | OpenID Connect. An identity layer built on top of OAuth 2.0. |
+| SSO | Single Sign-On. A mechanism allowing users to authenticate once and access multiple applications. |
+| Bearer Token | A credential that grants access to whoever possesses it, subject to its validity and permissions. |
+| Scope | A restriction defining the permissions granted to an access token. |
+| PKCE | Proof Key for Code Exchange. A mechanism that protects OAuth authorization code exchanges. |
+| Passkey | A public-key authentication credential that does not require a shared password. |
+| WebAuthn | A web standard for public-key authentication. |
+| Consent Phishing | Manipulating users into granting permissions to a malicious application. |
+| Defense in Depth | Implementing multiple complementary layers of security. |
+| Least Privilege | Granting only the permissions necessary to perform a task. |
+| Interception Proxy | A tool used to inspect and modify HTTP traffic between a client and a server. |
+
+Sources:
+- L08 – Web Security, lecture slides.
+- [OWASP Community](https://owasp.org/www-community/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+
+
 ## Further Studies
+
+### Cross-Site Request Forgery (CSRF)
+
+**What is CSRF?**
+
+Cross-Site Request Forgery is an attack that causes an authenticated user's browser to perform an unintended action on a trusted website.
+
+The vulnerability exists because browsers may automatically include authentication cookies when sending requests.
+
+For example, a vulnerable application may process an unintended account settings change without verifying that the user intended to perform the action.
+
+**How does CSRF differ from XSS?**
+
+| CSRF | XSS |
+|---|---|
+| Exploits an authenticated user's session | Executes malicious scripts in the user's browser |
+| Abuses the website's trust in the browser | Abuses the browser's trust in the website |
+| Does not necessarily require JavaScript execution | Typically involves malicious script execution |
+
+**Mitigation:**
+
+- Use anti-CSRF tokens.
+- Configure cookies with appropriate SameSite attributes.
+- Verify request origins.
+- Require additional authentication for sensitive actions.
+- Avoid using GET requests for state-changing operations.
+
+CSRF falls under A01: Broken Access Control in the OWASP Top 10.
+
+Source: [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+
+### Server-Side Request Forgery (SSRF)
+
+**What is SSRF?**
+
+Server-Side Request Forgery occurs when an application can be manipulated into making unintended server-side requests.
+
+The vulnerability is particularly dangerous because servers may have access to internal resources that are not directly accessible to external users.
+
+**Potential risks:**
+
+- Unauthorized access to internal services.
+- Exposure of sensitive information.
+- Access to restricted network resources.
+- Bypassing network-level security restrictions.
+
+**Mitigation:**
+
+- Restrict requests to approved destinations.
+- Validate user-supplied URLs.
+- Restrict outbound network connections.
+- Implement network segmentation.
+- Avoid unnecessary server-side request functionality.
+
+SSRF was a separate category, A10, in the OWASP Top 10:2021. In the 2025 edition, it is included under A01: Broken Access Control.
+
+Source: [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+
+### Insecure Deserialization
+
+**What is insecure deserialization?**
+
+Serialization converts an object into a format suitable for storage or transmission. Deserialization reconstructs the object from that format.
+
+Insecure deserialization occurs when an application reconstructs objects from untrusted data without appropriate security controls.
+
+If serialized data can be modified by an attacker, the application may reconstruct unexpected objects or trigger unintended application behavior.
+
+In some environments, unsafe deserialization can result in Remote Code Execution (RCE).
+
+**Potential risks:**
+
+- Unauthorized modification of application data.
+- Privilege escalation.
+- Authentication bypass.
+- Remote Code Execution.
+
+**Mitigation:**
+
+- Avoid deserializing untrusted objects.
+- Prefer simple data formats such as JSON.
+- Validate data against an expected schema.
+- Verify data integrity.
+- Restrict application permissions.
+
+Insecure deserialization is covered by A08: Software or Data Integrity Failures in the OWASP Top 10.
+
+Source: [OWASP Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)
+
+
+## Connections to Previous Lectures
+
+| Previous Topic | Connection to Web Security |
+|---|---|
+| Operating Systems | User permissions, privilege escalation and least privilege. |
+| Cryptography | Password hashing, digital signatures, JWTs and public-key authentication. |
+| OSINT | Publicly exposed information and identification of potential attack surfaces. |
+| Computer Networks | HTTP requests, ports, firewalls and network enumeration. |
+
+Web security combines concepts from previous lectures by applying operating system security, cryptography and network security to web applications.
+
+## Discussion Questions
+
+- Why is client-side validation insufficient for security?
+- What is the difference between authentication and authorization?
+- Why do UUIDs not prevent IDOR vulnerabilities?
+- Why are parameterised queries effective against SQL injection?
+- Why does HttpOnly not completely prevent the impact of XSS?
+- What are the advantages and disadvantages of federated identity?
+- Why can automated scanners miss authorization vulnerabilities?
+- How does defense in depth improve web application security?
+
+
+## Online Resources
+
+| Resource | Description |
+|---|---|
+| [OWASP Top 10](https://owasp.org/www-project-top-ten/) | Major web application security risks. |
+| [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | Practical guidance for preventing security vulnerabilities. |
+| [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Educational material and interactive web security labs. |
+| [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) | Intentionally vulnerable web application for security training. |
+| [OAuth 2.0](https://oauth.net/2/) | Information about delegated authorization. |
+| [WebAuthn](https://webauthn.guide/) | Introduction to public-key authentication. |
+| [Burp Suite Documentation](https://portswigger.net/burp/documentation) | Documentation for web application security testing. |
+| [ZAP](https://www.zaproxy.org/) | Open-source web application security testing tool. |
