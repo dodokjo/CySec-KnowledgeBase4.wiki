@@ -263,55 +263,51 @@ __The liar's dividend__
 | L08 – Web Security | Prompt injection and SQL injection both exploit the failure to separate instructions from untrusted data. |
 
 
-## Definitions
+## Terminology Glossary
 
-| Term | Definition |
-|---|---|
-| Deterministic Software | Software that produces the same output given the same input and initial state. |
-| Probabilistic Software | Software whose output is based on probabilities and may vary between executions. |
-| LLM | Large Language Model. An AI model trained to process and generate language. |
-| Token | A unit of data represented by an integer from the model's vocabulary. |
-| Context Window | The amount of information a model can process within its current context. |
-| Pre-training | The initial training phase in which a model learns patterns from large datasets. |
-| Fine-tuning | Additional training used to adapt a model to specific tasks or behaviours. |
-| RLHF | Reinforcement Learning from Human Feedback. A method of aligning model behaviour with human preferences. |
-| System Prompt | Instructions defining the intended behaviour and restrictions of an AI model. |
-| Prompt Injection | An attack that attempts to manipulate a model into following unintended instructions. |
-| Direct Prompt Injection | Prompt injection delivered directly through user input. |
-| Indirect Prompt Injection | Prompt injection originating from external content, such as documents or websites. |
-| Jailbreaking | Attempting to bypass the safety restrictions of an AI model. |
-| AI Agent | An AI system capable of using tools and performing tasks through multiple steps. |
-| Harness | The software surrounding a model that manages context, tool access and execution. |
-| Confused Deputy | A vulnerability where a privileged system is manipulated into misusing its authorized capabilities. |
-| Model Inversion | An attack attempting to infer or reconstruct sensitive information associated with a model's training data. |
-| Data Poisoning | Manipulating training data to introduce unwanted behaviour, bias or backdoors. |
-| Backdoor | Hidden functionality that causes unintended behaviour under specific conditions. |
-| PII | Personally Identifiable Information. Information that can identify an individual. |
-| Polymorphic Malware | Malware that changes its representation while retaining its malicious functionality. |
-| Deepfake | Artificially generated or manipulated media that realistically imitates a person or event. |
-| Vishing | Voice-based phishing used to manipulate victims into revealing information or performing actions. |
-| Insecure Output Handling | Treating AI-generated output as trusted without appropriate validation. |
-| Hallucination | AI-generated information that appears plausible but is incorrect or fabricated. |
-| Hallucination Squatting | Registering malicious software packages using names commonly invented by AI models. |
-| Guardrails | Security mechanisms designed to restrict or monitor model inputs, outputs and behaviour. |
-| Sandwich Defense | Surrounding untrusted input with instructions intended to reduce prompt injection risks. |
-| HITL | Human in the Loop. Requiring human involvement or approval during automated processes. |
-| Approval Fatigue | Reduced attention to approval requests caused by excessive or repetitive notifications. |
-| Sandboxing | Running software in an isolated environment with restricted access to system resources. |
-| Red Teaming | Authorized adversarial testing used to identify weaknesses in a system. |
-| Machine Unlearning | Techniques intended to remove the influence of specific training data from a trained model. |
-| AI Bias | Systematic tendencies in AI behaviour that may produce inaccurate or unfair outcomes. |
-| Sybil Attack | An attack in which multiple fake identities are used to manipulate a system. |
-| Liar's Dividend | The ability to dismiss genuine evidence by claiming that it was artificially generated. |
-| Non-repudiation | Assurance that an action or communication cannot credibly be denied by its originator. |
-| Provenance | Information about the origin and history of data or digital content. |
-| C2PA | Coalition for Content Provenance and Authenticity. An organization developing technical standards for documenting the origin and history of digital media. |
-| Model Collapse | Degradation of model performance and diversity caused by repeated training on generated data under certain conditions. |
+| Term | Definition | Context / Example | Related Concepts | Source |
+| --- | --- | --- | --- | --- |
+| Deterministic Software | Software that produces the same output given the same input and initial state. | A calculator produces the same result when given the same calculation. | Traditional Software, Input Validation, Program Logic | Lecture 09 slides |
+| Probabilistic Software | Software whose output is based on probabilities and may vary between executions. | An LLM may generate different answers to the same question. | Generative AI, LLM, Next-Token Prediction | Lecture 09 slides |
+| LLM | Large Language Model. An AI model trained to process and generate language. | A language model generates text, summarizes documents or answers questions. | Generative AI, Tokens, Pre-training | Lecture 09 slides; Lab 9 |
+| Token | A unit of data represented by an integer from the model's vocabulary. | A word may be divided into multiple tokens before being processed by an LLM. | Tokenization, LLM, Context Window | Lecture 09 slides |
+| Context Window | The amount of information, measured in tokens, that a model can process within its current context. | A model processes system instructions, user messages and retrieved documents within its context window. | Tokens, System Prompt, Prompt Injection | Lecture 09 slides |
+| Pre-training | The initial training phase in which a model learns patterns from large datasets. | A language model learns linguistic patterns from large collections of text. | Training Data, Data Poisoning, Fine-tuning | Lecture 09 slides |
+| Fine-tuning | Additional training used to adapt a model to specific tasks or behaviours. | A general-purpose model is adapted to perform programming-related tasks. | Pre-training, RLHF, Data Poisoning | Lecture 09 slides |
+| RLHF | Reinforcement Learning from Human Feedback. A method of aligning model behaviour with human preferences using reinforcement learning. | Human feedback helps a model produce more helpful and appropriate responses. | Model Alignment, Fine-tuning, Guardrails | Lecture 09 slides |
+| System Prompt | Instructions defining the intended behaviour, role and restrictions of an AI model. | A translation assistant receives instructions defining its intended task. | Context Window, Prompt Injection, Guardrails | Lecture 09 slides; Lab 9 |
+| Prompt Injection | An attack that attempts to manipulate a model into following unintended instructions. | An AI application incorrectly treats untrusted content as an authorized instruction. | System Prompt, Direct Prompt Injection, Indirect Prompt Injection | Lecture 09 slides; Lab 9; [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| Direct Prompt Injection | Prompt injection delivered directly through user input. | A user attempts to make an AI assistant disregard its assigned task during an authorized security evaluation. | Prompt Injection, System Prompt, Jailbreaking | Lecture 09 slides; Lab 9 |
+| Indirect Prompt Injection | Prompt injection originating from external content, such as documents or websites. | An AI assistant encounters unauthorized instructions while summarizing an external document. | Prompt Injection, Untrusted Data, Confused Deputy | Lecture 09 slides; [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| Jailbreaking | Attempting to bypass the safety restrictions of an AI model. | Security researchers evaluate whether a model consistently follows its safety restrictions. | RLHF, Guardrails, Prompt Injection | Lecture 09 slides; Lab 9 |
+| AI Agent | An AI system capable of using tools and performing tasks through multiple steps. | An AI assistant retrieves documents and uses the results to complete a task. | Harness, Tool Calls, Context Window | Lecture 09 slides |
+| Harness | The software surrounding a model that manages context, tool access and execution. | A harness restricts available tools and requires human approval for sensitive actions. | AI Agent, Sandboxing, HITL | Lecture 09 slides |
+| Confused Deputy | A vulnerability where a privileged system is manipulated into misusing its authorized capabilities. | An AI assistant performs an unauthorized action using permissions granted for legitimate tasks. | AI Agent, Authorization, Least Privilege | Lecture 09 slides |
+| Model Inversion | An attack attempting to infer or reconstruct sensitive information associated with a model's training data. | A privacy assessment evaluates whether model outputs reveal sensitive characteristics of training data. | Training Data, PII, Privacy | Lecture 09 slides |
+| Data Poisoning | Manipulating training data to introduce unwanted behaviour, bias or backdoors. | A compromised training dataset causes a model to learn incorrect or harmful patterns. | Pre-training, Fine-tuning, Backdoor | Lecture 09 slides; [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| Backdoor | A hidden mechanism or learned behaviour that enables unauthorized or unintended actions under specific conditions. | A compromised model behaves normally during ordinary use but incorrectly under particular conditions. | Data Poisoning, Model Integrity, Supply Chain Security | Lecture 09 slides |
+| PII | Personally Identifiable Information. Information that can identify an individual directly or indirectly. | Names, personal email addresses and national identification numbers may constitute PII. | Privacy, GDPR, Model Inversion | Lecture 09 slides |
+| Polymorphic Malware | Malware that changes its representation while retaining its malicious functionality. | Security software may encounter different variants of the same malware family. | Malware, Signature-Based Detection, AI-Enabled Cybercrime | Lecture 09 slides |
+| Deepfake | Artificially generated or manipulated media that realistically imitates a person or event. | A fabricated video impersonates a company executive. | Social Engineering, Vishing, Content Provenance | Lecture 09 slides |
+| Vishing | Voice-based phishing used to manipulate victims into revealing information or performing actions. | An employee receives a fraudulent phone call impersonating a trusted person. | Phishing, Social Engineering, Deepfake | Lecture 09 slides |
+| Insecure Output Handling | Treating AI-generated output as trusted without appropriate validation. | An application executes generated code without first reviewing or validating it. | Output Validation, XSS, SQL Injection | Lecture 09 slides; [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| Hallucination | AI-generated information that appears plausible but is incorrect or fabricated. | An LLM recommends a software library that does not exist. | LLM, Probabilistic Software, Hallucination Squatting | Lecture 09 slides |
+| Hallucination Squatting | Registering malicious software packages using names invented by AI models. | A developer must verify AI-recommended dependencies before installing them to avoid malicious packages. | Hallucination, Supply Chain Security, Dependency Verification | Lecture 09 slides |
+| Guardrails | Security mechanisms designed to restrict or monitor model inputs, outputs and behaviour. They reduce risks but do not guarantee security. | An output filter checks generated responses for sensitive personal information. | Prompt Injection, Input Validation, Output Validation | Lecture 09 slides; [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| Sandwich Defense | Surrounding untrusted input with instructions intended to reduce prompt injection risks. It is a mitigation rather than a complete solution. | A document-processing application clearly separates task instructions from untrusted document content. | Prompt Injection, System Prompt, Guardrails | Lecture 09 slides |
+| HITL | Human in the Loop. Requiring human involvement or approval during automated processes. | An AI agent requires human approval before performing an irreversible action. | Harness, Human Approval, Approval Fatigue | Lecture 09 slides |
+| Approval Fatigue | Reduced attention to approval requests caused by excessive or repetitive notifications. | A user begins approving requests automatically without carefully reviewing their consequences. | HITL, Human Factors, Security Usability | Lecture 09 slides |
+| Sandboxing | Running software in an isolated environment with restricted access to system resources. | AI-generated code is executed in a restricted environment without access to sensitive files. | Isolation, Virtualization, Least Privilege | Lecture 09 slides; Lecture 02 slides |
+| Red Teaming | Authorized adversarial testing used to identify weaknesses in a system. | Security testers evaluate an AI application before deployment to identify security weaknesses. | Security Testing, AI Security, Risk Assessment | Lecture 09 slides; Lab 9 |
+| Machine Unlearning | Techniques intended to remove the influence of specific training data from a trained model. | Researchers investigate how personal information can be removed from a trained model to support privacy requirements. | Training Data, Privacy, GDPR, Model Inversion | Lecture 09 slides |
+| AI Bias | Systematic tendencies in AI behaviour that may produce inaccurate or unfair outcomes. | A moderation system incorrectly flags legitimate expressions from underrepresented language groups. | Training Data, False Positives, False Negatives | Lecture 09 slides; [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+| Sybil Attack | An attack in which multiple fake identities are used to manipulate a system. | A platform's reputation or voting system is distorted by fake accounts. | Fake Identities, Reputation Systems, Social Engineering | Lecture 09 slides |
+| Liar's Dividend | The ability to dismiss genuine evidence by claiming that it was artificially generated. | A person falsely claims that an authentic recording is a deepfake. | Deepfake, Non-repudiation, Provenance | Lecture 09 slides |
+| Non-repudiation | Assurance that an action or communication cannot credibly be denied by its originator. | A digital signature provides evidence of the origin and integrity of a document. | Digital Signatures, Authenticity, Integrity | Lecture 09 slides; Lecture 05 slides |
+| Provenance | Information about the origin and history of data or digital content. | A media file contains verifiable information about its origin and modification history. | Authenticity, Digital Signatures, C2PA | Lecture 09 slides; [C2PA](https://c2pa.org/) |
+| C2PA | Coalition for Content Provenance and Authenticity. An organization developing technical standards for documenting the origin and history of digital media. | A digital image contains signed provenance information that helps users verify its origin and editing history. | Provenance, Content Authenticity, Digital Signatures | Lecture 09 slides; [C2PA](https://c2pa.org/) |
+| Model Collapse | Degradation of model performance and diversity caused by repeated training on generated data under certain conditions. | Successive generations of models may lose information about rare patterns when trained repeatedly on generated content. | Training Data, Generative AI, Data Quality | Lecture 09 slides |
 
-Sources:
-- L09 – AI Security, lecture slides.
-- [OWASP GenAI Security Project](https://genai.owasp.org/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 
 ## Tools & Commands
