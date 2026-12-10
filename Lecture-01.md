@@ -92,20 +92,17 @@ note: Outdated software does not always mean vulnerable software. Check the exac
 | Attack Vector | A method or path through which an attacker attempts to compromise a system. | A malicious email attachment used to deliver malware. | Attack Surface, Exploit, Phishing | [NIST Glossary](https://csrc.nist.gov/glossary) |
 | Containment | Actions taken to limit the spread and impact of a security incident. | Disconnecting an infected computer from the network. | Incident Response, Network Segmentation | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
 | Recovery | Restoring affected systems, data and services to normal and secure operation after an incident. | Restoring encrypted files from clean backups. | Availability, Incident Response, Backups | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+| Bug bounty | Reward offered for responsibly reporting security vulnerabilities. | A researcher receives a reward for reporting a vulnerability through an authorised programme. | Responsible Disclosure, Vulnerability, Ethical Hacking | Lecture 01 slides |
+| Honeypot | Decoy system designed to attract and detect malicious activity. | A decoy server alerts security teams when suspicious activity is detected. | Cyber Defence, Threat Detection, Monitoring | Lecture 01 slides |
+| Threat intelligence | Information used to understand and defend against cybersecurity threats. | A security team monitors information about emerging threats to improve its defences. | Cyber Defence, Risk Assessment, Vulnerability Assessment | Lecture 01 slides |
+| Signature-based detection | Detection using known malware patterns. | Antivirus software identifies malware by matching it against known signatures. | Malware, Antivirus, Threat Detection | Lecture 01 slides |
+| Behaviour-based detection | Detection using suspicious software activity. | Security software detects a program unexpectedly encrypting many files. | Malware, Ransomware, Threat Detection | Lecture 01 slides |
+| IoT | Internet-connected physical devices. | Smart cameras and sensors connected to a network may become targets of cyberattacks. | Botnet, Mirai, Attack Surface | Lecture 01 slides |
+| Zero Trust | Security model based on explicit verification rather than implicit trust. | Users and devices must be verified before accessing organisational resources. | Authentication, Authorisation, Least Privilege | Lecture 01 slides |
+| Corporate espionage | Obtaining confidential business information without authorisation. | A company’s confidential research or trade secrets are stolen. | Confidentiality, Insider Threat, Information Disclosure | Lecture 01 slides (related concept: trade secrets) |
+| Security awareness | Educating users about security risks and safe practices. | Employees receive training on recognising suspicious emails and reporting phishing attempts. | Social Engineering, Phishing, Human Attack Surface | Lecture 01 slides |
+| Forgery | Fraudulent creation or alteration of information. | A financial document is fraudulently modified to contain incorrect payment information. | Integrity, Authenticity, Non-repudiation | Lecture 01 slides |
 
-
-Term | Meaning
--- | --
-Bug bounty | Reward offered for responsibly reporting security vulnerabilities.
-Honeypot | Decoy system designed to attract and detect malicious activity.
-Threat intelligence | Information used to understand and defend against cybersecurity threats.
-Signature-based detection | Detection using known malware patterns.
-Behaviour-based detection | Detection using suspicious software activity.
-IoT | Internet-connected physical devices.
-Zero Trust | Security model based on explicit verification rather than implicit trust.
-Corporate espionage | Obtaining confidential business information without authorisation.
-Security awareness | Educating users about security risks and safe practices.
-Forgery | Fraudulent creation or alteration of information.
 
 
 ### **Further Research**
