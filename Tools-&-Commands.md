@@ -23,6 +23,7 @@ A categorised list of the security tools and commands used across all lectures. 
 - [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
 - [Threat Modelling & Security Controls](#threat-modelling--security-controls)
 - [AI Agents & Agent Security](#ai-agents--agent-security)
+- [Phishing Detection & Analysis](#phishing-detection--analysis)
 ---
 
 ## System Inventory & Patch Management
@@ -350,3 +351,17 @@ Existing tools and commands are documented under:
 - [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
 
 **Sources:** Lecture 13 slides; Lecture 13 notes; Quiz 13; Lab 11; Playbook and War Log.
+
+## Phishing Detection & Analysis
+<!-- Lecture 14 -->
+
+Context: Phishing website detection, machine learning-based detectors, their limitations and the human factor in cybersecurity.
+
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| PhishTank (L14) | Maintain a database of reported phishing URLs. | Check whether a suspicious URL has been reported as phishing. | Web | [PhishTank](https://www.phishtank.org/) |
+| UCI Phishing Websites Dataset (L14) | Provide data for machine learning-based phishing detection research. | Examine dataset features used to classify websites. | Web | [UCI Dataset](https://archive.ics.uci.edu/dataset/327/phishing+websites) |
+
+SpacePhish was also presented as a research demonstration illustrating the limitations of machine learning-based phishing detectors.
+
+**Sources:** Lecture 14 slides; Lecture 14 notes; Quiz 14.
