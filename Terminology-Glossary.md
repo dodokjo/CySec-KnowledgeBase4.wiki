@@ -1,5 +1,3 @@
-## Lecture 01 – Introduction to Cyber Security
-
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
 | CIA Triad | A simplified security model based on confidentiality, integrity and availability. | Protecting information from disclosure, unauthorised modification and disruption. | Security Goals, Authenticity, Privacy | [NIST](https://csrc.nist.gov/glossary) |
@@ -16,10 +14,10 @@
 | Vulnerability | A weakness that can be exploited to compromise a system. | A software flaw allowing unauthorised access. | CVE, Exploit, Risk | [NIST](https://csrc.nist.gov/glossary/term/vulnerability) |
 | Exploit | Code or a technique that takes advantage of a vulnerability. | EternalBlue exploited a vulnerability in Windows SMB. | Vulnerability, CVE | [NIST](https://csrc.nist.gov/glossary/term/exploit) |
 | Risk | The potential for harm, considering the likelihood and impact of an adverse event.| An installed vulnerable software version exposed to the Internet may increase security risk. | Vulnerability, Threat, CVSS | [NIST](https://csrc.nist.gov/glossary/term/risk) |
-| CVE (Common Vulnerabilities and Exposures) | A system for identifying and cataloguing publicly disclosed vulnerabilities. A CVE ID uniquely identifies a vulnerability, while a CVE record contains information describing it. | CVE-2017-0144 identifies a known Windows SMB vulnerability. | NVD, CVSS, Vulnerability | [CVE Program](https://www.cve.org/), [CVE Details](https://www.cvedetails.com/) |
+| CVE (Common Vulnerabilities and Exposures) | A system for identifying and cataloguing publicly disclosed vulnerabilities. A CVE ID uniquely identifies a vulnerability, while a CVE record contains information describing it. | CVE-2017-0144 identifies a known Windows SMB vulnerability. | NVD, CVSS, Vulnerability | [CVE Program](https://www.cve.org/) |
 | CVSS (Common Vulnerability Scoring System) |A standardised system for measuring vulnerability severity on a scale from 0 to 10. Severity does not equal actual risk, which also depends on exposure and the affected environment. | A CVSS base score of 9.8 indicates critical severity, but the affected software version must be checked. | CVE, Risk, NVD | [FIRST](https://www.first.org/cvss/) |
 | NVD (National Vulnerability Database) | A database maintained by NIST that provides additional information and analysis of CVE records. | Looking up vulnerability severity and affected products. | CVE, CVSS | [NVD](https://nvd.nist.gov/) |
-| Vulnerability Assessment | The process of identifying and evaluating security weaknesses in systems. | Comparing installed software versions against known vulnerability records. | CVE, Software Inventory | [NIST](https://csrc.nist.gov/glossary/term/vulnerability_assessment), [CVE Details](https://www.cvedetails.com/) |
+| Vulnerability Assessment | The process of identifying and evaluating security weaknesses in systems. | Comparing installed software versions against known vulnerability records. | CVE, Software Inventory | [NIST](https://csrc.nist.gov/glossary/term/vulnerability_assessment) |
 | Software Inventory | A record of installed software and its versions. | Listing installed packages using Homebrew. | Vulnerability Assessment, Patch Management | [CIS Control 2](https://www.cisecurity.org/controls/inventory-and-control-of-software-assets) |
 | Patch Management | The process of identifying, prioritising, acquiring, installing and verifying software updates. | Installing security updates and verifying their successful installation. | Hardening, Vulnerability Assessment | [NIST SP 800-40 Rev. 4](https://csrc.nist.gov/pubs/sp/800/40/r4/final) |
 | Mitigation | A measure that reduces the likelihood or impact of a security threat or vulnerability. | Disabling a vulnerable service until a patch is available. | Risk, Hardening | [NIST](https://csrc.nist.gov/glossary) |
@@ -43,6 +41,16 @@
 | Attack Vector | A method or path through which an attacker attempts to compromise a system. | A malicious email attachment used to deliver malware. | Attack Surface, Exploit, Phishing | [NIST Glossary](https://csrc.nist.gov/glossary) |
 | Containment | Actions taken to limit the spread and impact of a security incident. | Disconnecting an infected computer from the network. | Incident Response, Network Segmentation | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
 | Recovery | Restoring affected systems, data and services to normal and secure operation after an incident. | Restoring encrypted files from clean backups. | Availability, Incident Response, Backups | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+| Bug bounty | Reward offered for responsibly reporting security vulnerabilities. | A researcher receives a reward for reporting a vulnerability through an authorised programme. | Responsible Disclosure, Vulnerability, Ethical Hacking | Lecture 01 slides |
+| Honeypot | Decoy system designed to attract and detect malicious activity. | A decoy server alerts security teams when suspicious activity is detected. | Cyber Defence, Threat Detection, Monitoring | Lecture 01 slides |
+| Threat intelligence | Information used to understand and defend against cybersecurity threats. | A security team monitors information about emerging threats to improve its defences. | Cyber Defence, Risk Assessment, Vulnerability Assessment | Lecture 01 slides |
+| Signature-based detection | Detection using known malware patterns. | Antivirus software identifies malware by matching it against known signatures. | Malware, Antivirus, Threat Detection | Lecture 01 slides |
+| Behaviour-based detection | Detection using suspicious software activity. | Security software detects a program unexpectedly encrypting many files. | Malware, Ransomware, Threat Detection | Lecture 01 slides |
+| IoT | Internet-connected physical devices. | Smart cameras and sensors connected to a network may become targets of cyberattacks. | Botnet, Mirai, Attack Surface | Lecture 01 slides |
+| Zero Trust | Security model based on explicit verification rather than implicit trust. | Users and devices must be verified before accessing organisational resources. | Authentication, Authorisation, Least Privilege | Lecture 01 slides |
+| Corporate espionage | Obtaining confidential business information without authorisation. | A company’s confidential research or trade secrets are stolen. | Confidentiality, Insider Threat, Information Disclosure | Lecture 01 slides (related concept: trade secrets) |
+| Security awareness | Educating users about security risks and safe practices. | Employees receive training on recognising suspicious emails and reporting phishing attempts. | Social Engineering, Phishing, Human Attack Surface | Lecture 01 slides |
+| Forgery | Fraudulent creation or alteration of information. | A financial document is fraudulently modified to contain incorrect payment information. | Integrity, Authenticity, Non-repudiation | Lecture 01 slides |
 
 
 ## Lecture 02 – Virtualization
