@@ -252,6 +252,168 @@ __The liar's dividend__
 - Severe risks for soeciety due to reliance on GenAI (not just security).
 
 
+## Connections to Previous Lectures
+
+| Lecture | Connection |
+|---|---|
+| L02 – Virtualization | Sandboxing and isolation help restrict AI-generated code execution. |
+| L04 – Operating System Basics | Access control and least privilege limit the damage a compromised AI agent can cause. |
+| L05 – Cryptography | Digital signatures and hashes can help verify the authenticity and integrity of digital content. |
+| L06a – OSINT | Publicly available information can make AI-generated social engineering more convincing. |
+| L08 – Web Security | Prompt injection and SQL injection both exploit the failure to separate instructions from untrusted data. |
+
+
+## Definitions
+
+| Term | Definition |
+|---|---|
+| Deterministic Software | Software that produces the same output given the same input and initial state. |
+| Probabilistic Software | Software whose output is based on probabilities and may vary between executions. |
+| LLM | Large Language Model. An AI model trained to process and generate language. |
+| Token | A unit of data represented by an integer from the model's vocabulary. |
+| Context Window | The amount of information a model can process within its current context. |
+| Pre-training | The initial training phase in which a model learns patterns from large datasets. |
+| Fine-tuning | Additional training used to adapt a model to specific tasks or behaviours. |
+| RLHF | Reinforcement Learning from Human Feedback. A method of aligning model behaviour with human preferences. |
+| System Prompt | Instructions defining the intended behaviour and restrictions of an AI model. |
+| Prompt Injection | An attack that attempts to manipulate a model into following unintended instructions. |
+| Direct Prompt Injection | Prompt injection delivered directly through user input. |
+| Indirect Prompt Injection | Prompt injection originating from external content, such as documents or websites. |
+| Jailbreaking | Attempting to bypass the safety restrictions of an AI model. |
+| AI Agent | An AI system capable of using tools and performing tasks through multiple steps. |
+| Harness | The software surrounding a model that manages context, tool access and execution. |
+| Confused Deputy | A vulnerability where a privileged system is manipulated into misusing its authorized capabilities. |
+| Model Inversion | An attack attempting to infer or reconstruct sensitive information associated with a model's training data. |
+| Data Poisoning | Manipulating training data to introduce unwanted behaviour, bias or backdoors. |
+| Backdoor | Hidden functionality that causes unintended behaviour under specific conditions. |
+| PII | Personally Identifiable Information. Information that can identify an individual. |
+| Polymorphic Malware | Malware that changes its representation while retaining its malicious functionality. |
+| Deepfake | Artificially generated or manipulated media that realistically imitates a person or event. |
+| Vishing | Voice-based phishing used to manipulate victims into revealing information or performing actions. |
+| Insecure Output Handling | Treating AI-generated output as trusted without appropriate validation. |
+| Hallucination | AI-generated information that appears plausible but is incorrect or fabricated. |
+| Hallucination Squatting | Registering malicious software packages using names commonly invented by AI models. |
+| Guardrails | Security mechanisms designed to restrict or monitor model inputs, outputs and behaviour. |
+| Sandwich Defense | Surrounding untrusted input with instructions intended to reduce prompt injection risks. |
+| HITL | Human in the Loop. Requiring human involvement or approval during automated processes. |
+| Approval Fatigue | Reduced attention to approval requests caused by excessive or repetitive notifications. |
+| Sandboxing | Running software in an isolated environment with restricted access to system resources. |
+| Red Teaming | Authorized adversarial testing used to identify weaknesses in a system. |
+| Machine Unlearning | Techniques intended to remove the influence of specific training data from a trained model. |
+| AI Bias | Systematic tendencies in AI behaviour that may produce inaccurate or unfair outcomes. |
+| Sybil Attack | An attack in which multiple fake identities are used to manipulate a system. |
+| Liar's Dividend | The ability to dismiss genuine evidence by claiming that it was artificially generated. |
+| Non-repudiation | Assurance that an action or communication cannot credibly be denied by its originator. |
+| Provenance | Information about the origin and history of data or digital content. |
+| C2PA | Coalition for Content Provenance and Authenticity. An organization developing technical standards for documenting the origin and history of digital media. |
+| Model Collapse | Degradation of model performance and diversity caused by repeated training on generated data under certain conditions. |
+
+Sources:
+- L09 – AI Security, lecture slides.
+- [OWASP GenAI Security Project](https://genai.owasp.org/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+
 ## Tools & Commands
 
-## Further studies
+
+| Tool | Purpose | Basic Usage | Platform | Documentation |
+|---|---|---|---|---|
+| Garak | Vulnerability scanner for large language models. | `python -m garak --help` | Cross-platform | [CLI Reference](https://reference.garak.ai/en/stable/cliref.html) |
+| Promptfoo | Testing and security evaluation of LLM applications. | `npx promptfoo eval` | Node.js | [Documentation](https://www.promptfoo.dev/docs/usage/command-line/) |
+| PyRIT | Framework for authorized AI security testing. | Python-based security evaluations. | Python | [GitHub](https://github.com/Azure/PyRIT) |
+| NeMo Guardrails | Programmable safety and security controls for AI applications. | Configure input and output guardrails. | Python | [GitHub](https://github.com/NVIDIA-NeMo/Guardrails) |
+| Presidio | Detecting and anonymizing personally identifiable information. | Analyze and anonymize text through its Python API. | Python | [Documentation](https://data-privacy-stack.github.io/presidio/) |
+| Docker | Running applications in isolated containers. | `docker ps` | Cross-platform | [Documentation](https://docs.docker.com/reference/cli/docker/container/ls/) |
+| C2PA Tool | Inspecting digital content provenance information. | Inspect C2PA manifests in media files. | Cross-platform | [GitHub](https://github.com/contentauth/c2patool) |
+
+
+## Additional Research
+
+### The 2024 Hong Kong Deepfake Scam
+
+**What happened?**
+
+In January 2024, an employee working in the Hong Kong office of the engineering company Arup became the victim of a sophisticated deepfake scam.
+
+The employee participated in a fraudulent video conference featuring digitally recreated versions of senior colleagues, including the company's Chief Financial Officer (CFO).
+
+Believing the participants were genuine, the employee authorized financial transactions. The reported financial loss was approximately HK$200 million (US$25.6 million).
+
+The incident demonstrates how AI-generated audio and video can increase the effectiveness of traditional social engineering attacks.
+
+Rather than relying on a traditional technical vulnerability, the attack exploited human trust and weaknesses in transaction verification procedures.
+
+### How can cases like these be prevented?
+
+Organizations should not rely solely on audio or video communication to verify a person's identity or authorize sensitive transactions.
+
+| Countermeasure | Purpose |
+|---|---|
+| Independent Verification | Confirm sensitive requests through a separate, trusted communication channel. |
+| Dual Authorization | Require approval from multiple authorized individuals for large transactions. |
+| Transaction Limits | Restrict the amount of money that a single employee can transfer. |
+| Security Awareness Training | Educate employees about deepfakes and AI-enabled social engineering. |
+| Formal Approval Procedures | Ensure that unusual requests follow established organizational policies. |
+| Deepfake Detection | Use detection tools as an additional security measure rather than a guarantee of authenticity. |
+| Incident Reporting | Encourage employees to report suspicious requests immediately. |
+
+Even realistic audio and video should not replace established authentication and authorization procedures.
+
+### What security risks do deepfakes introduce?
+
+Deepfakes introduce security risks at individual, organizational and societal levels.
+
+| Target | Security Risks |
+|---|---|
+| Individuals | Identity theft, impersonation, financial fraud, harassment and reputational damage. |
+| Organizations | CEO fraud, unauthorized transactions, disclosure of confidential information and reputational damage. |
+| Society | Disinformation, political manipulation, reduced trust in digital media and difficulties verifying evidence. |
+
+### The Liar's Dividend
+
+The existence of deepfakes also creates opportunities to dismiss genuine evidence by claiming that it was generated by AI.
+
+This is known as the liar's dividend.
+
+It undermines trust in digital evidence and makes non-repudiation more difficult.
+
+Technologies such as digital signatures and content provenance standards can help verify the origin and modification history of digital media. However, they do not necessarily prove that the information presented is true.
+
+### Conclusion
+
+The Hong Kong deepfake scam demonstrates that AI can amplify existing cybersecurity threats without introducing a completely new attack mechanism.
+
+Traditional social engineering becomes more convincing when attackers can realistically imitate trusted individuals.
+
+Effective defense therefore requires a combination of technical controls, organizational procedures and human awareness.
+
+Sources:
+- [South China Morning Post – Arup confirmed as victim of HK$200 million deepfake scam](https://www.scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe)
+- [C2PA – Content Provenance and Authenticity](https://c2pa.org/)
+
+## Discussion Questions
+
+- Why is probabilistic software more difficult to secure than deterministic software?
+- What is the difference between direct and indirect prompt injection?
+- How is prompt injection similar to SQL injection?
+- Why should AI-generated output always be treated as untrusted input?
+- Why are guardrails considered a mitigation rather than a complete solution?
+- How can least privilege reduce the risks associated with AI agents?
+- What are the limitations of Human in the Loop as a security measure?
+- Why is removing personal information from a trained model more difficult than deleting it from a database?
+- How can AI bias become a cybersecurity problem?
+- How do deepfakes undermine trust and non-repudiation?
+- What are the long-term risks of model collapse?
+
+## Online Resources
+
+| Resource | Description |
+|---|---|
+| [OWASP GenAI Security Project](https://genai.owasp.org/) | Common security risks and defensive strategies for generative AI applications. |
+| [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | Framework for identifying and managing AI-related risks. |
+| [OWASP LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | Defensive guidance for reducing prompt injection risks. |
+| [Google Secure AI Framework](https://saif.google/) | Framework for developing and deploying secure AI systems. |
+| [Extracting Training Data from Large Language Models](https://arxiv.org/abs/2012.07805) | Research into memorization and privacy risks in language models. |
+| [On the Dangers of Stochastic Parrots](https://courses.cs.washington.edu/courses/cse390hb/24sp/files/stochastic_parrots.pdf) | Research into the ethical and societal risks of large language models. |
+| [C2PA](https://c2pa.org/) | Standards for digital content provenance and authenticity. |
