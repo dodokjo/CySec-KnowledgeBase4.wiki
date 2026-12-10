@@ -56,6 +56,7 @@
 
 
 ## Lecture 02 – Virtualization
+[View terminology in Lecture 02 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-02#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
