@@ -108,23 +108,40 @@ note: Outdated software does not always mean vulnerable software. Check the exac
 
 
 ### **Further Research**
-Is severity the same as risk?
-No. A vulnerability can have a high CVSS score, but the actual risk also depends on the system and its exposure. 
-Source: [FIRST-CVSS](https://www.first.org/cvss/)
 
-How did WannaCry spread, and how could it have been prevented?
-WannaCry spread by exploiting a vulnerability in the Windows SMB protocol using EternalBlue. Applying the MS17-010 security patch, disabling SMBv1 where unnecessary and using network segmentation could have helped prevent or limit its spread. 
-Source: [Microsoft-MS17-010 Security Bulletin](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010)
+**1. Why is patch management alone insufficient to secure a computer system?**
 
-### **Online Resources**
-* [NVD](https://nvd.nist.gov/): searching for CVEs and affected versions. Tags: CVE, vulnerabilities.
-* [FIRST](https://www.first.org/cvss/): understanding CVSS scores. Tags: severity, CVSS.
-* [CVE](https://www.cve.org/): Official catalogue of publicly disclosed vulnerabilities. Tags: CVE, vulnerabilities
-* [CVEdetailes](https://www.cvedetails.com/): Vulnerability research by product and version; used in Lab 1. Tags: CVSS, assessment
-* [Exploit-DB](https://www.exploit-db.com/): Archive of publicly documented exploits. Tags: Exploits, vulnerabilities
-* [Homebrew Documentation](https://docs.brew.sh/): Documentation for software inventory and patch management commands. Tags: macOS, commands
-* [Cloudflare-Mirai analysis](https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis/): Research resource for understanding the Mirai botnet. Tags: IoT, DDoS, malware. 
+**Answer:**
+Patch management fixes known software vulnerabilities, but it does not protect against every security threat. Weak passwords, phishing, physical access and incorrect configurations can still put a system at risk. Other security measures, such as least privilege, network segmentation and attack surface reduction, are also necessary.
 
+**Example:**
+A fully updated computer can still be compromised if a user reveals their password through phishing.
+
+**Connection to the course:**
+This question connects patch management in Lab 1 with attack surface reduction and defence in depth from Lecture 01.
+
+**Resources:**
+- [OWASP - Attack Surface Analysis Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html)
+- Lecture 01 slides
+- Lab 1 
+
+**2. Why does a high CVSS score not necessarily mean a high security risk?**
+
+**Answer:**
+CVSS measures the severity of a vulnerability on a scale from 0 to 10. However, actual security risk also depends on the affected software version, system exposure, potential impact and existing security controls. Therefore, CVSS scores should not be the only factor used when prioritising security updates.
+
+**Example:**
+A critical vulnerability in an isolated system may present less immediate risk than a lower-severity vulnerability in an internet-facing system.
+
+**Connection to the course:**
+This question connects vulnerability assessment, CVE, CVSS and patch management with the software inventory and vulnerability checks performed in Lab 1.
+
+**Resources:**
+- [FIRST - CVSS Specification](https://www.first.org/cvss/)
+- [NVD - National Vulnerability Database](https://nvd.nist.gov/)
+- [CVE Details](https://www.cvedetails.com/)
+- Lecture 01 slides
+- Lab 1 
 
 ### **Tools & Commands**
 Software inventory and updates
