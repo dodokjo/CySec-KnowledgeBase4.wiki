@@ -17,6 +17,7 @@ A categorised list of the security tools and commands used across all lectures. 
 - [Networking & Diagnostics](#networking--diagnostics)
 - [Vulnerability Scanning / Assessment](#vulnerability-scanning--assessment)
 - [Web Application Testing](#web-application-testing)
+- [AI Security & LLM Testing](#ai-security--llm-testing)
 - [Reverse Engineering & Binary Exploitation](#reverse-engineering--binary-exploitation)
 
 ---
@@ -223,6 +224,33 @@ Mostly services/sites rather than installed commands.
 | curl (by hand) (L08) | Replay a real request with one thing changed (e.g. another user's ID). | `curl -i 'http://127.0.0.1:8080/grades?id=10051' -H 'Cookie: session=...'` | Linux/macOS/Windows | [curl docs](https://curl.se/docs/) |
 | Burp Suite (Community) (L08) | Intercepting proxy (man-in-the-middle); Repeater to tweak and resend requests. | GUI | Linux/macOS/Windows | [Burp Suite](https://portswigger.net/burp/documentation) |
 | OWASP ZAP (L08) | Open-source interception proxy with automated scanning. | GUI | Linux/macOS/Windows | [OWASP ZAP](https://www.zaproxy.org/docs/) |
+
+## AI Security & LLM Testing
+<!-- Lecture 09 (Lab 9) -->
+
+Context: Evaluation of Large Language Model (LLM) behaviour, security controls and potential vulnerabilities within authorised testing environments.
+
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| ChatGPT (L09) | Evaluate LLM behaviour and safety controls. | Test harmless prompts and document model responses. | Web | [ChatGPT](https://chatgpt.com/) |
+| Gemini (L09) | Evaluate model behaviour and compare safety controls. | Compare responses to benign test cases. | Web | [Gemini](https://gemini.google.com/) |
+| Claude (L09) | Evaluate LLM behaviour and instruction handling. | Observe and document responses during authorised testing. | Web | [Claude](https://claude.ai/) |
+| Qwen (L09) | Compare LLM behaviour and safety mechanisms. | Evaluate responses using harmless test cases. | Web | [Qwen](https://chat.qwen.ai/) |
+| DeepSeek (L09) | Evaluate and compare LLM responses. | Document model behaviour during controlled testing. | Web | [DeepSeek](https://chat.deepseek.com/) |
+| Ollama (L09) | Run language models locally in a controlled environment. | Run a supported local model for authorised evaluation. | Linux/macOS/Windows | [Ollama](https://ollama.com/) |
+| Lakera Agent Breaker (L09) | Educational environment for studying AI agent security. | Study AI security risks within the provided training environment. | Web | [Lakera Agent Breaker](https://play.lakera.ai/agent-breaker) |
+| LLM Guardrails (L09) | Monitor model inputs and outputs for potentially unsafe content. | Apply input and output validation before processing model responses. | Cross-platform | Lecture 09 slides |
+| Agent Harness (L09) | Control model interactions, tool permissions and execution limits. | Restrict tool permissions and require approval for sensitive actions. | Cross-platform | Lecture 09 slides |
+
+LLM guardrails and agent harnesses are security mechanisms rather than standalone terminal commands.
+
+**Related tools and concepts from earlier lectures:**
+
+- **Lecture 02:** Virtualization and isolation — see [Virtualization](#virtualization).
+- **Lecture 04:** System logging and auditing — see [System Administration, Logging & Auditing](#system-administration-logging--auditing).
+
+These earlier topics are relevant to AI sandboxing, monitoring and secure agent execution.
+
 
 ## Reverse Engineering & Binary Exploitation
 <!-- Lecture 10 -->
