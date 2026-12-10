@@ -182,7 +182,7 @@ Copy/Paste disicpline: dont paste stuff thats personal
 * Google earth
 
 
-## Additional research
+# Additional research
 
 **Choose two or three of the Bluetooth attacks named on the slide and explain which design decision makes each one possible.**
 
