@@ -182,6 +182,45 @@ Copy/Paste disicpline: dont paste stuff thats personal
 * Google earth
 
 
+## Additional research
+
+**Choose two or three of the Bluetooth attacks named on the slide and explain which design decision makes each one possible.**
+
+- **Blueborne: Economy of mechanism**
+- Bluetooth's complex protocol stack and numerous features create a large attack surface.
+- **BIAS (BT Impersonation attacks)**: complete mediation
+- Bluetooth relies on previously established trust between devices, with insufficient authentication guarantees during reconnect.
+- **KNOB (key negotiation of BT)**: fail-safe defaults
+- security params are negotiated rather than enforcing sufficiently strong security by default.
+
+**What is the best protection against Bluetooth attacks?**
+
+- Disable BT when not needed. Removing the attack surface while disabled.
+- Firmware, OS updating
+- Remove unnecessary devices
+- Avoid pairing with unknown devices.
+- Strong authentic. during pairing
+
+**How to prevent or defend against attacks that use Rogue Access Points? Distinguish between what individuals and what organizations can do.**
+
+**Individuals**: 
+
+- disable auto wifi connects.
+- verify network identity before connect.
+- use hotspotting instead of random wifis
+
+**Orgs**:
+
+- monitor for unauthorized access points.
+- deploy wireless intrustion detection systems (WIDS)
+- Use wpa2/wpa3-enterprise with proper certificate validation.
+
+**Security principles**:
+
+- Economy of mechanism: Keep systems simple to reduce opportunities for vulns.
+- Complete mediation: verify authorization on every access rather than relying indefinitely on previous decisions.
+- Fail-safe defaults: default to denying access or enforcing secure behaviour.
+- Least privilege: grant only the permissions necessary to perform a task.
 
 # Summary
 OSINT: filter the noise of the internet to find what you need (signal)
