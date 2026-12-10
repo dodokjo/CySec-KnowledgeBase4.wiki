@@ -1,5 +1,5 @@
 ## Lecture 01 - Introduction to Cyber Security
-
+[View terminology in Lecture 01 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-01#terminology-glossary)
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
 | CIA Triad | A simplified security model based on confidentiality, integrity and availability. | Protecting information from disclosure, unauthorised modification and disruption. | Security Goals, Authenticity, Privacy | [NIST](https://csrc.nist.gov/glossary) |
