@@ -103,11 +103,11 @@ Collecting logs alone is not sufficient. Logs must also be monitored and reviewe
 
 Passwords should never be stored in plaintext. Instead, applications should use salted hashes and deliberately slow password hashing algorithms.
 
-Suitable algorithms include:
+Suitable password hashing algorithms include:
 
-- Argon2id
-- bcrypt
-- scrypt
+- Argon2id (recommended)
+- scrypt (alternative)
+- bcrypt (primarily for legacy systems)
 
 A unique salt prevents identical passwords from producing identical stored hashes and makes precomputed attacks less effective.
 
@@ -150,7 +150,7 @@ They help organizations avoid overlooking important security measures while supp
 | CIS Controls | Practical cybersecurity safeguards |
 | OWASP Top 10 | Awareness of major web application security risks |
 
-The NIST Cybersecurity Framework includes activities such as identifying risks, protecting systems, detecting incidents, responding to threats and recovering from incidents.
+The NIST Cybersecurity Framework 2.0 consists of six core functions: Govern, Identify, Protect, Detect, Respond and Recover.
 
 Organizations may also be subject to legal and regulatory requirements depending on their industry and location.
 
@@ -333,31 +333,48 @@ The principles covered in this lecture are also applicable to the Defend the Fla
 | Responsible Disclosure | Reporting vulnerabilities through appropriate channels |
 | Rules of Engagement | Rules defining the permitted scope of security testing |
 
+
 ## Tools & Commands
 
 The following commands are practical examples of tools relevant to defensive security, monitoring, backups and patch management.
 
-| Tool | Command | Purpose | Environment |
-|---|---|---|---|
-| tail | `tail -f access.log` | Monitor new log entries in real time | Linux |
-| grep | `grep "ERROR" application.log` | Find relevant entries in log files | Linux |
-| sha256sum | `sha256sum backup.tar` | Calculate a checksum for integrity verification | Linux |
-| tar | `tar -czf backup.tar.gz directory/` | Create a compressed archive for backup purposes | Linux |
-| apt | `apt list --upgradable` | Identify packages with available updates | Debian/Ubuntu |
+| Tool | Command | Purpose | Environment | Documentation |
+|---|---|---|---|---|
+| tail | `tail -f access.log` | Monitor new log entries in real time. | Linux | [Manual](https://man7.org/linux/man-pages/man1/tail.1.html) |
+| grep | `grep "ERROR" application.log` | Find relevant entries in log files. | Linux | [Manual](https://man7.org/linux/man-pages/man1/grep.1.html) |
+| sha256sum | `sha256sum backup.tar` | Calculate a checksum for comparison against a trusted reference. | Linux | [Manual](https://man7.org/linux/man-pages/man1/sha256sum.1.html) |
+| tar | `tar -czf backup.tar.gz directory/` | Create a compressed archive for backup purposes. | Linux | [Manual](https://man7.org/linux/man-pages/man1/tar.1.html) |
+| apt | `apt list --upgradable` | Identify packages with available updates based on local package information. | Debian/Ubuntu | [Manual](https://manpages.debian.org/stable/apt/apt.8.en.html) |
+
 
 ## Additional Research
 
+### Google's BeyondCorp Architecture
+
 Google's BeyondCorp architecture provides an example of implementing Zero Trust in an enterprise environment.
 
-Further research questions:
+**What makes a device trusted?**
 
-1. What makes a device trusted in the BeyondCorp model?
-2. Which security design principle does the BeyondCorp proxy embody?
-3. Which security design principle might the proxy violate?
-4. What potential single point of failure does the architecture introduce?
-5. How could this single point of failure affect incident response and recovery?
+Device trust is determined through device identity, inventory records, security configuration and patch status. Trust levels can change over time depending on the state of the device.
 
-Source: [BeyondCorp: A New Approach to Enterprise Security](https://research.google/pubs/pub43231/)
+**Which security design principle does the access proxy embody?**
+
+Complete mediation, because authorization is evaluated for each request to protected applications.
+
+**Which security design principle might the proxy violate?**
+
+Potentially economy of mechanism, because centralized access control introduces additional architectural complexity.
+
+**What potential single point of failure does the architecture introduce?**
+
+The access proxy and centralized access control infrastructure may become critical dependencies if sufficient redundancy is not implemented.
+
+**How could this affect incident response and recovery?**
+
+An outage could prevent legitimate users and incident response teams from accessing essential resources. Redundancy, failover mechanisms and independent emergency access procedures can reduce this risk.
+
+Source: [BeyondCorp: A New Approach to Enterprise Security (2014)](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/)
+
 
 ### Discussion Questions
 
@@ -373,17 +390,15 @@ Source: [BeyondCorp: A New Approach to Enterprise Security](https://research.goo
 
 | Resource | Description |
 |---|---|
-| [Saltzer and Schroeder (1975)](https://www.cs.virginia.edu/~evans/cs551/saltzer/) | Fundamental security design principles |
-| [BeyondCorp](https://research.google/pubs/pub43231/) | Google's approach to Zero Trust |
-| [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) | Cybersecurity risk management |
-| [CIS Controls](https://www.cisecurity.org/controls) | Practical security safeguards |
-| [OWASP Top 10](https://owasp.org/www-project-top-ten/) | Common web application security risks |
-| [CVE](https://www.cve.org/) | Publicly disclosed vulnerabilities |
-| [NVD](https://nvd.nist.gov/) | Vulnerability information and severity scores |
-| [CERT-IS](https://cert.is/) | Icelandic computer emergency response team |
-| [CISA Security Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories) | Cybersecurity alerts and advisories |
-| [Have I Been Pwned](https://haveibeenpwned.com/) | Checking exposure in known data breaches |
-| [picoCTF](https://picoctf.org/) | Educational cybersecurity challenges |
+| [Saltzer and Schroeder (1975)](https://www.cs.virginia.edu/~evans/cs551/saltzer/) | Fundamental security design principles. |
+| [BeyondCorp](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/) | Google's approach to Zero Trust. |
+| [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) | Cybersecurity risk management. |
+| [CIS Controls](https://www.cisecurity.org/controls) | Practical security safeguards. |
+| [OWASP Top 10](https://owasp.org/projects/top-ten) | Common web application security risks. |
+| [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | Secure password hashing and storage practices. |
+| [CERT-IS](https://cert.is/) | Icelandic computer emergency response team. |
+| [Have I Been Pwned](https://haveibeenpwned.com/) | Checking exposure in known data breaches. |
+
 
 ## References
 
