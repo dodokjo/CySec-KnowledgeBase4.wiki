@@ -483,6 +483,7 @@
 | Software Supply Chain Risk | The risk introduced by relying on potentially compromised external software or dependencies. | An unofficial software fork may contain a malicious backdoor. | Backdoor, Trust Boundary, Software Integrity | Lecture 13 slides; Further Studies |
 
 ## Lecture 14 - Phishing
+[View short definitions in Lecture 14 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-14#definitions)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
