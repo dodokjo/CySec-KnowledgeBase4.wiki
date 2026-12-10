@@ -53,29 +53,6 @@ Outside ML | Symbolic reasoning, knowledge representation, search & planning, ru
 <li>A forecast of connected IoT devices growing to over 50 billion by the mid-2030s (IoT Analytics, Oct 2025): more and more devices that will be controlled this way.</li>
 <li>A process flow for <strong>mortgage authorisation at a small bank</strong>: a huge, tangled diagram that shows how complex the real processes are that an "AI" interface would sit on top of.</li>
 </ul>
-<h2>Terminology</h2>
- [View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-13---ai-agents)
-
-| Term | Definition | Context / Example | Related Concepts | Source |
-| --- | --- | --- | --- | --- |
-| Reinforcement Learning (RL) | A machine learning method in which a system learns through rewards and penalties. | An AI system improves its decisions based on feedback from its actions. | Machine Learning, Feedback Learning | Lecture 13 slides |
-| Genetic Algorithm | An optimization method inspired by natural selection that improves candidate solutions over successive generations. | Selecting and improving possible solutions to a complex problem. | Evolutionary Programming, Optimization | Lecture 13 slides |
-| Deep Learning | A machine learning approach that uses neural networks with multiple layers. | Training a model to recognize patterns in large amounts of data. | Neural Networks, Machine Learning | Lecture 13 slides |
-| Retrieval-Augmented Generation (RAG) | A technique that provides an AI model with retrieved external information when generating responses. | An AI assistant retrieves information from internal company documents. | LLM, Information Retrieval, Context Window | Lecture 13 slides |
-| Training Data | Information used to teach a machine learning model. | Models may learn from books, source code, transcripts and public databases. | Dataset, Model Training, Data Quality | Lecture 13 slides; [Hugging Face Datasets](https://huggingface.co/datasets) |
-| Data Annotation | The process of adding labels or descriptions to data for machine learning. | Human experts classify examples used during model training. | Training Data, Supervised Learning | Lecture 13 slides |
-| A/B Testing | Comparing two versions of a system or response to evaluate their performance. | Human evaluators compare two AI-generated answers. | Human in the Loop, Model Evaluation | Lecture 13 slides |
-| Coding Agent | An AI agent designed to perform software development tasks. | An agent proposes code changes and checks whether software tests pass. | AI Agent, Software Development, Code Review | Lecture 13 slides |
-| Agent Autonomy | The degree to which an AI agent can make decisions and perform tasks independently. | A chatbot responds to questions, while a more autonomous agent can complete defined tasks. | AI Agent, Human Oversight | Lecture 13 slides |
-| Tool Calling | The mechanism through which an AI model requests the use of an external tool or function. | An assistant requests information from a document search tool. | AI Agent, API, Harness | Lecture 13 slides |
-| Agent Loop | A repeated process in which an agent evaluates information and performs actions until a stopping condition is reached. | An agent repeatedly checks whether an assigned task has been completed. | Control Flow, Tool Calling, Resource Consumption | Lecture 13 slides |
-| Agent Memory | Information retained or retrieved by an agent to support its decisions and tasks. | An assistant remembers the status of an unfinished task. | Context Window, RAG, Shared State | Lecture 13 slides |
-| Heartbeat | A periodic mechanism that allows an agent to check whether attention or action is required. | An assistant periodically checks for pending tasks. | Scheduling, Agent Autonomy, Monitoring | Lecture 13 slides |
-| Token Consumption | The number of tokens processed or generated during AI operations. | Monitoring token usage helps estimate costs and identify excessive processing. | Resource Consumption, Agent Loop, Cost Monitoring | Lecture 13 slides |
-| Cybersecurity Benchmark | A standardized evaluation used to measure cybersecurity capabilities. | Evaluating AI systems using controlled cybersecurity assessment tasks. | Model Evaluation, AI Security | Lecture 13 slides |
-| Dual-Use Technology | Technology that can be used for both legitimate and harmful purposes. | ARTEX is discussed as an example of security testing technology that was also misused. | Ethical Hacking, AI Security, Authorization | Lecture 13 slides; Further Studies |
-| Software Supply Chain Risk | The risk introduced by relying on potentially compromised external software or dependencies. | An unofficial software fork may contain a malicious backdoor. | Backdoor, Trust Boundary, Software Integrity | Lecture 13 slides; Further Studies |
-
 <h3>Agent:</h3>
 <ul>
 <li>A system where an LLM dynamically decides the control flow of an application.</li>
@@ -341,7 +318,9 @@ Slides used to make the point:
 
 ## Definitions
 
-Full definitions are on the [[Terminology Glossary]] page (Lecture 13 section). Short versions:
+[View full definitions in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-13---ai-agents)
+
+ Short versions:
 
 ### Agent:
 - A system where an LLM dynamically decides the control flow of an application.
