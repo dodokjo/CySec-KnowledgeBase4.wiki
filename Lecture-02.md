@@ -99,6 +99,8 @@ Managed by hypervisor | Example: Docker, Podman |
 
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-02--virtualization)
+
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
 | Virtualization | Abstracting physical computing resources to create and run virtual computing environments. | Running multiple virtual machines on one physical computer. | Hypervisor, Virtual Machine | [Red Hat](https://www.redhat.com/en/topics/virtualization/what-is-virtualization) |
