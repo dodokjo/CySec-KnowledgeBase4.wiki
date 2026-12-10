@@ -220,6 +220,7 @@ __No authentication__
 - Does not buy cover from an observer at both ends or cover from yourself - a login ends it.
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-07---computer-networks-part-2)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
