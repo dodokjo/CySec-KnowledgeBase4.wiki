@@ -267,6 +267,7 @@
 | IEEE 802.1X | A port-based network access control standard that requires authentication before granting normal network access. | Requiring authentication before allowing a device to join a corporate wired network. | Authentication, Access Control, Rogue Devices | Lecture 06b slides |
 
 ## Lecture 07 - Computer Networks (Part 2)
+[View terminology in Lecture 07 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-07#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
