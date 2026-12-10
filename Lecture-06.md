@@ -113,6 +113,7 @@ Copy/Paste disicpline: dont paste stuff thats personal
 
 ## Terminology Glossary
 **Lecture 06a - Open Source Intelligence (OSINT)**
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-06a---open-source-intelligence-osint)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
@@ -148,8 +149,9 @@ Copy/Paste disicpline: dont paste stuff thats personal
 | Doxing | Collecting and exposing someone's personal information without consent, often to intimidate or harm them. | Publishing someone's private address without their permission. | Privacy, Digital Footprint, Information Exposure | Lecture 06a slides |
 
 ## Lecture 06b - Computer Networks (Part 1)
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-06b---computer-networks-part-1)
 
-| Term | Definition | Context / Example | Related Concepts | Source |
+| Term | Definition | Context / Example | Related Concepts| Source |
 |---|---|---|---|---|
 | LAN (Local Area Network) | A network connecting devices within a limited geographical area. | Computers and printers connected within an office. | Switch, Router, Ethernet | Lecture 06b slides |
 | Network Switch | A network device that forwards frames to the appropriate ports based on MAC addresses. | Connecting computers within a local network. | LAN, MAC Address, Data Link Layer | Lecture 06b slides |
