@@ -405,11 +405,10 @@ Why isnt DNSSEC used everywhere?
 
 **Cheat sheet extraction**
 
-|Topic	Main | concept to remember |
-| --- | | --- |
+| Topic | Main concept to remember |
+| --- | --- |
 | NAT and UPnP | NAT translates addresses rather than enforcing security policies. UPnP allows internal devices to request incoming connections. Disabling it affects applications relying on automatic port forwarding. |
-| HTTPS inspection | | A trusted corporate intermediary establishes two separate TLS connections. This introduces another point of trust and potential compromise. |
-| DNS poisoning	| Redirects users to an incorrect IP address, but TLS certificate validation can prevent impersonation. |
+| HTTPS inspection | A trusted corporate intermediary establishes two separate TLS connections. This introduces another point of trust and potential compromise. |
+| DNS poisoning | Redirects users to an incorrect IP address, but TLS certificate validation can prevent impersonation. |
 | Browser protection | Automatic certificate validation, security warnings and HSTS. |
 | DNSSEC | Digitally signs DNS information to prevent undetected manipulation. Adoption is limited by complexity, maintenance costs and availability risks. |
-
