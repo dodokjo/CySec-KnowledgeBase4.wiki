@@ -97,6 +97,7 @@
 | Jump Host | An intermediate server used to provide controlled access to other systems or restricted networks. | Connecting through an authorised intermediate server to access a restricted environment. | SSH, Access Control, Network Segmentation | Lab 2 |
 
 # Lecture 03 – Command Line Interface
+[View terminology in Lecture 03 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-03#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
