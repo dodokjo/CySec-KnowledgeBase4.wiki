@@ -158,7 +158,7 @@ use dash (-) (bullet point) for multiple lines of plain text-->
 
 ## Additional research
 
-**1. Compare Meltdown, Spectre, and Downfall. What do they exploit, what can they reveal, and how do they challenge isolation between VMs?**
+### 1. Compare Meltdown, Spectre, and Downfall. What do they exploit, what can they reveal, and how do they challenge isolation between VMs?
 
 
 **Exploit**
@@ -208,7 +208,7 @@ use dash (-) (bullet point) for multiple lines of plain text-->
     - Microcode updates
 
 
-**2. Can you trust a container image?**
+### 2. Can you trust a container image?
 
 **How could an image be compromised before it runs? What can provenance, signatures, version pinning, and scanning protect against and what might they miss?**
 
@@ -251,7 +251,7 @@ Every link in the chain can be compromised.
 - Pinning: same image as last time?
 - Scanning: does it contain known problems?
 
-### Cheatsheet extraction
+#### Cheatsheet extraction
 
 Transient execution: speculative work gets rolled back architecturally, but cache/buffer state stays, so secrets leak through timing (Flush+Reload).
 
