@@ -79,7 +79,9 @@ Visual representation | Does the page look like a known brand? (reference-based 
 <li>Participants (<strong>n = 247</strong>) started to <strong>notice</strong> the delay at around <strong>4 seconds</strong>.</li>
 </ul>
 <h2>Definitions</h2>
-<p>Full definitions are on the [[Terminology Glossary]] page (Lecture 14 section). Short versions:</p>
+[View full terms in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-14---phishing)
+
+Short versions:
 <h3>ML-PWD:</h3>
 <ul>
 <li>Machine learning-based phishing website detector.</li>
