@@ -21,6 +21,8 @@ A categorised list of the security tools and commands used across all lectures. 
 - [Reverse Engineering & Binary Exploitation](#reverse-engineering--binary-exploitation)
 - [Secure Remote Access & Connectivity](#secure-remote-access--connectivity)
 - [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
+- [Threat Modelling & Security Controls](#threat-modelling--security-controls)
+- [AI Agents & Agent Security](#ai-agents--agent-security)
 ---
 
 ## System Inventory & Patch Management
@@ -307,3 +309,37 @@ These tools support vulnerability mitigation, system hardening, log monitoring, 
 Before applying security changes, maintain recoverable backups, coordinate configuration changes, verify service functionality and document modifications in the war log.
 
 **Sources:** Lecture 11 notes; Lab 11 – Defend the Flag; Lab 11 Playbook and War Log.
+
+
+## Threat Modelling & Security Controls
+<!-- Lecture 12 -->
+
+During Lecture 12, we worked in pairs, answered questions about security habits using the STRIDE model, and presented our answers to the class in 2–3 minutes.
+
+Afterwards, we continued working on **Lab 11, Day 2 – The Mending**.
+
+No new tools or commands were introduced. Existing tools are documented under Lecture 11:
+
+- [Secure Remote Access & Connectivity](#secure-remote-access--connectivity)
+- [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
+
+**Sources:** Lecture 12 slides; Classroom activity; Lab 11.
+
+
+## AI Agents & Agent Security
+<!-- Lecture 13 -->
+
+Lecture 13 discussed AI agents, coding agents, agent harnesses, training data and cybersecurity benchmarks, including SWE-agent, CyberGym, Freehand and ARTEX.
+
+These were discussed as examples rather than practical tools used during the lab.
+
+After the lecture, we continued working on **Lab 11, Day 3 – The Melee**, focusing on defence, log monitoring, vulnerability mitigation and service recovery.
+
+Existing tools and commands are documented under:
+
+- [AI Security & LLM Testing](#ai-security--llm-testing)
+- [System Administration, Logging & Auditing](#system-administration-logging--auditing)
+- [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
+
+**Sources:** Lecture 13 slides; Quiz 13; Lab 11; Playbook and War Log.
+
