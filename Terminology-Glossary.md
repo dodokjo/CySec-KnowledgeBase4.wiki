@@ -169,6 +169,7 @@
 | SUID (Set User ID) | A Unix permission mechanism that allows an executable to run with the effective user ID of its file owner. | The passwd program temporarily obtains the privileges needed to update password information. | File Permissions, Privilege Escalation | [Linux Manual – execve](https://man7.org/linux/man-pages/man2/execve.2.html) |
 
 ## Lecture 05 - Cryptography
+[View terminology in Lecture 05 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-05#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
