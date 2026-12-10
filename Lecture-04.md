@@ -217,4 +217,18 @@ A content hash alone cannot detect permission or ownership changes. Therefore, A
 `pull "Added " | grep -v do_not_include_me > created.txt`
 
 ### Additional Research
+
+**Attacks from Outside the CPU**
+
+DMA (Direct Memory Access) Attacks: a bus master reads and writes physical memory with the kernel not in the path. Thunderspy (2020) used this over Thunderbolt on an affected laptop, locked and encrypted.
+
+**How does the attack work?**
+
+**Why do neither accounts, permissions, or
+encryption stop it?**
+
+**And what does stop it, short of replacing the machine?**
+
+**Run Spycheck on your own laptop: is it affected, and now what**
+
 ### Online Resources
