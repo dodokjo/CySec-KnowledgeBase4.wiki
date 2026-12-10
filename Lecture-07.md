@@ -345,3 +345,71 @@ Unauthorized scanning can be a criminal offence!
 
 ## Additional Research
 
+**Trusting the inside**: UPnP asks the NAT router for a forward and the mapping stays. Why does that make NAT not a firewall? What breaks when you switch UPnP off?
+
+- NAT allows multiple devices on a private network to share a public IP
+
+A side effect NAT is unsolicited incoming connections are usually unable to reach internal devices - no mapping to tell the router where the traffic goes.
+
+- UPnP allows apps and devices inside the network to auto request port forwards from the router.
+
+- This means NAT is an address translation mechanism, not a security policy (firewall)
+
+Untrusted apps inside the network can request port forwards thru UPnP - exposing an internal service without the user's knowledge. The mapping may persist after the app stops using it.
+
+A firewall is designed to enforce rules about which traffic is permitted.
+
+When UPnP is disabled apps that depend on automatically established incoming connections may stop working properly:
+
+- P2P apps, onlines games, remote access.
+
+Key takeaway: NAT provides incidental protection but not be relied upon as a firewall substitute.
+
+
+**Inspecting HTTPS**: A corporate firewall reads TLS end-to-end encrypted traffic. How can it do that? In what way could this weaken security instead if increasing it?
+
+The firewall acts as a intermediary, creating two separate encrypted connections, decrypting and inspecting traffic between them.
+
+Weaknesses:
+
+- Firewall becomes a point of failure containing sensitive info.
+- May perform weaker certif. validation than the browser.
+- Compromising the corp. certif. authority could have serious consequences.
+- Genuine end to end confidentiality is lost.
+
+Key takeaway: TLS inspection increases visibility for the org at the cost of introducing another trusted intermediary.
+
+**Poisoned names**: A DNS resolver is lied to, so the bank’s domain name gets mapped to the attacker’s IP address. Can they read the session? What protects you against this attack? What do browsers do to protect users that don’t understand the technology? Look up DNSSEC — the fix exists, so why is it not used everywhere?
+
+DNS translates domain names into IP. DNS poison means that this translation has been manipulated.
+
+The attacker cannot read the the session normally, given HTTPS is correctly implemented.
+
+The attacker still needs to prove to your browser they are the bank, they would usually lack a valid TLS certif. and corresponding private key for the bank's domain.
+
+Controlling where the connection goes is != controlling the identity of its destination.
+
+Browsers automatically perform certif. validation, display prominent warnings when validation fails, and use mechanisms suchs as HSTS (HTTP Strict Transport Security) to enforce HTTPS and prevent users from bypassing certain certificate errors.
+
+**DNSSEC** - Adds digital signatures to DNS records, allowing a validating resolver to verify that DNS info is authentic and has not been altered.
+
+DNSSEC = verifies whether the DNS answer is authentic.
+
+TLS certificate = verifies whether the server is authorised to represent the requested domain.
+
+Why isnt DNSSEC used everywhere?
+
+- Additiona config and maintenance complexity.
+- Crypto keys need to be managed and periodically replaced.
+- Config mistakes can make legit websites completely inaccessible.
+
+**Cheat sheet extraction**
+
+|Topic	Main | concept to remember |
+| --- | | --- |
+| NAT and UPnP | NAT translates addresses rather than enforcing security policies. UPnP allows internal devices to request incoming connections. Disabling it affects applications relying on automatic port forwarding. |
+| HTTPS inspection | | A trusted corporate intermediary establishes two separate TLS connections. This introduces another point of trust and potential compromise. |
+| DNS poisoning	| Redirects users to an incorrect IP address, but TLS certificate validation can prevent impersonation. |
+| Browser protection | Automatic certificate validation, security warnings and HSTS. |
+| DNSSEC | Digitally signs DNS information to prevent undetected manipulation. Adoption is limited by complexity, maintenance costs and availability risks. |
+
