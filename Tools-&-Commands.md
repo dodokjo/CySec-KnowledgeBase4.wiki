@@ -11,6 +11,8 @@ A categorised list of the security tools and commands used across all lectures. 
 - [System Administration, Logging & Auditing](#system-administration-logging--auditing)
 - [File Integrity & Hardening](#file-integrity--hardening)
 - [Virtualization](#virtualization)
+- [Cryptography & Key Management](#cryptography--key-management)
+- [Linux Privilege Escalation & Security Auditing](#linux-privilege-escalation--security-auditing)
 - [OSINT / Reconnaissance](#osint--reconnaissance)
 - [Networking & Diagnostics](#networking--diagnostics)
 - [Vulnerability Scanning / Assessment](#vulnerability-scanning--assessment)
@@ -130,6 +132,41 @@ Context: Windows administration and scripting.
 | Name | Purpose | Basic Syntax / Usage | OS | Documentation |
 |---|---|---|---|---|
 | qemu-img (L02) | Convert a VM disk image between formats (e.g. qcow2 → vdi). | `qemu-img convert -O vdi input.qcow2 output.vdi` | Linux/macOS/Windows | [QEMU qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) |
+
+## Cryptography & Key Management
+<!-- Lecture 05 -->
+
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| /dev/urandom (L05) | Provides cryptographically secure random bytes from the operating system. | Read random bytes from `/dev/urandom`. | Linux/macOS | `man urandom` |
+| getrandom() (L05) | Obtain secure random bytes directly from the Linux kernel. | Use the `getrandom()` system call. | Linux | `man getrandom` |
+| OpenSSL (L05) | Cryptographic toolkit supporting encryption, hashing, certificates and key management. | `openssl version` | Linux/macOS/Windows | [OpenSSL](https://docs.openssl.org/) |
+| Argon2id (L05) | Memory-hard password hashing function recommended for secure password storage. | Use a trusted implementation with a unique salt and appropriate work factor. | Cross-platform | [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) |
+| scrypt (L05) | Memory-hard password hashing and key derivation function. | Use a trusted cryptographic library for password hashing. | Cross-platform | [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) |
+| bcrypt (L05) | Password hashing function with a configurable work factor. | Use a trusted bcrypt implementation for password hashing. | Cross-platform | [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) |
+| PBKDF2 (L05) | Derives cryptographic keys from passwords using a salt and iteration count. | Use a trusted library with an appropriate iteration count. | Cross-platform | [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) |
+
+Argon2id, scrypt, bcrypt and PBKDF2 are cryptographic functions rather than standalone terminal commands.
+
+**Related command from an earlier lecture:** `sha256sum`, documented in [Command-Line / Text Processing (Linux) — Lecture 03](#command-line--text-processing-linux), is relevant to the hashing concepts discussed in Lecture 05.
+
+## Linux Privilege Escalation & Security Auditing
+<!-- Lecture 05 (Lab 5) -->
+
+Context: Linux security auditing and the identification of privilege-management misconfigurations in an authorised, isolated virtual machine.
+
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| LinPEAS (L05) | Identify potential Linux security misconfigurations during authorised security assessments. | Review security audit findings in an isolated lab environment. | Linux | [PEASS-ng](https://github.com/peass-ng/PEASS-ng) |
+
+**Commands reused from earlier lectures:**
+
+- **Lecture 02:** `qemu-img` — see [Virtualization](#virtualization).
+- **Lecture 03:** `ls`, `cp`, `man`, `cat`, `tee`, `chmod`, `sudo`, `nano`, `find` and `awk` — see [Command-Line / Text Processing (Linux)](#command-line--text-processing-linux).
+- **Lecture 04:** `sudo -l` and file permission and ownership management — see [System Administration, Logging & Auditing](#system-administration-logging--auditing).
+
+The commands are documented in their original sections to avoid duplication.
+
 
 ## OSINT / Reconnaissance
 <!-- Lecture 06 -->
