@@ -415,3 +415,25 @@
 | Responsible Disclosure | Reporting discovered vulnerabilities through appropriate channels and allowing time for remediation before coordinated publication. | A researcher reports a vulnerability to the system owner or CERT-IS. | Coordinated Disclosure, Bug Bounty, Ethical Hacking | Lecture 11 slides; [CERT-IS](https://cert.is/) |
 | Rules of Engagement | Rules defining the authorized scope, limitations and permitted activities of security testing. | Participants in a CTF may only test explicitly authorized systems during permitted periods. | Authorization, Scope, Ethical Hacking, CTF | Lecture 11 slides; Lab 11 |
 
+
+## Lecture 12 - Threat Modelling
+
+| Term | Definition | Context / Example | Related Concepts | Source |
+| --- | --- | --- | --- | --- |
+| Threat Modelling | A structured process of identifying assets, potential threats, adversaries and suitable security controls. | Evaluating what automatic updates protect against and what risks remain. | Risk Management, STRIDE, Security Controls | Lecture 12 slides |
+| Asset | Something valuable that needs to be protected. | User accounts, personal files, money or service availability. | Confidentiality, Integrity, Availability | Lecture 12 slides |
+| Threat | A potential event or action that could cause harm to an asset. | Unauthorized access to a user's account. | Asset, Risk, Vulnerability | Lecture 12 slides |
+| Adversary | A person or group that intentionally attempts to compromise an asset or system. | A cybercriminal attempting to steal login credentials. | Threat Actor, Threat, Attack Surface | Lecture 12 slides |
+| Security Control | A measure used to prevent, detect or reduce the impact of security incidents. | Automatic updates, screen locking and backups. | Risk Mitigation, Defense in Depth | Lecture 12 slides |
+| Preventive Control | A security measure designed to prevent incidents or reduce their likelihood. | Automatic updates fix known software vulnerabilities. | Patch Management, Risk Mitigation | Lecture 11 and 12 slides |
+| Detective Control | A security measure designed to identify suspicious activity or security incidents. | Monitoring logs to identify unauthorized access attempts. | Logging, Monitoring, IDS | Lecture 12 slides |
+| Corrective Control | A security measure that reduces damage and supports recovery after an incident. | Restoring a damaged system from a backup. | Recovery, Incident Response, Backups | Lecture 11 and 12 slides |
+| Trust Boundary | A point where data or operations cross between environments with different levels of trust. | Installing a software update requires trusting the software provider and the update's integrity. | Trust, Supply Chain Security, Integrity | Lecture 12 slides |
+| STRIDE | A threat modelling framework that categorizes threats into six main types. | Using the six categories to identify threats that a security control does not address. | Threat Modelling, Risk Assessment | Lecture 12 slides |
+| Spoofing | Pretending to be another user, system or trusted identity. | A phishing message impersonates a legitimate organization. | Authentication, Identity, Phishing | Lecture 12 slides; Quiz 12 |
+| Tampering | Unauthorized modification of data, software or system configurations. | A software update is modified before reaching its intended recipient. | Integrity, Digital Signatures | Lecture 12 slides |
+| Repudiation | Denying an action when there is insufficient evidence to prove who performed it. | A user denies making a change because no reliable audit record exists. | Non-repudiation, Accountability, Auditing | Lecture 12 slides |
+| Information Disclosure | Unauthorized exposure of sensitive or confidential information. | A private key is accidentally committed to a repository. | Confidentiality, Information Exposure | Lecture 12 slides; Quiz 12 |
+| Denial of Service (DoS) | Preventing legitimate users from accessing a system or service. | A service becomes unavailable because its resources are exhausted. | Availability, DDoS, Rate Limiting | Lecture 12 slides |
+| Elevation of Privilege | Gaining permissions beyond those originally authorized. | A compromised application gains administrative privileges. | Privilege Escalation, Authorization, Least Privilege | Lecture 12 slides |
+
