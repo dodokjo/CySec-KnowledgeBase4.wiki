@@ -47,7 +47,9 @@ We worked with software inventory, patch management and vulnerability assessment
 3. Look for known vulnerabilities.
 
 note: Outdated software does not always mean vulnerable software. Check the exact version first.
+
 ### **Terminology Glossary**
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-01--introduction-to-cyber-security)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
