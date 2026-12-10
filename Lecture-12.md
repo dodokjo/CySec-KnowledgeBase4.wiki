@@ -35,6 +35,7 @@ Habit: Automatic updates
 Type: preventive. It closes known holes, but it doesn't notice an attack or help you recover from one.
 
 Every control/habit is analyzed by answering these, in this order:
+
 **1. What does it protect against, and from whom?**
 - bugs that someone has already fixed.
 - whoever is scanning for the version you are still running.
