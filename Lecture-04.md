@@ -231,4 +231,17 @@ encryption stop it?**
 
 **Run Spycheck on your own laptop: is it affected, and now what**
 
+
+
+What it is and why the attack works:
+
+DMA -> peripheral attached can use physical memory without the regular OS restrictions. The attack happens when this physical memory is altered or read and because the usual preventative mechanisms (accounts, permissions, disk encryption) exist on a different layer, they can't step in - making it a successful attack method.
+
+Prevention:
+Hardware restricting memory regions peripherals can access.
+Turning off the machine completely.
+Firmware and security updates.
+
+
+
 ### Online Resources
