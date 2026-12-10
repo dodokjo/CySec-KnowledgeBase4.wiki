@@ -14,5 +14,5 @@ Collaborative notes from our Cyber Security lectures.
 - [[Lecture 10: Binary Exploitation|Lecture 10]]
 - [[Lecture 11: Defense|Lecture 11]]
 - [[Lecture 12: Threat Modelling |Lecture 12]]
-- [[Lecture 13]] ?
-- [[Lecture 14]] ?
+- [[Lecture 13: AI Agents (Guest Lecture)|Lecture 13]]
+- [[Lecture 14: Phishing (Guest Lecture)|Lecture 14]]
