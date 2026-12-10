@@ -114,6 +114,7 @@ print(out.decode(errors="ignore"))
 - Many functions gained _s variants (e.g. strcpy_s) that do bounds checks automatically.
 
 ## Terminology glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-10---binary-exploitation)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
