@@ -233,42 +233,43 @@ __Start from a real one__: f12 -> Network -> right click -> copy as cURL. Then c
     - the open source alt to Burp, offers automated scanning.
 
 
-## Definitions
+## Terminology Glossary
 
-| Term | Definition |
-|---|---|
-| Attack Surface | All potential entry points through which a system can be attacked. |
-| OWASP | A non-profit foundation focused on improving software security. |
-| SQL Injection (SQLi) | A vulnerability where untrusted input is interpreted as part of an SQL command. |
-| Parameterised Query | A database query that separates SQL instructions from user-supplied data. |
-| IDOR | Insecure Direct Object Reference. A vulnerability caused by missing authorization checks when accessing objects. |
-| BOLA | Broken Object Level Authorization. An API vulnerability where access permissions for individual objects are not properly verified. |
-| Path Traversal | A vulnerability that allows access to files outside the intended directory. |
-| Local File Inclusion (LFI) | A vulnerability where an application includes unintended local files. |
-| Cross-Site Scripting (XSS) | A vulnerability that allows malicious scripts to execute in another user's browser. |
-| Stored XSS | Malicious input is stored by an application and executed when users view the affected content. |
-| Reflected XSS | Malicious input is immediately returned in an application's response. |
-| DOM-based XSS | XSS caused by unsafe processing of data within the browser's Document Object Model. |
-| Authentication | Verifying the identity of a user or system. |
-| Authorization | Determining which resources and actions a user is permitted to access. |
-| Session ID | An identifier used to associate requests with an established session. |
-| Session Hijacking | Taking control of another user's authenticated session. |
-| JWT | JSON Web Token. A compact format for representing claims between systems. |
-| HttpOnly | A cookie attribute that prevents client-side JavaScript from reading the cookie. |
-| CSP | Content Security Policy. A browser security mechanism that restricts which resources and scripts may be loaded or executed. |
-| MFA | Multi-Factor Authentication. Authentication using two or more distinct types of verification factors. |
-| OAuth 2.0 | A framework for delegating authorization without sharing user credentials with the application. |
-| OIDC | OpenID Connect. An identity layer built on top of OAuth 2.0. |
-| SSO | Single Sign-On. A mechanism allowing users to authenticate once and access multiple applications. |
-| Bearer Token | A credential that grants access to whoever possesses it, subject to its validity and permissions. |
-| Scope | A restriction defining the permissions granted to an access token. |
-| PKCE | Proof Key for Code Exchange. A mechanism that protects OAuth authorization code exchanges. |
-| Passkey | A public-key authentication credential that does not require a shared password. |
-| WebAuthn | A web standard for public-key authentication. |
-| Consent Phishing | Manipulating users into granting permissions to a malicious application. |
-| Defense in Depth | Implementing multiple complementary layers of security. |
-| Least Privilege | Granting only the permissions necessary to perform a task. |
-| Interception Proxy | A tool used to inspect and modify HTTP traffic between a client and a server. |
+| Term | Definition | Context / Example | Related Concepts | Source |
+| --- | --- | --- | --- | --- |
+| Attack Surface | All potential entry points through which a system can be attacked. | Web forms, API endpoints, HTTP headers, cookies and third-party dependencies. | Attack Surface Reduction, Input Validation | Lecture 08 slides |
+| OWASP | A non-profit foundation focused on improving software security. | Developers use the OWASP Top 10 to understand common web application security risks. | OWASP Top 10, Web Security | [OWASP](https://owasp.org/www-community/) |
+| SQL Injection (SQLi) | A vulnerability where untrusted input is interpreted as part of an SQL command. | An insecure login form may expose database information to unauthorized users. | Injection, Database Security, Parameterised Query | [PortSwigger - SQL Injection](https://portswigger.net/web-security/sql-injection); [OWASP - SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection); Lab 8 |
+| Parameterised Query | A database query that separates SQL instructions from user-supplied data. | A database driver treats user input as data rather than executable SQL instructions. | SQL Injection, Prepared Statements | Lecture 08 slides; [PortSwigger - SQL Injection](https://portswigger.net/web-security/sql-injection) |
+| IDOR | Insecure Direct Object Reference. A vulnerability caused by missing authorization checks when accessing objects. | A user can access another user's private records because ownership is not verified. | Authorization, BOLA, Broken Access Control | Lecture 08 slides; Lab 8 |
+| BOLA | Broken Object Level Authorization. An API vulnerability where access permissions for individual objects are not properly verified. | An API returns private information to a user without checking their permissions. | IDOR, API Security, Authorization | Lecture 08 slides |
+| Path Traversal | A vulnerability that allows access to files outside the intended directory. | An insecure file download feature exposes files outside its approved directory. | LFI, File Access, Input Validation | [PortSwigger - Path Traversal](https://portswigger.net/web-security/file-path-traversal); Lab 8 |
+| Local File Inclusion (LFI) | A vulnerability where an application includes unintended local files because of unsafe input handling. | A web application includes a local file that should not be accessible. | Path Traversal, File Inclusion | Lecture 08 slides; Lab 8 |
+| Cross-Site Scripting (XSS) | A vulnerability that allows malicious scripts to execute in another user's browser. | A website incorrectly renders untrusted content as executable JavaScript. | Browser Security, Output Encoding, CSP | [PortSwigger - XSS](https://portswigger.net/web-security/cross-site-scripting); [OWASP - XSS](https://owasp.org/www-community/attacks/xss/) |
+| Stored XSS | Malicious input is stored by an application and executed when users view the affected content. | An unsafe comment is saved and later displayed in another user's browser. | XSS, Persistent Content, Output Encoding | [PortSwigger - XSS](https://portswigger.net/web-security/cross-site-scripting); Lab 8 |
+| Reflected XSS | Malicious input is immediately returned in an application's response and executed in the user's browser. | A search page displays untrusted input without appropriate output encoding. | XSS, HTTP Response, Output Encoding | [PortSwigger - XSS](https://portswigger.net/web-security/cross-site-scripting); Lab 8 |
+| DOM-based XSS | XSS caused by unsafe handling of untrusted data within client-side JavaScript and the Document Object Model (DOM). | JavaScript inserts untrusted content into a webpage without handling it safely. | DOM, JavaScript, Client-Side Security | Lecture 08 slides; [PortSwigger - XSS](https://portswigger.net/web-security/cross-site-scripting) |
+| Authentication | Verifying the identity of a user or system. | A user signs in using a password or passkey. | MFA, Identity, Authorization | Lecture 08 slides |
+| Authorization | Determining which resources and actions a user is permitted to access. | A student is permitted to view their own grades but not another student's grades. | Authentication, Access Control, IDOR | Lecture 08 slides; Lab 8 |
+| Session ID | An identifier used to associate requests with an established session. | A website uses a session cookie to recognize an authenticated user across requests. | Cookies, Session Management, Session Hijacking | [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) |
+| Session Hijacking | Taking unauthorized control of another user's authenticated session. | A compromised session credential may allow unauthorized access to an account. | Session ID, Cookies, XSS | Lecture 08 slides; [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) |
+| JWT | JSON Web Token. A compact format for representing claims between systems. A signed JWT provides integrity protection but does not automatically encrypt its contents. | A web application uses a signed token to represent a user's identity or permissions. | Token Authentication, Base64url, HMAC | Lecture 08 slides; [JWT.io](https://jwt.io/); Lab 8 |
+| HttpOnly | A cookie attribute that prevents client-side JavaScript from reading the protected cookie. | A website protects its session cookie against direct access through JavaScript. | Cookies, XSS, Session Security | Lecture 08 slides; [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) |
+| CSP | Content Security Policy. A browser security mechanism that restricts which resources and scripts may be loaded or executed. | A website restricts scripts to approved sources to reduce the impact of XSS. | HTTP Headers, XSS Prevention, Browser Security | Lecture 08 slides |
+| MFA | Multi-Factor Authentication. Authentication using two or more distinct types of verification factors. | A user signs in using a password and an authenticator application. | Authentication, Account Security, Identity | Lecture 08 slides |
+| OAuth 2.0 | A framework for delegating authorization without sharing user credentials with the application. | An application receives limited permission to access a user's calendar. | Access Token, Scope, OIDC | Lecture 08 slides |
+| OIDC | OpenID Connect. An identity layer built on top of OAuth 2.0. | An application receives an ID token from a trusted identity provider after authentication. | OAuth 2.0, ID Token, Authentication | Lecture 08 slides |
+| SSO | Single Sign-On. A mechanism allowing users to authenticate once and access multiple trusted applications. | A university account provides access to several educational services. | Identity Provider, Federated Identity, OIDC | Lecture 08 slides |
+| Bearer Token | A credential that grants access to whoever possesses it, subject to its validity and permissions. | An application presents a valid access token when requesting an authorized API resource. | OAuth 2.0, Access Token, Session Security | Lecture 08 slides |
+| Scope | A restriction defining the permissions granted to an access token. | An application receives permission to read calendar events without permission to modify them. | OAuth 2.0, Authorization, Least Privilege | Lecture 08 slides |
+| PKCE | Proof Key for Code Exchange. A mechanism that protects OAuth authorization code exchanges against unauthorized use of intercepted authorization codes. | An application uses PKCE during the OAuth authorization code flow. | OAuth 2.0, Authorization Code, Token Security | Lecture 08 slides |
+| Passkey | A public-key authentication credential that does not require a shared password. | A user signs in using a device that proves possession of a private key. | WebAuthn, Public-Key Cryptography, Authentication | Lecture 08 slides |
+| WebAuthn | A web standard for public-key authentication. | A website authenticates a user through a passkey or a compatible security key. | Passkeys, Digital Signature, Authentication | Lecture 08 slides |
+| Consent Phishing | Manipulating users into granting permissions to a malicious application. | A user is deceived into approving unnecessary permissions on a consent screen. | OAuth 2.0, Social Engineering, Scope | Lecture 08 slides |
+| Defense in Depth | Implementing multiple complementary layers of security. | A web application uses authentication, server-side validation and CSP together. | Layered Security, Access Control, Least Privilege | Lecture 08 slides |
+| Least Privilege | Granting only the permissions necessary to perform a task. | A database account receives only the permissions required by the web application. | Authorization, Access Control, Defense in Depth | Lecture 08 slides |
+| Intercepting Proxy | A tool used to inspect and modify HTTP traffic between a client and a server during authorized security testing. | A developer uses Burp Suite or OWASP ZAP to examine application requests and responses. | HTTP, Burp Suite, OWASP ZAP | [Burp Suite Documentation](https://portswigger.net/burp/documentation/desktop); [OWASP ZAP](https://www.zaproxy.org/); Lab 8 |
+
 
 Sources:
 - L08 – Web Security, lecture slides.
