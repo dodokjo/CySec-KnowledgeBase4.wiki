@@ -108,6 +108,7 @@ sha256 --> File content hash
 A content hash alone cannot detect permission or ownership changes. Therefore, AIDE monitors both content and metadata.
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-04---operating-systems)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
