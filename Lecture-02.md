@@ -207,7 +207,8 @@ use dash (-) (bullet point) for multiple lines of plain text-->
     - Dedicated/single-tenant hosts
     - Microcode updates
 
-2. Can you trust a container image? 
+
+**2. Can you trust a container image?**
 
 **How could an image be compromised before it runs? What can provenance, signatures, version pinning, and scanning protect against and what might they miss?**
 
