@@ -154,6 +154,7 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 - `cmd | tee log.txt` writes the file and passes the stream on, so a long run can be watched and saved at the same time.
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-03--command-line-interface)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
