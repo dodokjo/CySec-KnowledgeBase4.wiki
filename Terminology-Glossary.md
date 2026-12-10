@@ -205,6 +205,7 @@
 | LinPEAS | A Linux security enumeration tool that identifies potential privilege escalation weaknesses and insecure configurations. | Reviewing permission and configuration weaknesses in an authorised laboratory VM. | Reconnaissance, Privilege Escalation, SUID, Sudo, Cron | Lab 5 |
 
 ## Lecture 06a - Open Source Intelligence (OSINT)
+[View terminology in Lecture 06a notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-06#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
@@ -240,6 +241,7 @@
 | Doxing | Collecting and exposing someone's personal information without consent, often to intimidate or harm them. | Publishing someone's private address without their permission. | Privacy, Digital Footprint, Information Exposure | Lecture 06a slides |
 
 ## Lecture 06b - Computer Networks (Part 1)
+[View terminology in Lecture 06b notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-06#lecture-06b---computer-networks-part-1)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
