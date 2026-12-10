@@ -329,9 +329,17 @@ No new tools or commands were introduced. Existing tools are documented under Le
 ## AI Agents & Agent Security
 <!-- Lecture 13 -->
 
+## AI Agents & Agent Security
+<!-- Lecture 13 -->
+
 Lecture 13 discussed AI agents, coding agents, agent harnesses, training data and cybersecurity benchmarks, including SWE-agent, CyberGym, Freehand and ARTEX.
 
-These were discussed as examples rather than practical tools used during the lab.
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| Hugging Face Datasets (L13) | Browse and inspect AI training datasets. | Use the dataset viewer to inspect individual training examples. | Web | [Hugging Face Datasets](https://huggingface.co/datasets) |
+| YARA (L13) | Identify files using pattern-matching rules for malware analysis. | `yara rules.yar sample.bin` | Linux/macOS/Windows | [YARA documentation](https://yara.readthedocs.io/) |
+
+These tools were discussed during the lecture rather than used during the lab.
 
 After the lecture, we continued working on **Lab 11, Day 3 – The Melee**, focusing on defence, log monitoring, vulnerability mitigation and service recovery.
 
@@ -341,5 +349,4 @@ Existing tools and commands are documented under:
 - [System Administration, Logging & Auditing](#system-administration-logging--auditing)
 - [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
 
-**Sources:** Lecture 13 slides; Quiz 13; Lab 11; Playbook and War Log.
-
+**Sources:** Lecture 13 slides; Lecture 13 notes; Quiz 13; Lab 11; Playbook and War Log.
