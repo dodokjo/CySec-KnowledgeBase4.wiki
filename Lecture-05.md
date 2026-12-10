@@ -73,4 +73,26 @@ Can be predicted if its internal state is known | Observing previous outputs sho
 | Key Lifecycle Management | Managing cryptographic keys throughout their generation, storage, use, replacement and retirement. | Replacing a compromised private key and updating the systems that trust it. | Key Generation, Key Rotation, Secret Management | Lecture 05 slides |
 | LinPEAS | A Linux security enumeration tool that identifies potential privilege escalation weaknesses and insecure configurations. | Reviewing permission and configuration weaknesses in an authorised laboratory VM. | Reconnaissance, Privilege Escalation, SUID, Sudo, Cron | Lab 5 |
 
+## Additional Research
+
+**The eMudhra keys were valid for about eighteen months before anyone noticed. What check would have caught a one-byte private key at issuance, and why does no authority appear to run it?**
+
+Normal certificiate validation does not guarantee a secure private key - a weak key check at issuance could have detected the problem.
+
+
+**Why is a password manager’s master password not subject to the work-factor argument in the same way?**
+
+They are often human selected, the security depends on it being unpredictable - added security with Argon2id to make pw guessing expensive for an attacker.
+
+**Post-quantum key exchange: which rows of the table above are actually threatened, and which are not?**
+
+Symmetric cartography - Alice and bob share the same secret key
+
+Asymmetric cartography - related key pairs, one is public, the other is secret - More threatened by quantum computing 
+
+**What stops an attacker who records today’s traffic from reading it after stealing the server’s key next year?**
+
+The permanent server key is not the key used to encrypt all your traffic. Temporary session keys are established and discarded after use.
+
+
 
