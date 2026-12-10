@@ -372,10 +372,3 @@ rule DebuggerCheck__PEB : AntiDebug DebuggerCheck
 - **Did we have the safe internet use talk yet?** Why are clones of a removed security tool likely to be backdoored? Compare with *Software Supply Chain Risk* and *Hallucination Squatting* in the glossary.
 - Is an agent that "decides the least" (FREEHAND) compatible with least privilege and HITL from [[Lecture 09]]?
 
-## Online Resources
-
-- [[Hugging Face Datasets](https://huggingface.co/datasets)](https://huggingface.co/datasets): where the training data shown in the lecture is hosted
-- [[CyberGym (GitHub)](https://github.com/sunblaze-ucb/cybergym)](https://github.com/sunblaze-ucb/cybergym) and [[paper on arXiv](https://arxiv.org/abs/2506.02548)](https://arxiv.org/abs/2506.02548): benchmark of AI agents on 1,507 real vulnerabilities across 188 projects
-- [[Model Context Protocol](https://modelcontextprotocol.io/)](https://modelcontextprotocol.io/): the standard ARTEX's worker agents use for plugins
-- [[YARA documentation](https://virustotal.github.io/yara/)](https://virustotal.github.io/yara/): pattern matching for malware researchers
-- [[OpenAI: Understanding and counting tokens](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens)](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens): source of the token estimates (cited in the slides)
