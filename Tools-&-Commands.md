@@ -19,7 +19,8 @@ A categorised list of the security tools and commands used across all lectures. 
 - [Web Application Testing](#web-application-testing)
 - [AI Security & LLM Testing](#ai-security--llm-testing)
 - [Reverse Engineering & Binary Exploitation](#reverse-engineering--binary-exploitation)
-
+- [Secure Remote Access & Connectivity](#secure-remote-access--connectivity)
+- [Defensive Maintenance & Service Recovery](#defensive-maintenance--service-recovery)
 ---
 
 ## System Inventory & Patch Management
@@ -263,3 +264,46 @@ These earlier topics are relevant to AI sandboxing, monitoring and secure agent 
 | Checksec (L10) | Show a binary's protections (NX, PIE, canary, RELRO). | `checksec --file=./program` | Linux | [checksec.sh](https://github.com/slimm609/checksec.sh) |
 | GDB (L10) | GNU Debugger — step through a program, inspect stack/registers/crashes. | `gdb ./program` | Linux | [GDB docs](https://sourceware.org/gdb/documentation/) |
 | gcc (L10) | Compile the demo binary with protections off for the exploit lab. | `gcc program.c -o program -fno-stack-protector -no-pie -g` | Linux | [GCC docs](https://gcc.gnu.org/onlinedocs/) |
+
+## Secure Remote Access & Connectivity
+<!-- Lecture 11 (Lab 11) -->
+
+Context: Secure access to authorised virtual machines and protected network environments.
+
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| SSH (L11) | Establish an encrypted remote connection to a system. | Connect to an authorised remote machine using an SSH client. | Linux/macOS/Windows | [OpenSSH](https://www.openssh.com/manual.html) |
+| scp (L11) | Securely transfer files between local and remote systems using SSH. | Transfer authorised files through an encrypted connection. | Linux/macOS/Windows | `man scp` |
+| WireGuard (L11) | Establish an encrypted VPN connection to a protected network. | Import and activate an authorised VPN profile. | Linux/macOS/Windows | [WireGuard](https://www.wireguard.com/) |
+| unzip (L11) | Extract files from a ZIP archive. | `unzip archive.zip` | Linux/macOS/WSL | `man unzip` |
+
+## Defensive Maintenance & Service Recovery
+<!-- Lecture 11 (Lab 11) -->
+
+Context: System hardening, secure configuration, maintenance, monitoring, backups and service recovery in authorised environments.
+
+| Name | Purpose | Basic Syntax / Usage | OS | Documentation |
+|---|---|---|---|---|
+| git (L11) | Track source code changes and support version control during security maintenance. | `git status` | Linux/macOS/Windows | [Git documentation](https://git-scm.com/docs) |
+| patch (L11) | Apply documented changes to source code or configuration files. | Review and apply an approved patch. | Linux/macOS/WSL | `man patch` |
+| sqlite3 (L11) | Manage and inspect SQLite databases. | `sqlite3 example.db` | Linux/macOS/Windows | [SQLite CLI](https://www.sqlite.org/cli.html) |
+| python3 (L11) | Execute Python programs and validate Python source code syntax. | `python3 -m py_compile example.py` | Linux/macOS/Windows | [Python documentation](https://docs.python.org/3/) |
+| lsof (L11) | List open files and resources associated with running processes. | `lsof` | Linux/macOS | `man lsof` |
+| visudo (L11) | Safely edit and validate sudoers configuration. | `visudo -c` | Linux/macOS | `man visudo` |
+| iptables (L11) | Manage Linux firewall rules and network traffic filtering. | Review firewall policies while maintaining required service availability. | Linux | `man iptables` |
+| tar (L11) | Create and extract archives for backups and recovery. | `tar -czf backup.tar.gz directory/` | Linux/macOS/WSL | `man tar` |
+
+**Commands and tools reused from earlier lectures:**
+
+- **Lecture 01:** Software inventory and patch management — see [System Inventory & Patch Management](#system-inventory--patch-management).
+- **Lecture 03:** `ls`, `cp`, `cat`, `chmod`, `sudo`, `nano`, `vim`, `find`, `grep`, `sed`, `jq` and `tail` — see [Command-Line / Text Processing (Linux)](#command-line--text-processing-linux).
+- **Lecture 04:** `journalctl`, `systemctl`, `chmod`, `chown`, `sudo -l`, `crontab` and `ps` — see [System Administration, Logging & Auditing](#system-administration-logging--auditing).
+- **Lecture 05:** Secure password hashing and privilege-management auditing — see [Cryptography & Key Management](#cryptography--key-management) and [Linux Privilege Escalation & Security Auditing](#linux-privilege-escalation--security-auditing).
+- **Lecture 07:** `curl`, `ftp`, `smbclient`, `ping`, `traceroute`, `ss` and `nc` — see [Networking & Diagnostics](#networking--diagnostics).
+- **Lecture 08:** Burp Suite and Browser DevTools — see [Web Application Testing](#web-application-testing).
+
+These tools support vulnerability mitigation, system hardening, log monitoring, incident response and service availability. Commands already documented in earlier sections are cross-referenced to avoid unnecessary duplication.
+
+Before applying security changes, maintain recoverable backups, coordinate configuration changes, verify service functionality and document modifications in the war log.
+
+**Sources:** Lecture 11 notes; Lab 11 – Defend the Flag; Lab 11 Playbook and War Log.
