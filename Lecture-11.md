@@ -310,6 +310,7 @@ The principles covered in this lecture are also applicable to the Defend the Fla
 
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-11---principles-of-defense)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
