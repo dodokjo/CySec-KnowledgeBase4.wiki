@@ -299,6 +299,7 @@
 
 
 ## Lecture 08 - Web Security
+[View terminology in Lecture 08 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-08#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
@@ -337,6 +338,7 @@
 
 
 ## Lecture 09 - AI Security
+[View terminology in Lecture 09 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-09#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
@@ -382,6 +384,7 @@
 | Model Collapse | Degradation of model performance and diversity caused by repeated training on generated data under certain conditions. | Successive generations of models may lose information about rare patterns when trained repeatedly on generated content. | Training Data, Generative AI, Data Quality | Lecture 09 slides |
 
 ## Lecture 10 - Binary Exploitation
+[View terminology in Lecture 10 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-10#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
@@ -408,6 +411,7 @@
 
 
 ## Lecture 11 - Principles of Defense
+[View terminology in Lecture 11 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-11#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
@@ -434,6 +438,7 @@
 
 
 ## Lecture 12 - Threat Modelling
+[View terminology in Lecture 12 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-12#terminology)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
