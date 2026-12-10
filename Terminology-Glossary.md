@@ -133,6 +133,7 @@
 | Obfuscation and Base64 | Obfuscation makes code or data harder to understand. Base64 is a reversible encoding scheme, not encryption, that can be used to obscure readable content. | Encoded script content being harder to inspect manually. | Encoding, Malware Detection | Lecture 03 slides; Lab 3 |
 
 ## Lecture 04 - Operating Systems
+[View terminology in Lecture 04 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-04#terminology-glossary)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
