@@ -460,7 +460,7 @@
 | Elevation of Privilege | Gaining permissions beyond those originally authorized. | A compromised application gains administrative privileges. | Privilege Escalation, Authorization, Least Privilege | Lecture 12 slides |
 
 ## Lecture 13 - AI Agents
-[View terminology in Lecture 13](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-13#terminology)
+[View few definitions in Lecture 13 notes](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-13#definitions)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 | --- | --- | --- | --- | --- |
