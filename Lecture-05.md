@@ -39,6 +39,7 @@ Can be predicted if its internal state is known | Observing previous outputs sho
 
 
 ## Terminology Glossary
+[View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-05---cryptography)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
 |---|---|---|---|---|
