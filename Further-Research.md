@@ -174,3 +174,14 @@
 | How could this affect incident response and recovery? | An outage could prevent access to essential resources. Redundancy, failover and independent emergency access procedures reduce this risk. |
 
 [View full research questions, answers and sources in Lecture 11](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-11#additional-research)
+
+
+## Lecture 12 - Threat Modelling
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| What are the limitations of STRIDE? | STRIDE identifies threats but does not assess their likelihood, impact or priority. |
+| How can organisations reduce the risks of automatic software updates? | Use trusted sources, verify update integrity, test updates and maintain recovery procedures. |
+
+[View full research in Lecture 12](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-12#additional-research)
+
