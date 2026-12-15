@@ -6,18 +6,18 @@
 your notes relevant to the lecture but not general enough to fit in any one chapter or topic, more freeform notes go here, avoid bloat in this section
 example: lab discussion, comments made by the instructor-->
 
-## What is Virtualization?
+**What is Virtualization?**
 <!-- example: Virtualization, topic definition would go here somewhere -->
 Virtualization means using one physical computer to run multiple virtual machines or containers.
 
-### Why use it
+**Why use it?**
 * Isolation: Contains crashes and security threats.
 * Sandboxing: Tests unknown software safely.
 * Multi-tenancy: Different users share hardware.
 * Efficiency: Better resource usage and lower costs.
 * Flexibility: Easier deployment and management.
 
-#### Two types of hypervisors <!-- optional -->
+### Two types of hypervisors <!-- optional -->
 
 **Type 1 — Bare Metal**
 
@@ -31,7 +31,7 @@ Runs as an application on top of an operating system.
 
 *Examples:* VirtualBox, VMware Workstation.
 
-## Definitions
+### Definitions
 Term | Meaning
 | --- | --- |
 Host| Physical computer running virtual environments
@@ -41,7 +41,7 @@ Orchestrator | Automates container deployment, scaling and networking
 Kubernetes | Example of an orchestrator
 
 
-## Virtualization Methods
+**Virtualization Methods**
 Method | How it works| Main disadvantage |
 | --- | --- | --- |
 Full virtualization | Simulates hardware, guest OS unchanged | CPU/RAM overhead |
@@ -50,7 +50,7 @@ Paravirtualization | Guest knows it is virtualized and uses hypercalls | Require
 Containers | Share host kernel, isolate applications | Weaker isolation |
 Emulation | Simulates a different hardware architecture | Very slow compared to native execution |
 
-### VM vs Container
+**VM vs Container**
 Virtual Machine | Container |
 | --- | --- |
 Has its own guest OS/kernel | Shares host kernel |
@@ -60,7 +60,7 @@ Runs whole operating systems | Primarily isolates applications |
 Managed by hypervisor | Example: Docker, Podman |
 
 
-### Security Risks in Virtualization
+**Security Risks in Virtualization**
 
 | Security risk | Description | Mitigation |
 |---|---|---|
@@ -72,7 +72,7 @@ Managed by hypervisor | Example: Docker, Podman |
 | Management Plane Attacks | Unauthorized access to virtualization administration interfaces. | Strong authentication and network segmentation. |
 
 
-### Components of a Virtual Machine
+**Components of a Virtual Machine**
 
 - **Disk image:** Contains the guest's partitions, filesystems and stored data.
 - **Configuration:** Defines virtual CPUs, RAM and virtual devices.
@@ -80,7 +80,7 @@ Managed by hypervisor | Example: Docker, Podman |
 - **Memory state:** Contains saved RAM and device state when supported by the hypervisor.
 
 
-### Disk Images
+**Disk Images**
 
 | Format | Common platform |
 |---|---|
@@ -90,7 +90,7 @@ Managed by hypervisor | Example: Docker, Podman |
 | RAW | Raw disk representation |
 
 
-### Snapshots
+**Snapshots**
 
 - Disk snapshots preserve a previous disk state.
 - Memory snapshots preserve RAM and device state.
@@ -98,7 +98,7 @@ Managed by hypervisor | Example: Docker, Podman |
 - A snapshot is not a replacement for an independent backup.
 
 
-## Terminology Glossary
+### Terminology Glossary
 [View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-02--virtualization)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
@@ -140,25 +140,25 @@ Managed by hypervisor | Example: Docker, Podman |
 | Jump Host | An intermediate server used to provide controlled access to other systems or restricted networks. | Connecting through an authorised intermediate server to access a restricted environment. | SSH, Access Control, Network Segmentation | Lab 2 |
 
 
-## Definitions
+### Definitions
 <!-- one or two liner definitions, if needed provide context!
 example:
-### Pipes: 
+**Pipes: **
 - A mechanism that connects the output of
 one program to the input of another.
 - Context: CLI functionality
 use dash (-) (bullet point) for multiple lines of plain text-->
 
-## Tools & Commands
+### Tools & Commands
 <!-- provide the tool if needed for context -> command -> purpose
 example: 
-### QEMU:
+**QEMU:**
 `qemu-img convert -O vdi input.qcow2 output.vdi`
 - Context (if needed): like which operating system
 - Purpose: Converting a qcow2 file ext. (VM image) to .vdi ext.
 use dash (-) (bullet point) for multiple lines of plain text-->
 
-## Additional research
+### Additional research
 
 **1. Compare Meltdown, Spectre, and Downfall. What do they exploit, what can they reveal, and how do they challenge isolation between VMs?**
 
@@ -273,4 +273,4 @@ Provenance = origin (misses malicious source). Signature = integrity + who (miss
 
 <!-- questions posed by the teacher, include the question itself and source where applicable -->
 
-## Online Resources
+### Online Resources
