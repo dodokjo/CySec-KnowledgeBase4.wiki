@@ -42,3 +42,28 @@
 - [Sudo Manual](https://www.sudo.ws/docs/man/sudo.man/)
 - [GitHub Security Advisory – CVE-2025-30066](https://github.com/advisories/GHSA-MRRH-FWG8-R2C3)
 - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/bash.html)
+
+
+## Lecture 04 - Operating Systems
+
+| **Research Question** | **Main Findings** |
+| --- | --- |
+| What is the risk of granting students unrestricted sudo access to find, and what should be granted instead? | Unrestricted sudo access violates the principle of least privilege and may allow unauthorized privileged operations. Restricted read-only access, group permissions or ACLs can provide the necessary access without granting root privileges. |
+| How can SUID privilege escalation be prevented? | Remove unnecessary SUID permissions, regularly audit privileged executables, restrict write access, keep programs updated and apply least privilege. |
+| How do DMA attacks work, and why are traditional operating system security controls insufficient? | DMA attacks abuse hardware access to physical memory. Operating system permissions and disk encryption alone cannot prevent unauthorized access to sensitive information already present in memory. |
+| How can computers be protected against DMA attacks and Thunderspy vulnerabilities? | Mitigations include IOMMU-based memory protection, Kernel DMA Protection, firmware updates, physical security and restrictions on external interfaces. Spycheck can assess whether a computer is affected. The effectiveness of protection depends on the hardware and configuration. |
+| Why is a content hash alone insufficient for file integrity monitoring? | A content hash detects changes to file contents but not permissions or ownership. AIDE can monitor both content hashes and selected file metadata. |
+| What are the limitations of AIDE? | AIDE only monitors configured files and attributes, cannot identify who made changes, may miss temporary changes and requires a protected baseline database. |
+| Why should file integrity monitoring be combined with logging and auditing? | File integrity monitoring detects what changed, while logging and auditing provide information about events, users and operations. Combining these mechanisms improves security monitoring and forensic investigations. |
+
+[View full research questions, answers, examples and sources in Lecture 04](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-04#additional-research)
+
+### Additional Resources
+
+- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
+- [Linux ACL Manual](https://man7.org/linux/man-pages/man5/acl.5.html)
+- [Linux Mount Manual](https://man7.org/linux/man-pages/man8/mount.8.html)
+- [Thunderspy](https://thunderspy.io/)
+- [Microsoft Kernel DMA Protection](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt)
+- [AIDE Documentation](https://aide.github.io/)
+- [Linux Audit Manual](https://man7.org/linux/man-pages/man8/auditctl.8.html)
