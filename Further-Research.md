@@ -67,3 +67,29 @@
 - [Microsoft Kernel DMA Protection](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt)
 - [AIDE Documentation](https://aide.github.io/)
 - [Linux Audit Manual](https://man7.org/linux/man-pages/man8/auditctl.8.html)
+
+
+## Lecture 05 - Cryptography
+
+| **Research Question** | **Main Findings** |
+| --- | --- |
+| What check could have detected the weak eMudhra private keys? | Weak-key screening and secure key generation procedures could have detected predictable keys. Normal certificate validation does not guarantee that private keys were generated with sufficient randomness. |
+| Why is a password manager's master password not subject to the work-factor argument in the same way? | Password managers can often tolerate a higher key derivation cost because vault unlocking occurs less frequently. However, offline password guessing remains a threat, making strong master passwords and appropriate work factors essential. |
+| Which cryptographic mechanisms are threatened by quantum computing? | Traditional RSA, Diffie-Hellman and elliptic-curve cryptography are seriously threatened. Symmetric encryption and hashing are less affected but require appropriate security parameters. |
+| What protects previously recorded traffic if the server's private key is compromised later? | Forward Secrecy uses temporary key agreement secrets to establish session keys. Later compromise of a long-term private key does not automatically expose previous sessions. |
+| How can SUID, sudo and cron privilege escalation vulnerabilities be prevented? | Remove unnecessary privileged permissions, restrict sudo rules, protect scheduled scripts, audit configurations and apply least privilege. |
+| What are the limitations of LinPEAS? | Automated enumeration identifies potential weaknesses but may produce false positives or miss vulnerabilities. Findings require manual verification. |
+| How does privilege escalation affect cryptographic security? | Administrative access may expose private keys, application secrets and decrypted information. Strong cryptography must be combined with operating system security and access control. |
+
+[View full research questions, answers and sources in Lecture 05](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-05#additional-research)
+
+### Additional Resources
+
+- [Red Hat – eMudhra Security Advisory](https://access.redhat.com/security/vulnerabilities/RHSB-2026-012)
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [RFC 9106 – Argon2](https://www.rfc-editor.org/rfc/rfc9106)
+- [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+- [NIST – Key Management](https://csrc.nist.gov/projects/key-management)
+- [PEASS-ng Documentation](https://github.com/peass-ng/PEASS-ng)
+- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
