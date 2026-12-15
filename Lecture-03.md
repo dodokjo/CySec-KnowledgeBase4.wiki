@@ -6,21 +6,21 @@
 - The importance of understanding how the shell interprets user input and how poor usage and/or syntax can expose the system to attackers.
 - Excessive permissions and the principle of least privilege.
 
-### Why use the command line?
+**Why use the command line?**
 
 - Individual commands piped | together solve problems no single program was designed for, with more combinations solving increasingly complex problems. "Programming but fast".
 - A GUI will not show you every single option, it's dependent on the developer to hand them to you, the CLI however leaves everything accessible with scripting included.
 - Servers are headless: remote logins with terminals for commands, nothing major has changed compared to GUIs.
 - If the GUI doesn't work the CLI is the remaining option.
 
-### Brief history
+**Brief history**
 
 - 50's: interface non existent, cardboard with holes inserted into the computer returned calculations hours later, no typing.
 - 60's to 80's: Terminal, Unix(1969) added the shell and pipe.
 - 80's to 90's: GUI origins and the desktop, Windows 95 the first to hide the command prompt.
 - 2000's: big comeback for the CLI with internet servers being mainly accessible via a shell and not a GUI.
 
-### CLI Ecosystems
+**CLI Ecosystems**
 
 **Unix** one shell language, several shells.
 
@@ -33,7 +33,7 @@
 - CMD: legacy and unmaintained, not deprecated.
 - WSL: Bash/Zsh run in a Linux system inside Windows.
 
-## Vulnerabilities in CLI
+### Vulnerabilities in CLI
 
 **Unquoted variable expansion**
 
@@ -71,13 +71,13 @@ chmod777 trap: granting rwx permissions to everyone to fix a permission denied p
 
 __Principle of least privilege__ -> Always log in as a standard user. Use sudo only when necessary.
 
-## CLI Text Editors
+### CLI Text Editors
 
 **Nano** Modeless like notepad. With instructions at the bottom, beginner friendly.
 
 **Vim** Standard, modal, extremely fast and installed on 99% of servers.
 
-## Components of commands
+### Components of commands
 
 **Shebang**
 
@@ -153,7 +153,7 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 - `find . -name '*.conf' 2>/dev/null` keeps the matches and drops the permission errors.
 - `cmd | tee log.txt` writes the file and passes the stream on, so a long run can be watched and saved at the same time.
 
-## Terminology Glossary
+### Terminology Glossary
 [View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-03--command-line-interface)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
@@ -190,9 +190,9 @@ __Careful__: `cmd < out.txt > out.txt` always reads an empty file.
 | Obfuscation and Base64 | Obfuscation makes code or data harder to understand. Base64 is a reversible encoding scheme, not encryption, that can be used to obscure readable content. | Encoded script content being harder to inspect manually. | Encoding, Malware Detection | Lecture 03 slides; Lab 3 |
 
 
-## Tools & Commands
+### Tools & Commands
 
-### Linux
+**Linux**
 
 Context: Bash/Zsh (Linux, macOS, WSL) unless otherwise specified.
 
@@ -373,7 +373,7 @@ Compute a SHA-256 hash of input data. Hashes depend on exact input bytes, includ
 | `echo -n "hello" \| sha256sum` | Hash string without trailing newline. |
 | `cat file.txt \| sha256sum` | Hash file contents through stdin. |
 
-### PowerShell
+**PowerShell**
 
 Context: Windows administration and scripting.
 
@@ -411,9 +411,9 @@ Context: Windows administration and scripting.
 | `.\file.ps1` | Execute a PowerShell script. |
 
 
-## Additional research
+### Additional research
 
-### 1. How can you prevent wildcard injection attacks?
+**1. How can you prevent wildcard injection attacks?**
 
 Wildcard injection occurs when filenames are interpreted as command options instead of ordinary filenames.
 
@@ -428,7 +428,7 @@ Wildcard injection occurs when filenames are interpreted as command options inst
 
 **Source:** Lecture 03, slides 38–46; [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html).
 
-### 2. The Curl | Bash Problem: Why is executing remote scripts dangerous?
+**2. The Curl | Bash Problem: Why is executing remote scripts dangerous?**
 
 Downloading a script and immediately executing it prevents the user from reviewing its contents beforehand. If the source is compromised, malicious code can run with the user's permissions.
 
@@ -448,7 +448,7 @@ HTTPS protects the connection but does not guarantee that the downloaded script 
 
 **Source:** [GitHub Security Advisory – CVE-2025-30066](https://github.com/advisories/GHSA-mrrh-fwg8-r2c3).
 
-### 3. Why is sudo safer than logging in as root directly?
+**3. Why is sudo safer than logging in as root directly?**
 
 Logging in as root gives every command administrative privileges. A mistake or malicious program can therefore cause significant damage.
 
@@ -470,7 +470,7 @@ However, sudo is not automatically secure. Overly permissive sudo rules can effe
 - [Sudo Manual](https://www.sudo.ws/docs/man/sudo.man/)
 - [Principle of Least Privilege](https://www.ibm.com/think/topics/principle-of-least-privilege)
 
-### 4. How does PATH hijacking work, and how do operating systems reduce the risk?
+**4. How does PATH hijacking work, and how do operating systems reduce the risk?**
 
 PATH is an environment variable containing directories that the shell searches when locating executable programs.
 
@@ -492,7 +492,7 @@ These protections depend on the shell and system configuration.
 - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/bash.html)
 - [PowerShell Command Precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence)
 
-### 5. Why can filenames beginning with a dash be difficult to delete?
+**5. Why can filenames beginning with a dash be difficult to delete?**
 
 Many command-line programs interpret arguments beginning with a dash as options.
 
