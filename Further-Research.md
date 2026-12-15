@@ -134,3 +134,20 @@
 | What is insecure deserialization, and why can it lead to RCE? | Reconstructing objects from untrusted data can trigger unintended application behaviour, including remote code execution. Defences include avoiding untrusted object deserialization, schema validation, integrity verification and least privilege. |
 
 [View full research in Lecture 08](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-08#further-studies)
+
+
+## Lecture 09 - AI Security
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| What happened in the 2024 Hong Kong deepfake scam? | An Arup employee was deceived by a fraudulent video conference featuring AI-generated versions of senior colleagues. The company lost approximately US$25.6 million. The incident demonstrates how AI can amplify traditional social engineering attacks. |
+| How can organisations prevent deepfake-related fraud? | Independent verification, dual authorization, transaction limits, security awareness training and formal approval procedures reduce the risk. Deepfake detection should be used as an additional security measure rather than a guarantee of authenticity. |
+| What security risks do deepfakes introduce? | Deepfakes can cause identity theft, impersonation, financial fraud, disclosure of confidential information, reputational damage and reduced trust in digital media. |
+| What is the liar's dividend, and how can its impact be reduced? | Genuine evidence may be dismissed by falsely claiming that it was AI-generated. Digital signatures and content provenance standards such as C2PA can help verify the origin and modification history of digital media, but do not guarantee that its content is true. |
+
+[View full research questions, answers, case study and sources in Lecture 09](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-09#additional-research)
+
+### Additional Resources
+
+- [South China Morning Post – Arup Deepfake Scam](https://www.scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe)
+- [C2PA – Content Provenance and Authenticity](https://c2pa.org/)
