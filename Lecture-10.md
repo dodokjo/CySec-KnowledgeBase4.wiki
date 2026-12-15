@@ -152,10 +152,37 @@ print(out.decode(errors="ignore"))
 | GDB | `gdb ./program` | GNU Debugger — step through the program and inspect the stack/crashes. |
 
 ## Additional research
-- Why is 40 the offset? Could it be calculated knowing the buffer size was 32?
-- fflush function and the impact of \n on functions that print.
-- Sending a payload over the network using pwntools.
 
-## Online Resources
+### 1. Stack layout and offset calculation
+
+The offset depends on how the compiler organizes the stack frame, including local variables, saved registers, memory alignment and the CPU architecture.
+
+The offset demonstrated in the lecture is specific to that compiled program. Knowing the buffer size alone is not always sufficient to determine the complete stack layout.
+
+Understanding stack organization helps explain why buffer overflows can corrupt nearby memory and affect program execution.
+
+### 2. fflush() and the impact of \n
+
+The C standard library uses buffering to temporarily store output before displaying or transmitting it.
+
+- `fflush(stdout)` forces buffered standard output to be written.
+- `\n` represents a newline and normally triggers output when the stream is line-buffered.
+- When output is redirected to a file or pipe, a newline may not immediately flush the buffer.
+
+Understanding output buffering is important when debugging programs and communicating with interactive applications.
+
+### 3. Network communication using Pwntools
+
+Pwntools is a Python library that supports communication with local processes and remote network services.
+
+Network communication involves sending and receiving bytes, handling timeouts and managing connections. Unlike local processes, remote services may introduce network delays and different buffering behaviour.
+
+These concepts are useful when testing applications in authorized security environments.
+
+### References
+
+- Lecture 10 slides, especially slides 24, 29–31.
 - [Pwntools documentation](https://docs.pwntools.com/en/stable/)
-- [GDB intro document](https://beej.us/guide/bggdb/)
+- [GDB Introduction](https://beej.us/guide/bggdb/)
+- [Linux manual - fflush](https://man7.org/linux/man-pages/man3/fflush.3.html)
+- [Linux manual - setbuf](https://man7.org/linux/man-pages/man3/setbuf.3.html)
