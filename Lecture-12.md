@@ -111,3 +111,17 @@ Every control/habit is analyzed by answering these, in this order
 | Information Disclosure | Information reaches people who shouldn't have it. Violates confidentiality. | Information being shared beyond the people allowed to access it. | STRIDE, Confidentiality | [Wikipedia: STRIDE model](https://en.wikipedia.org/wiki/STRIDE_model); [Wikipedia: Confidentiality](https://en.wikipedia.org/wiki/Confidentiality) |
 | Denial of Service (DoS) | An attack that makes a system or network resource unreachable for its legitimate users, temporarily or permanently. Violates availability. | Availability is graded; a fix that takes a ward down is not a fix. | STRIDE, Availability | [Wikipedia: STRIDE model](https://en.wikipedia.org/wiki/STRIDE_model); [Wikipedia: Denial-of-service attack](https://en.wikipedia.org/wiki/Denial-of-service_attack); Lab 11 |
 | Elevation of Privilege | Using a flaw or misconfiguration to reach resources the user or program isn't supposed to have. Violates authorization. | Exploiting a misconfiguration to access protected resources. | STRIDE, Authorization | [Wikipedia: STRIDE model](https://en.wikipedia.org/wiki/STRIDE_model); [Wikipedia: Privilege escalation](https://en.wikipedia.org/wiki/Privilege_escalation) |
+
+
+## Additional Research
+
+### What are the limitations of STRIDE?
+
+STRIDE helps identify and categorize security threats. However, it does not determine their likelihood, impact or priority. It should be combined with risk assessment.
+
+### How can organisations reduce the risks associated with automatic software updates?
+
+Organisations should use trusted software sources, verify update integrity, test updates before deployment and maintain backups and recovery procedures.
+
+### Sources
+- [STRIDE Model](https://en.wikipedia.org/wiki/STRIDE_model)
