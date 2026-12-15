@@ -93,3 +93,23 @@
 - [NIST – Key Management](https://csrc.nist.gov/projects/key-management)
 - [PEASS-ng Documentation](https://github.com/peass-ng/PEASS-ng)
 - [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
+
+## Lecture 06a - Open Source Intelligence (OSINT)
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| Why can publicly available information become a security risk? | Combining public information can reveal sensitive details and increase the risk of phishing, identity theft and privacy violations. |
+| Why should OSINT findings be verified using multiple search engines? | Search engines use different indexes and ranking methods. Cross-checking results improves information reliability. |
+
+[View full research in Lecture 06](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-06#lecture-06a---open-source-intelligence-osint-1)
+
+## Lecture 06b - Computer Networks (Part 1)
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| Which security design decisions contribute to Bluetooth vulnerabilities? | BlueBorne relates to economy of mechanism due to protocol complexity. BIAS relates to complete mediation due to insufficient authentication during reconnection. KNOB relates to fail-safe defaults due to weak security parameter negotiation. |
+| What is the best protection against Bluetooth attacks? | Disable Bluetooth when not needed, update operating systems and firmware, remove unnecessary paired devices, avoid pairing with unknown devices and use strong authentication. |
+| How can individuals and organisations defend against rogue access points? | Individuals should disable automatic Wi-Fi connections, verify network identity and prefer trusted hotspots. Organisations should monitor unauthorised access points, deploy WIDS and use WPA2/WPA3-Enterprise with proper certificate validation. |
+| Which security design principles help prevent these vulnerabilities? | Economy of mechanism, complete mediation, fail-safe defaults and least privilege reduce unnecessary exposure and improve security. |
+
+[View full research questions, answers and explanations in Lecture 06](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-06#additional-research)
