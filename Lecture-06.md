@@ -186,6 +186,24 @@ Copy/Paste disicpline: dont paste stuff thats personal
 
 # Additional research
 
+## Lecture 06a - Open Source Intelligence (OSINT)
+
+**Why can publicly available information become a security risk? (Slides 9 and 24)**
+
+Individual pieces of public information may appear harmless. However, combining information from different sources can reveal sensitive details about individuals and organisations. This can increase the risk of phishing, identity theft and privacy violations.
+
+Organisations should regularly review their digital footprint and avoid publishing unnecessary sensitive information.
+
+**Why should OSINT findings be verified using multiple search engines? (Slide 12)**
+
+Different search engines use different indexes and ranking methods. No search engine is completely unbiased. Comparing results from multiple sources improves the reliability of the collected information.
+
+Sources:
+- Lecture 06a - Open Source Intelligence, slides 9, 12 and 24.
+- Lab 6 - The Silent Stakeout.
+
+## Lecture 06b - Computer Networks (Part 1)
+
 **Choose two or three of the Bluetooth attacks named on the slide and explain which design decision makes each one possible.**
 
 - **Blueborne: Economy of mechanism**
