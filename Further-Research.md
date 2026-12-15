@@ -185,3 +185,14 @@
 
 [View full research in Lecture 12](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-12#additional-research)
 
+
+## Lecture 13 - AI Agents
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| What if expert-provided training data is incorrect? | Independent reviews and quality checks reduce errors and bias. |
+| How can AI knowledge be kept up to date? | Updated datasets, retraining and RAG help maintain current information. |
+| Why might security tool clones contain backdoors? | Untrusted copies may contain malicious modifications. Software provenance and integrity should be verified. |
+| Is agent autonomy compatible with least privilege and HITL? | Yes, when permissions are restricted and sensitive actions require human approval. |
+
+[View full research in Lecture 13](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-13#additional-research)
