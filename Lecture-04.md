@@ -247,56 +247,97 @@ Sources:
 - [Linux ACL Manual](https://man7.org/linux/man-pages/man5/acl.5.html)
 - [Linux Mount Manual](https://man7.org/linux/man-pages/man8/mount.8.html)
 
-**Attacks from Outside the CPU**
+#### Attacks from Outside the CPU
 
-DMA (Direct Memory Access) Attacks: a bus master reads and writes physical memory with the kernel not in the path. Thunderspy (2020) used this over Thunderbolt on an affected laptop, locked and encrypted.
+DMA (Direct Memory Access) allows hardware devices to access physical memory without requiring the CPU to handle every memory operation.
+
+Thunderspy (2020) demonstrated security weaknesses in Thunderbolt technology that could affect vulnerable computers, including locked computers with disk encryption.
 
 **How does the attack work?**
 
-**Why do neither accounts, permissions, or
-encryption stop it?**
+A DMA attack abuses a peripheral device's ability to access physical memory. Without appropriate hardware-level memory protection, unauthorized memory access may compromise sensitive information or system integrity.
+
+**Why do neither accounts, permissions, nor encryption stop it?**
+
+User accounts and file permissions are enforced by the operating system. DMA attacks operate at a different layer and may bypass these restrictions.
+
+Disk encryption protects stored data, but sensitive information may already be decrypted in memory while the computer is running.
 
 **And what does stop it, short of replacing the machine?**
 
-**Run Spycheck on your own laptop: is it affected, and now what**
+- Use an IOMMU to restrict the memory regions that peripheral devices can access.
+- Enable Kernel DMA Protection where supported.
+- Install relevant firmware and security updates.
+- Disable unnecessary external interfaces where appropriate.
+- Restrict physical access to the computer.
+- Fully shut down the computer when leaving it unattended in an untrusted environment.
 
-
-
-What it is and why the attack works:
-
-DMA -> peripheral attached can use physical memory without the regular OS restrictions. The attack happens when this physical memory is altered or read and because the usual preventative mechanisms (accounts, permissions, disk encryption) exist on a different layer, they can't step in - making it a successful attack method.
-
-Prevention:
-Hardware restricting memory regions peripherals can access.
-Turning off the machine completely.
-Firmware and security updates.
-
-#### Sudo and Least Privilege (Slide 46)
-
-**What is the risk of granting students unrestricted sudo access to find?**
-
-The find command supports more operations than searching for files. Granting unrestricted root access to this utility gives students more privileges than necessary and may allow unauthorized privileged operations.
-
-**What would you grant instead?**
-
-Provide restricted read-only access to the required logs or use a carefully controlled administrative tool that only performs the necessary search operations.
-
-**Does the job need sudo at all?**
-
-Not necessarily. Appropriate group permissions or Access Control Lists (ACLs) can provide access to the required logs without granting root privileges.
-
-#### How can SUID privilege escalation be prevented?
-
-- Remove unnecessary SUID permissions.
-- Regularly audit SUID executables.
-- Keep privileged programs updated.
-- Restrict write access to privileged executables.
-- Use the nosuid mount option where appropriate.
-- Apply least privilege and use more restricted privilege mechanisms where possible.
+These protections depend on the hardware and its configuration. Firmware updates alone may not eliminate every hardware vulnerability.
 
 Sources:
-- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
-- [Linux ACL Manual](https://man7.org/linux/man-pages/man5/acl.5.html)
-- [Linux Mount Manual](https://man7.org/linux/man-pages/man8/mount.8.html)
+- [Thunderspy](https://thunderspy.io/)
+- [Microsoft Kernel DMA Protection](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt)
+
+#### Spycheck and DMA Protection
+
+**Run Spycheck on your own laptop: is it affected, and now what?**
+
+Spycheck is a tool developed to assess whether a computer is affected by Thunderspy vulnerabilities.
+
+If a computer is affected, appropriate hardware-based memory protection, firmware updates, physical security and restrictions on external interfaces should be considered.
+
+The effectiveness of these protections depends on the hardware and its configuration.
+
+Practical test result: Not documented.
+
+Source:
+- [Thunderspy](https://thunderspy.io/)
+
+#### File Integrity Monitoring and AIDE (Lab 4)
+
+**Why is a content hash alone insufficient for file integrity monitoring?**
+
+A content hash detects changes to the contents of a file, but it does not detect changes to file permissions, user ownership or group ownership.
+
+In Lab 4, the following AIDE rule was used:
+
+`ForestRule = p+u+g+sha256`
+
+- `p`: File permissions.
+- `u`: User ownership.
+- `g`: Group ownership.
+- `sha256`: File content hash.
+
+This rule allows AIDE to detect changes to both file contents and selected metadata.
+
+**What are the limitations of AIDE?**
+
+AIDE compares the current filesystem state against a previously recorded baseline.
+
+However, AIDE has several limitations:
+
+- It only checks configured files and attributes.
+- It does not identify who made a change.
+- It may miss temporary changes reversed before the next check.
+- It cannot automatically distinguish legitimate changes from malicious changes.
+- Its baseline database must be protected against tampering.
+
+**Why should file integrity monitoring be combined with logging and auditing?**
+
+File integrity monitoring detects what has changed. System logging records events, while system auditing can provide information about who performed an operation and when it occurred.
+
+Combining these mechanisms provides better security monitoring and supports forensic investigations. This is an example of defense in depth.
+
+Sources:
+- [AIDE Documentation](https://aide.github.io/)
+- [Linux Audit Manual](https://man7.org/linux/man-pages/man8/auditctl.8.html)
+- Lab 4: Monitoring, Logging & Reporting
 
 ### Online Resources
+
+- [AIDE Documentation](https://aide.github.io/) - File integrity monitoring and baseline configuration.
+- [Linux Audit Documentation](https://man7.org/linux/man-pages/man8/auditctl.8.html) - System auditing and monitoring.
+- [Linux Kernel Documentation](https://docs.kernel.org/) - Kernel architecture and memory protection.
+- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/) - Privilege management and access restrictions.
+- [Thunderspy](https://thunderspy.io/) - DMA attacks and hardware security.
+- [Microsoft Kernel DMA Protection](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt) - Protection against unauthorized DMA access.
