@@ -11,7 +11,5 @@
 - [[Resource Library]]
 
 ### Project
-
-- [[Contribution Guidelines]]
 - [[Page Templates]]
-- [[Group Reflection]]
+- [Group Reflection / README](https://github.com/dodokjo/CySec-KnowledgeBase4/blob/main/README.md)
