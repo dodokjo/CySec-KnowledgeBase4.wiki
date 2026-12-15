@@ -161,3 +161,16 @@
 | How does Pwntools support network communication? | Pwntools supports communication with local processes and remote services. Network communication requires handling latency, timeouts, data reception and output buffering. |
 
 [View full research questions, answers and sources in Lecture 10](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-10#additional-research)
+
+
+## Lecture 11 - Principles of Defense
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| What makes a device trusted in Google's BeyondCorp architecture? | Device trust depends on device identity, inventory records, security configuration and patch status. |
+| Which security design principle does the access proxy embody? | Complete mediation, because authorization is evaluated for each request to protected applications. |
+| Which security design principle might the access proxy violate? | Economy of mechanism, because centralized access control introduces additional architectural complexity. |
+| What potential single point of failure does BeyondCorp introduce? | The access proxy and centralized access control infrastructure may become critical dependencies without sufficient redundancy. |
+| How could this affect incident response and recovery? | An outage could prevent access to essential resources. Redundancy, failover and independent emergency access procedures reduce this risk. |
+
+[View full research questions, answers and sources in Lecture 11](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-11#additional-research)
