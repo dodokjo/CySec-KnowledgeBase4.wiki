@@ -113,3 +113,14 @@
 | Which security design principles help prevent these vulnerabilities? | Economy of mechanism, complete mediation, fail-safe defaults and least privilege reduce unnecessary exposure and improve security. |
 
 [View full research questions, answers and explanations in Lecture 06](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-06#additional-research)
+
+
+## Lecture 07 - Computer Networks (Part 2)
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| Why is NAT not a firewall, and what happens when UPnP is disabled? | NAT translates addresses rather than enforcing security policies. UPnP allows automatic port forwarding. Disabling it reduces unnecessary exposure but may affect online gaming, P2P applications and remote access. |
+| How does HTTPS inspection work, and what security risks does it introduce? | A corporate firewall creates two separate TLS connections to inspect encrypted traffic. This introduces another trusted intermediary, a potential point of failure and a loss of end-to-end confidentiality. |
+| How can DNS poisoning be prevented, and why is DNSSEC not universally deployed? | TLS certificate validation, browser warnings and HSTS help protect users against server impersonation. DNSSEC verifies the authenticity and integrity of DNS records, but deployment is limited by configuration complexity, key management and availability risks. |
+
+[View full research in Lecture 07](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-07#additional-research)
