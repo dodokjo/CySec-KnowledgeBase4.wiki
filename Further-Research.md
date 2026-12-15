@@ -124,3 +124,13 @@
 | How can DNS poisoning be prevented, and why is DNSSEC not universally deployed? | TLS certificate validation, browser warnings and HSTS help protect users against server impersonation. DNSSEC verifies the authenticity and integrity of DNS records, but deployment is limited by configuration complexity, key management and availability risks. |
 
 [View full research in Lecture 07](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-07#additional-research)
+
+## Lecture 08 - Web Security
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| What is CSRF, how does it differ from XSS, and how can it be prevented? | CSRF causes an authenticated user's browser to perform unintended actions, while XSS executes malicious scripts in the browser. Defences include anti-CSRF tokens, SameSite cookies and origin validation. |
+| What is SSRF, what are its risks, and how can it be prevented? | SSRF causes a server to make unintended requests, potentially exposing internal resources. Defences include approved destinations, URL validation, outbound network restrictions and network segmentation. |
+| What is insecure deserialization, and why can it lead to RCE? | Reconstructing objects from untrusted data can trigger unintended application behaviour, including remote code execution. Defences include avoiding untrusted object deserialization, schema validation, integrity verification and least privilege. |
+
+[View full research in Lecture 08](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-08#further-studies)
