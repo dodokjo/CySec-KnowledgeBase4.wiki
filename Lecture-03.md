@@ -410,10 +410,101 @@ Context: Windows administration and scripting.
 |---------|-------------|
 | `.\file.ps1` | Execute a PowerShell script. |
 
-## Additional research
-<!-- questions posed by the teacher, include the question itself and source where applicable -->
 
-**How can you prevent wildcard injection attacks?**
-Wildcard injection can happen when filenames are interpreted as command options. Using `--` tells the program to stop interpreting arguments as options and treat the remaining arguments as filenames.
+## Additional research
+
+### 1. How can you prevent wildcard injection attacks?
+
+Wildcard injection occurs when filenames are interpreted as command options instead of ordinary filenames.
+
+**Prevention:**
+
+- Use `--` to mark the end of command options.
+- Quote variables to prevent unintended word splitting and wildcard expansion.
+- Inspect files before performing destructive operations.
+- Follow the principle of least privilege.
+
+**Important:** Quoting alone does not prevent option injection because a filename beginning with a dash can still be interpreted as an option.
+
+**Source:** Lecture 03, slides 38–46; [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html).
+
+### 2. The Curl | Bash Problem: Why is executing remote scripts dangerous?
+
+Downloading a script and immediately executing it prevents the user from reviewing its contents beforehand. If the source is compromised, malicious code can run with the user's permissions.
+
+**Real-world example:** In March 2025, the tj-actions/changed-files GitHub Action was compromised (CVE-2025-30066). A malicious script caused sensitive credentials to be exposed in workflow logs. This demonstrates the danger of automatically executing trusted third-party code.
+
+**Prevention:**
+
+- Download the script before executing it.
+- Verify that it comes from the official source.
+- Review its contents.
+- Compare its SHA-256 hash against a trusted published checksum.
+- Verify the digital signature when available.
+- Use a specific, trusted version.
+- Avoid running it as root unless necessary.
+
+HTTPS protects the connection but does not guarantee that the downloaded script is safe.
+
+**Source:** [GitHub Security Advisory – CVE-2025-30066](https://github.com/advisories/GHSA-mrrh-fwg8-r2c3).
+
+### 3. Why is sudo safer than logging in as root directly?
+
+Logging in as root gives every command administrative privileges. A mistake or malicious program can therefore cause significant damage.
+
+Sudo allows an administrator to grant specific users permission to execute specific commands with elevated privileges.
+
+**Benefits:**
+
+- Supports the principle of least privilege.
+- Reduces accidental system damage.
+- Allows administrators to restrict privileged commands.
+- Improves accountability through logging.
+
+**Audit trail:** An audit trail is a record of system activities. Sudo can record which user requested elevated privileges, which command was executed and when it happened.
+
+However, sudo is not automatically secure. Overly permissive sudo rules can effectively provide unrestricted root access. Standard sudo logs also do not necessarily record every action performed inside a privileged program.
+
+**Sources:**
+
+- [Sudo Manual](https://www.sudo.ws/docs/man/sudo.man/)
+- [Principle of Least Privilege](https://www.ibm.com/think/topics/principle-of-least-privilege)
+
+### 4. How does PATH hijacking work, and how do operating systems reduce the risk?
+
+PATH is an environment variable containing directories that the shell searches when locating executable programs.
+
+PATH hijacking occurs when an unintended executable is selected instead of the legitimate program because of an unsafe search path.
+
+**Prevention:**
+
+- Use trusted executable directories.
+- Avoid placing untrusted or writable directories before system directories.
+- Use absolute paths for sensitive administrative operations.
+- Restrict permissions on system directories.
+
+Linux shells normally do not search the current directory unless it is included in PATH. PowerShell normally requires an explicit path to execute a program from the current directory.
+
+These protections depend on the shell and system configuration.
+
+**Sources:**
+
+- [GNU Bash Manual](https://www.gnu.org/software/bash/manual/bash.html)
+- [PowerShell Command Precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence)
+
+### 5. Why can filenames beginning with a dash be difficult to delete?
+
+Many command-line programs interpret arguments beginning with a dash as options.
+
+For example, a file named `-i` may be interpreted as the interactive option of `rm` rather than as a filename.
+
+**Solution:**
+
+- `rm -- -i`: Stops option interpretation.
+- `rm ./-i`: Identifies the file using a relative path.
+
+This demonstrates the difference between shell interpretation and program argument interpretation.
+
+**Source:** [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html).
 
 ## Online Resources
