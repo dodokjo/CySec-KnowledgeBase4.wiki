@@ -1,4 +1,4 @@
-### Operating Systems
+**Operating Systems**
 An operating system (OS) manages hardware, software and system resources. It acts as a bridge between applications and hardware.
 * Kernel Mode (Ring 0): Full access to hardware and memory.
 * User Mode (Ring 3): Restricted access for normal applications.
@@ -7,7 +7,7 @@ An operating system (OS) manages hardware, software and system resources. It act
 * Multiplexing: Shares CPU time, memory and storage.
 * Isolation: Prevents processes from interfering with each other.
 
-### Key Functionalities
+**Key Functionalities**
 * Process Management: Manages running programs and CPU scheduling.
 * Context Switching: Saves and restores process states using the PCB.
 * Memory Management: Uses virtual memory and the MMU to manage memory access.
@@ -15,12 +15,12 @@ An operating system (OS) manages hardware, software and system resources. It act
 * File Systems: Organizes files, directories and metadata.
 * Protection: Prevents unauthorized access to system resources.
 
-### Common Operating Systems
+**Common Operating Systems**
 * Unix/Linux: Everything is a file; monolithic Linux kernel; text-based configuration.
 * macOS: Darwin and hybrid XNU kernel (Mach + BSD).
 * Windows: Registry, objects and handles.
 
-### Operating Systems and Security
+**Operating Systems and Security**
 **Authentication and Access Control**
 * TCB: All components responsible for enforcing security policies.
 * Authentication: Verifies who you are.
