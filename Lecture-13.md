@@ -365,10 +365,26 @@ rule DebuggerCheck__PEB : AntiDebug DebuggerCheck
 - Context: the YARA rule shown as AI training data in the lecture
 - Purpose: flags files containing the string `IsDebugged`, a sign of anti-debugging checks used by malware
 
-## Additional research
+## Additional Research
 
-- **What if the expert's answer is wrong, or not quite right?** Who checks the people who check the AI? (Lecture 13)
-- **How many people created the existing web content**, and how do we keep models up to date once they are trained? (Lecture 13)
-- **Did we have the safe internet use talk yet?** Why are clones of a removed security tool likely to be backdoored? Compare with *Software Supply Chain Risk* and *Hallucination Squatting* in the glossary.
-- Is an agent that "decides the least" (FREEHAND) compatible with least privilege and HITL from [[Lecture 09]]?
+### 1. What if the expert's answer is wrong? Who checks the people who check the AI?
 
+Incorrect expert answers can introduce errors and bias into AI training data. Independent expert reviews, reliable sources and quality checks can reduce this risk.
+
+### 2. How many people created the existing web content, and how do we keep models up to date?
+
+Web content has been created by many people over decades, making its exact contribution difficult to measure. Models can be kept up to date through retraining, updated datasets and Retrieval-Augmented Generation (RAG).
+
+### 3. Why might clones of a removed security tool contain backdoors?
+
+Untrusted copies may contain malicious modifications. Users should verify software provenance and integrity, review the source code and avoid running untrusted tools on personal or production systems.
+
+### 4. Is an agent that "decides the least" (FREEHAND) compatible with least privilege and HITL?
+
+Yes, provided that the agent operates within enforced security boundaries. Greater autonomy should not mean unrestricted permissions. Sensitive actions should require human approval.
+
+### Sources
+
+- Lecture 13 – So AI Will Save Us?
+- Lecture 09 – Generative AI Security.
+- [Hugging Face Datasets](https://huggingface.co/datasets)
