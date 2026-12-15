@@ -2,16 +2,16 @@
 
 ## Lecture notes
 
-## Link Layer
+**Link Layer**
 
 - Node to node delivery on the same network, ethernet/wired LAN/Wifi
 - to the identified devices on the link layer we use __MAC__ addresses (hardcoded to the device)
 - How do I get the address of the device I need to speak to? On ethernet or wifi you send something to everyone on the LAN and ask "who has this address"
 - Why does this not work on the internet? They aren't local, too many devices on the internet to broadcast this information. This only works on a small LAN, the round trip is fast however on a large network the round trip takes up too much info.
 
-## Internet / Network Layer
+**Internet / Network Layer**
 
-### What guarantees should a network offer?
+What guarantees should a network offer?
 
 - Guaranteed delivery
 - In order packet delivery
@@ -25,7 +25,7 @@ Which guarantees are offered by the IP protocol?
 - There are many routers on the way who drop packets (most common) due to congestion.
 - How do we know a receiver got a packet? Via confirmation from the receiver. The sender sends it again if the receiver doesn't confirm.  This could lead to duplicates but calculating the round trip  time can prevent it.
 
-### Network layer functions
+**Network layer functions**
 
 - Addressing: each device is assigned a unique IP address.
 - Packetization: divide data into manageable packets.
@@ -33,7 +33,7 @@ Which guarantees are offered by the IP protocol?
 - (routing) The routers on the way decide the path of the packets, due to the many different routers everywhere the network layer is decentralized.
 
 
-#### IP datagram
+**IP datagram**
 
 - __consists of a header, then the actual data__
 - the header: source/destination ip addresses of the packet, 
@@ -41,18 +41,18 @@ Which guarantees are offered by the IP protocol?
 - time to live (if there is a routing issue it could bounce around endlessly, causing congestion)
 - protocol: which piece of code is the handler of the data (payload), typically a transport layer protocol
 
-#### IPv4 addresses
+**IPv4 addresses**
 
 - 32 bits, written as four decimal octets (0-255) seperated by dots: 10.137.0.18.
 - high end bits are etwork identifier, low end bits are the host address, the boundary is variable.
 
-#### CIDR (Classless inter-domain routing)
+**CIDR (Classless inter-domain routing)**
 
 - __Subnets__
 - Address: 10.137.0.18/28: 28 network + 4 host bits, the first 28 bits identify the network, the remaining bits identify the host in that network.
 - 4 host bits = 2^4 (16 addresses) = 14 hosts + network + broadcast. (/31 uses both its addresses, /32 is just one host)
 
-#### IPv4 reserved addresses
+**IPv4 reserved addresses**
 
 - Localhost: 127.0.0.1 (actually the entire 127/8 range)
 - Local private networks: 10/8, 172.16/12, 192.168/16, ...
@@ -60,33 +60,33 @@ Which guarantees are offered by the IP protocol?
 - Limited (local) broadcast: 255.2555.255.255/32
 - *these are not routable on the internet*
 
-### NAT: one public address, many hosts
+**NAT: one public address, many hosts**
 
 - the router has two interfaces, one to the outside, one to the inside
 - if you send something from one host out to the internet then the packet contains the source and destination address, the source must not leave the local network, the router replaces it with its own external ip address, then sends it forward. 
 - The webserver return signal gives the router IP as the destination, the router keeps a mapping to remember the original sender on the network.
 
-### NAT: Usability vs. security impact
+**NAT: Usability vs. security impact**
 
 - __What it buys__: many hosts behind one address (ipv4 conservation), and no unsolicited inbound connection - there is no table entry to deliver it to.
 - __What it costs__: end-to-end connectivity (p2p, VoIP, self-hosted services), attribution (the world sees the gateway, not the device), and state (a reboot clears the table).
 - __What opens holes__: UPnP and NAT-PMP let an application ask the router for a forward, and under CGNAT you share the address with strangers and cannot forward at all.
 - __It is not a firewall__: it forwards whatever is solicited, and a phishing click is solicited.
 
-### Routing: one hop at a time
+**Routing: one hop at a time**
 
 - a router forwards by looking the destination up in a __forwarding table__ and sending the packet to the next hop. It never holds the whole path -- the next router repeats the lookup.
 - the table is filled by a routing protocol from its neighbours' updates (algorithms compute the best path) or by hand, as a static route. Learning and forwarding are seperate jobs.
 - __Longest prefix match__ chooses: with 10.0.0.0/8 and 10.1.1.0/24 both in the table, 10.1.1.7 follows the /24, because it is the more specific claim.
 
-#### BGP: announcements nobody verifies
+**BGP: announcements nobody verifies**
 
 - Between autonomous systems BGP is a claim -- "I can reach this prefix" -- and routers believe it.
 - Which promise wins is policy, not efficiency: peering and transit agreements, price, politics.
 - __Nothing proves ownership__. With longest prefix match, a *more specific* announcement pulls the traffic: a __BGP hijack__. __Fix__:  RPKI signs who may originate a prefix; only partly deployed.
 - 2008: Pakistan Telecom announced 208.65.153.0/24, a /24 inside  YouTube's /22, to block YouTube at home. Its upstream passed it on unchecked, and youtube was unreachable world-wide for about two hours.
 
-## Transport Layer
+**Transport Layer**
 
 - provides ent-to-end connectivity between processes / programs, identified by port numbers.
 
@@ -102,7 +102,7 @@ Which guarantees are offered by the IP protocol?
 3. Carries HTTP, SMTP, SSH.
 - TCP needs a handshake, some packets between the sender/receiver to set up the connection, adds a round trip overhead to the connection at the beginning.
 
-### Where the transport layer is attacked
+**Where the transport layer is attacked**
 
 - __SYN flooding, TCP__
 - half-open connections; never completed.
@@ -115,7 +115,7 @@ Which guarantees are offered by the IP protocol?
 - defence: ingress filtering (BCP 38), no open resolvers
 - __The pattern__: each attack abuses something the protocol needs to do its job.
 
-## Application layer
+**Application layer**
 
 - Request and response: a method, a status code
 - Stateless - cookies carry the state
@@ -131,7 +131,7 @@ Cookie: session=hoeut18t013ur018
 
 - That cookie is as good as the password -> use https (port 443) = http inside TLS.
 
-### The web: TLS (transport layer security):
+**The web: TLS (transport layer security):**
 
 - Between the application and TCP: it wraps HTTP, SMTP, IMAP.
 - it buys the confidentiality, integrity and authentication (see the Cryptography lecture).
@@ -142,13 +142,13 @@ Cookie: session=hoeut18t013ur018
 
 A firewall cannot see inside an HTTPS stream, but it can see where it goes.
 
-### TLS handshake: setting up the key.
+**TLS handshake: setting up the key.**
 
 1. The client sends ClientHello: the versions and suites it supports, a random value, the server name (SNI), and its key share.
 2. The server sends ServerHello: the suite it chose, its random alue, its certificate and chain, and its key share.
 3. The secure connection is established: both sides hold the same key after one round trip, because the client's share was in its first message (older versions needed two).
 
-### Remote Administration: Telnet vs SSH
+**Remote Administration: Telnet vs SSH**
 
 - __Telnet (Port 23) - the legacy__
 - Obsolete, but common in old routers and IoT devices
@@ -158,7 +158,7 @@ A firewall cannot see inside an HTTPS stream, but it can see where it goes.
 - the encrypted replacement for telnet; also the basis of *scp* and *sftp*
 - you runt it as *ssh user@host*; authetnication is with a key pair, not a password.
 
-### Hardening SSH
+**Hardening SSH**
 
 SSH runs on almost every server: guessing passwords and usernames is the cheapest attack there is.
 
@@ -168,7 +168,7 @@ SSH runs on almost every server: guessing passwords and usernames is the cheapes
 - __Slow the guessing down__: fail2ban, rate limits, and a firewall rule for the addresses that administer the box.
 - __Expose less__: bind to a management network or require a jump host, rather than listening on the public internet.
 
-### DNS (port 53)
+**DNS (port 53)**
 
  __Names to addresses__
 - ru.is  -> 76.76.21.21 today: the name is for people, the address is what routers use.
@@ -178,7 +178,7 @@ __Why it is worth attacking__
 - UDP and cleartext by default, no authentication: whoever answers first is believed.
 - cache poisoning, tunnelling, amplification, typosquatting.
 
-### DHCP (ports 67/68)
+**DHCP (ports 67/68)**
 
 __Assigns addresses__
 - Hands a new device its IP address, gateway, DNS servers and netmask - everything it needs to join the network.
@@ -186,13 +186,14 @@ __Assigns addresses__
 __No authentication__
 - Rogue DHCP: an attacker races the real server and answers first, handing the victim its own gateway - a man in the middle from the first packet.
 
-### Email
+
+**Email**
 
 - __SMTP (sending)__: client -> server -> server; TLS *(SMTPS, STARTTLS)* covers the wire today - but the sender is not authenticated, so any message may carry any *From*: address.
 - __IMAP and POP3 (retrieval)__: log in and ull the mailbox, over TLS in practice; the credential is what gets stolen.
 - __Defence__: SPF, DKIM and DMARC are DNS records saying who may send for a domain, checked by the receiver. The *From*: header proves nothing on its own.
 
-### File sharing
+**File sharing**
 
 - __FTP (ports 20/21)__: nothing is encrypted, and control (21) and data (20) are separate channels. Use SFTP or FTPS instead.
 - __SMB (port 445)__: NTLM authentication can be relayed to another server, and SMBv1 gave remote code execution -- EternalBlue, WannaCry, NotPetya.
@@ -200,12 +201,12 @@ __No authentication__
 
 ## Security
 
-### Packet Filtering Firewalls:
+**Packet Filtering Firewalls:**
 
 - Compares packet headers against an Access Control List (ACL).
 - Criteria: source and destination Ip and port, protocol, connection state.
 
-### Virtual Private Networks (VPN)
+**Virtual Private Networks (VPN)**
 
 - An encrypted tunnel to a gateway, past that gateway, you are the gateway. Everything coming from you looks like it's coming from the gateway.
 - Buys privacy on the path to the gateway and different source address.
@@ -214,7 +215,7 @@ __No authentication__
 - "no logs" is a vendor claim.
 - Trust moves; it does not disappear.
 
-### Tor
+**Tor**
 
 - Buys: the site seex the exit, not you
 - Does not buy cover from an observer at both ends or cover from yourself - a login ends it.
@@ -254,89 +255,89 @@ __No authentication__
 
 ### Connectivity and path
 
-#### ping
+**ping**
 
 - Sends ICMP echo requests to check if a host is online and measure latency (RTT)
 - `ping ru.is`
 - `ping 192.168.1.1`
 
-#### traceroute 
+**traceroute **
 
 - (linux) / tracert (win)
 - Maps the path backets take to the destination by inrementing TTL. reveals where a connection dies
 - `tracroute ru.is`
 
-### CLI tools: interfaces (l2/3)
+**CLI tools: interfaces (l2/3)**
 
-#### ip addr
+**ip addr**
 
 - (replaces ifconfig) addresses, masks and MACs, per interface
 - `ip addr show`
 
-#### ip route 
+**ip route **
 - replaces route
 - the kernel routing table and the default gateway
 - `ip route`
 
-#### ip neigh
+**ip neigh**
 - replaces arp
 - the ARP cache (neighbour table) 
 - `ip neigh`
 
-### cli tools: sockets & DNS
+**cli tools: sockets & DNS**
 
-#### ss
+**ss**
 - replaces netstat
 - dump socket statistics. Fast way to see listening ports.
 - `ss -tunlp` (tcp, udp, numeric, listening, process)
 
-#### dig
+**dig**
 - detailed DNS lookup. Shows TTL, flags, and exact answer section.
 - `dig ru.is MX`
 - `dig @1.1.1.1 ru.is`
 
-#### nslookup
+**nslookup**
 - simple name resolution (windows/linx) 
 - `nslookup ru.is`
 
-### CLI tools: security & debugging
+**CLI tools: security & debugging**
 
-#### wireshark / tcpdump / tshark
+**wireshark / tcpdump / tshark**
 - packet capture, GUI or or command line: the same traffic, read or filtered
 - `tcpdump -i eth0 port 80`
 - `tshark -Y` "http.request.method == POST"
 
-#### nmap
+**nmap**
 - network exploration: which addresses answer, which ports are open, and what runs on them
 - `nmap -sn` 10.137.0.0/28
 
-### CLI tools: talking to services
+**CLI tools: talking to services**
 
-#### curl
+**curl**
 - http from the shell
 - `curl -i https://ru.is`
 - `curl -u admin:pass 10.137.0.5`
 
-#### ftp
+**ftp**
 - file transfer
 - `ftp 10.137.0.5`
 
-#### smbclient
+**smbclient**
 - shares: list, then fetch
 - `smbclient -L //10.137.0.5 -N`
 
-#### telnet /nc
+**telnet /nc**
 - e.g. SMTP, MQTT 
 - `smbclient -L //10.137.0.5 -N`
 - `nc -v 10.137.0.5 1883`
 
-#### mosquitto_sub 
+**mosquitto_sub **
 - MQTT subscribe
 - `mosquitto_sub -h 10.137.0.5 -t '#' -v`
 
 Default credentials - admin:admin, the password in the manual, are a vulnerability class
 
-### nmap: three different questions
+**nmap: three different questions**
 
 - `nmap -sn 10.137.0.0/28` who is there: no ports, just which of the fourteen usable addresses answer
 - `nmap -sV 10.137.0.5` - which ports are open: on one host, the common ports only
