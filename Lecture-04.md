@@ -219,6 +219,34 @@ A content hash alone cannot detect permission or ownership changes. Therefore, A
 
 ### Additional Research
 
+#### Sudo and Least Privilege (Slide 46)
+
+**What is the risk of granting students unrestricted sudo access to find?**
+
+The find command supports more operations than searching for files. Granting unrestricted root access to this utility gives students more privileges than necessary and may allow unauthorized privileged operations.
+
+**What would you grant instead?**
+
+Provide restricted read-only access to the required logs or use a carefully controlled administrative tool that only performs the necessary search operations.
+
+**Does the job need sudo at all?**
+
+Not necessarily. Appropriate group permissions or Access Control Lists (ACLs) can provide access to the required logs without granting root privileges.
+
+#### How can SUID privilege escalation be prevented?
+
+- Remove unnecessary SUID permissions.
+- Regularly audit SUID executables.
+- Keep privileged programs updated.
+- Restrict write access to privileged executables.
+- Use the nosuid mount option where appropriate.
+- Apply least privilege and use more restricted privilege mechanisms where possible.
+
+Sources:
+- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
+- [Linux ACL Manual](https://man7.org/linux/man-pages/man5/acl.5.html)
+- [Linux Mount Manual](https://man7.org/linux/man-pages/man8/mount.8.html)
+
 **Attacks from Outside the CPU**
 
 DMA (Direct Memory Access) Attacks: a bus master reads and writes physical memory with the kernel not in the path. Thunderspy (2020) used this over Thunderbolt on an affected laptop, locked and encrypted.
@@ -243,6 +271,32 @@ Hardware restricting memory regions peripherals can access.
 Turning off the machine completely.
 Firmware and security updates.
 
+#### Sudo and Least Privilege (Slide 46)
 
+**What is the risk of granting students unrestricted sudo access to find?**
+
+The find command supports more operations than searching for files. Granting unrestricted root access to this utility gives students more privileges than necessary and may allow unauthorized privileged operations.
+
+**What would you grant instead?**
+
+Provide restricted read-only access to the required logs or use a carefully controlled administrative tool that only performs the necessary search operations.
+
+**Does the job need sudo at all?**
+
+Not necessarily. Appropriate group permissions or Access Control Lists (ACLs) can provide access to the required logs without granting root privileges.
+
+#### How can SUID privilege escalation be prevented?
+
+- Remove unnecessary SUID permissions.
+- Regularly audit SUID executables.
+- Keep privileged programs updated.
+- Restrict write access to privileged executables.
+- Use the nosuid mount option where appropriate.
+- Apply least privilege and use more restricted privilege mechanisms where possible.
+
+Sources:
+- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
+- [Linux ACL Manual](https://man7.org/linux/man-pages/man5/acl.5.html)
+- [Linux Mount Manual](https://man7.org/linux/man-pages/man8/mount.8.html)
 
 ### Online Resources
