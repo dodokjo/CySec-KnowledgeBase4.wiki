@@ -37,7 +37,7 @@ This made it difficult to distribute the workload fairly and complete all the re
 - Created the Terminology Glossary covering all 14 lectures.
 - Edited and expanded the Tools & Commands section.
 - Edited the Further Research section for Lectures 01–03 and added Further Research for Lectures 04–14.
-- Updated the Home page and prepared the Group README / Reflection.
+- Updated the Home page and created the Group README / Reflection.
 - Attempted to maintain communication and encourage participation among group members.
 
 **The individual contributions of the other group members have not been described here because I cannot accurately identify and verify each member's work. Their contributions can be reviewed through the GitHub Wiki revision history.**
