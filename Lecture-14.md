@@ -359,9 +359,34 @@ Full definitions are on the [[Terminology Glossary]] page (Lecture 14 section). 
 `https://archive.ics.uci.edu/dataset/327/phishing+websites`
 - Purpose: the classic feature set (Mohammad et al., 2012) for feature-based detection
 
-## Additional research
+## Additional Research
 
-- **How do you think blocklists like PhishTank are kept up to date?** (Lecture 14)
-- If detectors are tuned to **minimise false positives**, what does that mean for an attacker? (Hint: what happens to a page that matches no brand?) Compare with *fail-safe defaults* in [[Lecture 11]]: here the system effectively fails *open*.
-- Why do **real attackers prefer cheap tactics** over gradient-based adversarial ML? See "Real Attackers Don't Compute Gradients" below.
+### 1. How are blocklists like PhishTank kept up to date?
 
+- Users and security researchers report suspected phishing URLs.
+- Reports are reviewed and verified.
+- Confirmed phishing URLs are added to the blocklist.
+- The database is regularly updated.
+
+Limitation: newly created phishing websites may not have been reported yet.
+
+### 2. What is the security trade-off when detectors minimise false positives?
+
+Reducing false positives prevents legitimate websites from being incorrectly blocked. However, it may increase false negatives, meaning some malicious websites remain undetected.
+
+This relates to the fail-safe defaults principle in [Lecture 11](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-11).
+
+Defence: combine multiple detection methods rather than relying on a single classifier.
+
+### 3. Why do real attackers prefer cheap tactics over gradient-based adversarial ML?
+
+Phishing websites are often short-lived, and many phishing attacks fail. Sophisticated adversarial ML requires additional time, computational resources and expertise.
+
+Security research should therefore consider realistic threats, attack costs and human behaviour, rather than only sophisticated theoretical attacks.
+
+### Sources
+
+- Lecture 14 – The Many Faces of AI in the Phishing-Website Landscape.
+- [PhishTank](https://www.phishtank.org/)
+- [Real Attackers Don't Compute Gradients](https://arxiv.org/abs/2212.14315)
+- [Lecture 11 – Defence](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-11)
