@@ -2,20 +2,20 @@
 
 ## Attack Surface
 
-### Golden Rule of Web Security
+** Golden Rule of Web Security**
 
 - The client is compromised: the browser is entirely under the user's control
 - Manipulation: users can modify HTML, bypass JS validation, change HTTP headers, and edit cookies.
 - Implication: client side validation (e.g., JS regex for paswords) is for user experience (UI), not security.
 Rule: all security validation must happen on the server
 
-### Attack surfaces 
+**Attack surfaces **
 
 - The server: what the application reads and runs: forms, uploads, URL parameters, headers, cookies; API endpoints nobody links to, objects nobody checks (BOLA), fields nobody meant you to set (mass assignment); and the supply chain.
 - The client: what runs in the browser: `innerhtml = location.hash` is DOM XSS in one line; tokens in `localStorage`; a hacked chat widget reads the payment form (Magecart); a key written into the JavaScript is a key everybody has.
 - The person: who is asked to decide: phishing and social engineering; the help desk and the reset flow; consent screens.
 
-## OWASP
+**OWASP**
 
 - __Open web application security project (OWASP)__
 - A non profit foundation that works to improve software security
@@ -34,7 +34,7 @@ Rule: all security validation must happen on the server
 
 ## Key vulnerabilities
 
-### Injection (SQL injection /SQLi)
+**Injection (SQL injection /SQLi)**
 
 - __scenario__: untrusted data arrives as part of a command.
 `query = "SELECT * FROM users" + "WHERE name = '" + userIn + "'";`
@@ -52,7 +52,7 @@ Rule: all security validation must happen on the server
     - let the driver bind it: placeholders, not quotes
     - the value arrives as data, never as code.
 
-### Insecure direct object references (IDOR)
+**Insecure direct object references (IDOR)**
 
 - Direct access to an object by user-supplied input, with no authorization check.
 - __the attack__: *GET /student/grades?id=10050* is yours; change the ID and *...?id=10051* returns another student's grades.
@@ -72,7 +72,7 @@ Rule: all security validation must happen on the server
 
     - __Fix for both__: never take a path from the request - resolve it and check it is still inside the root, or have a fixed map of names to files.
 
-### Cross-Site Scripting (XSS)
+**Cross-Site Scripting (XSS)**
 
 - __Concept__: the attacker attacks other users, not the database.
 
@@ -84,7 +84,7 @@ Rule: all security validation must happen on the server
 
     - __the fix__: encoding, not ifltering - the defences slide below.
 
-#### XSS variants
+**XSS variants**
 
 - __Reflected XSS__:
 
@@ -97,7 +97,7 @@ Rule: all security validation must happen on the server
     - Input: *" onload="alert(1)*
     - Result: *<img ... alt="" onload="alert(1)">*
 
-### The kill chain: stealing sessions
+**The The kill chain: stealing sessions**
 
 *How does an alert box lead to account takeover?*
 
@@ -110,7 +110,7 @@ __Goal__: steal the session ID (cookie) or the JWT and be the user. A JWT is *he
 
 3. __Result__: attacker checks their server logs, copies the session ID, and logs in as the victim.
 
-#### XSS defenses
+**XSS defenses**
 
 __Context-Aware Encoding (The primary defense)__ 
 
@@ -124,7 +124,7 @@ __HttpOnly Cookies (defense in depth)__
 - __Content security policy (csp)__
 - an HTTP header naming which scripts may run: *Content-Security-Policy: default-src 'self'*.
 
-### Broken authentication
+**Broken authentication**
 
 Usually a logic or configuration error, not a code bug.
 
@@ -141,9 +141,9 @@ __Common Mistakes__:
 - Use standard libraries for session management and authentication.
 - Don't roll your own crypto
 
-## Authentication beyond passwords
+### Authentication beyond passwords
 
-#### Delegated identity OAUTH 2.0 and OIDCS
+**Delegated identity OAUTH 2.0 and OIDCS**
 
 - __The problem__: every site that keeps its own password store is another place to lose one, and users reuse passwords anyway.
 - __the move__: the application never sees the password. An __identity provider__ authenticates the user; the application receives a __token__ instead.
@@ -151,14 +151,14 @@ __Common Mistakes__:
 - __OIDC__ adds the identity layer: a signed __id token__ that says who authenticated.
 - __SSO__ (single sign on): one identity provider, many applications that trust it.
 
-### Federated identity: pros and cons
+**Federated identity: pros and cons**
 
 - __Buys__: fewer passwords, one place to revoke access, and __passkeys__ a public key credential bound to the site's origin, so there is nothing to phish.
 - __Costs__: the application trusts a third party, and must check the redirect URI, the classic OAuth bug, where a forged callback steals the code.
 - __Costs: consent phishing__ - a real login page, asked to grant a real scope to the wrong application.
 - __For a person__ - a password manager beats memory; a passkey beats both.
 
-### OAuth: the principles it skipped
+**OAuth: the principles it skipped**
 
 *Each is a principle skipped at design time; each fix was bolted on afterwards.*
 
@@ -167,7 +167,7 @@ __Common Mistakes__:
 - __Fail-safe defaults__: PKCE was optional, and secrets went to clients that cannot keep them. *fix*: both mandatory.
 - __Economy of mechanism__: four grants, and each pair of flows brought an attack. Fix: the extras go.
 
-### Passkeys (WebAuthn): No shared secret
+**Passkeys (WebAuthn): No shared secret**
 
 - __A key pair per account__: the private key is stored safely (enclave, TPM or password manager); the server keeps only the public key.
 - __Enrol and sign in are one ceremony__: the site sends a challenge and itss origin; the device makes a key, or signs the challenge with the key.
@@ -179,9 +179,9 @@ __Problems__: stolen device, account recovery
 
 __Combines with OAuth__: OAuth delegates access, a passkey proves identity.
 
-## Defensive Architecture
+### Defensive Architecture
 
-### How to build secure apps
+**How to build secure apps**
 
 - __Defense in depth__: layered security. If the firewall fail, authentication holds. If Auth fails, input validation holds.
 - __Least privilege__: the web server should not run as *root*. the DB user should not have *DROP TABLE* rights.
@@ -195,7 +195,7 @@ __Combines with OAuth__: OAuth delegates access, a passkey proves identity.
 
 - Using some of these tools on networks you do not own (or permission to test) can be __illegal__.
 
-### Browser Tools
+**Browser Tools**
 
 What the browser tells you before you send anything yourself.
 
@@ -203,7 +203,7 @@ What the browser tells you before you send anything yourself.
     - *Network tab*: see api requests, headers, and parameters hidden from the UI.
     - *Storage tab*: check for sensitive data in LocalStorage or Cookies.
 
-#### Crafting a request by hand
+**Crafting a request by hand**
 
 *The browser's own request, with two things changed: what it asks for, and who it claims to be.
 
@@ -214,7 +214,7 @@ __Start from a real one__: f12 -> Network -> right click -> copy as cURL. Then c
 - -i prints status and headers: a 200 carrying somebody else's data is the whole flag.
 - A session cookie is a bearer credential, like the OAuth token - which is why HttpOnly matters and why stealing one needs no password.
 
-#### Automated scanners: what they find, what they miss
+**Automated scanners: what they find, what they miss**
 
 - __nmap -script vuln__ - a network scanner's vulnerability scripts: known services, known CVEs.
 - __Gobuster / dirb__ - guess paths from a wordlist: */admin, /backup, /.git*; or just fetch *robots.txt*, which lists the paths the owner did not want crawled.
@@ -223,7 +223,7 @@ __Start from a real one__: f12 -> Network -> right click -> copy as cURL. Then c
 
 *They find what is known and reachable. They do not find that an ID has no ownership check, or that a signing secret is guessable.
 
-#### Interception Proxies
+**Interception Proxies**
 
 - __Burp Suite (community edition)__: 
     - Acts as a man in the middle between your browser and the server.
@@ -280,7 +280,7 @@ Sources:
 
 ## Further Studies
 
-### Cross-Site Request Forgery (CSRF)
+**Cross-Site Request Forgery (CSRF)**
 
 **What is CSRF?**
 
@@ -310,7 +310,7 @@ CSRF falls under A01: Broken Access Control in the OWASP Top 10.
 
 Source: [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 
-### Server-Side Request Forgery (SSRF)
+**Server-Side Request Forgery (SSRF)**
 
 **What is SSRF?**
 
@@ -337,7 +337,7 @@ SSRF was a separate category, A10, in the OWASP Top 10:2021. In the 2025 edition
 
 Source: [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
 
-### Insecure Deserialization
+**Insecure Deserialization**
 
 **What is insecure deserialization?**
 
