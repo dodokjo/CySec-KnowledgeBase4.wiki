@@ -196,3 +196,15 @@
 | Is agent autonomy compatible with least privilege and HITL? | Yes, when permissions are restricted and sensitive actions require human approval. |
 
 [View full research in Lecture 13](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-13#additional-research)
+
+
+## Lecture 14 - AI and Phishing
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| How are phishing blocklists maintained? | Suspected phishing URLs are reported, verified and added to regularly updated databases. |
+| What is the trade-off when minimising false positives? | Fewer legitimate websites are incorrectly blocked, but some malicious websites may remain undetected. |
+| Why do real attackers prefer cheap tactics over sophisticated adversarial ML? | Phishing websites are short-lived, and sophisticated methods require more time, resources and expertise. |
+
+[View full research in Lecture 14](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-14#additional-research)
+
