@@ -9,7 +9,7 @@ Effective defense requires a balance between security, usability, cost and risk.
 
 The main objectives of defense are to prevent attacks, detect security incidents, minimize their impact and ensure that systems can recover when defenses fail.
 
-## Economics of Defense
+**Economics of Defense**
 
 The main goals of cybersecurity defense are based on the CIA triad:
 
@@ -17,7 +17,7 @@ The main goals of cybersecurity defense are based on the CIA triad:
 - **Integrity:** Prevent or detect unauthorized modification of information.
 - **Availability:** Ensure that systems and data remain accessible to legitimate users.
 
-### Security vs. Usability
+**Security vs. Usability**
 
 Security measures should be psychologically acceptable to users. Overly restrictive security policies may encourage users to bypass them, potentially introducing additional vulnerabilities.
 
@@ -25,7 +25,7 @@ For example, requiring users to change their passwords every day may encourage p
 
 Effective security should protect systems without unnecessarily restricting legitimate users.
 
-### Risk Management
+**Risk Management**
 
 Risk can be expressed as:
 
@@ -48,7 +48,7 @@ Security decisions should involve a cost-benefit analysis. Purchasing a $5,000 l
 
 The cost of implementing a security measure should be considered alongside the risk it reduces.
 
-## Security Design Principles
+**Security Design Principles**
 
 Security should be considered throughout the design and development of a system.
 
@@ -68,13 +68,13 @@ Least privilege reduces the potential damage caused by a compromised account or 
 
 Complex systems are generally more difficult to understand, maintain and secure, making simplicity an important aspect of security design.
 
-## Defense in Depth
+**Defense in Depth**
 
 Defense in depth is the practice of implementing multiple layers of security so that the failure of one control does not necessarily compromise the entire system.
 
 No individual security measure is completely reliable. Multiple layers can prevent, detect or limit the impact of an attack.
 
-### Layers of Defense
+**Layers of Defense**
 
 | Layer | Examples |
 |---|---|
@@ -87,7 +87,7 @@ No individual security measure is completely reliable. Multiple layers can preve
 
 For example, if a laptop is stolen, physical security has failed. However, full-disk encryption can still protect the information stored on the device.
 
-### Types of Security Controls
+**Types of Security Controls**
 
 Security controls can also be categorized according to their purpose.
 
@@ -99,7 +99,7 @@ Security controls can also be categorized according to their purpose.
 
 Collecting logs alone is not sufficient. Logs must also be monitored and reviewed to identify suspicious activity.
 
-### Password Storage
+**Password Storage**
 
 Passwords should never be stored in plaintext. Instead, applications should use salted hashes and deliberately slow password hashing algorithms.
 
@@ -121,7 +121,7 @@ Password storage demonstrates defense in depth:
 
 Password hashing does not make password recovery impossible. Its purpose is to increase the time and effort required to recover passwords.
 
-### Patch Management
+**Patch Management**
 
 Patch management is the continuous process of identifying, prioritizing, testing and installing software updates.
 
@@ -137,7 +137,7 @@ A CVSS score alone should not determine patching priority. A vulnerability affec
 
 Installing updates can also introduce risk, since new software versions may contain bugs or disrupt existing services.
 
-## Standards, Frameworks and Checklists
+**Standards, Frameworks and Checklists**
 
 Security frameworks and checklists provide structured approaches to cybersecurity.
 
@@ -162,7 +162,7 @@ Organizations may also be subject to legal and regulatory requirements depending
 | DORA | Digital operational resilience in the financial sector |
 | HIPAA | Protection of health information in the United States |
 
-## Incident Response and Recovery
+**Incident Response and Recovery**
 
 Security incidents can occur even when multiple defensive measures are in place. Organizations should therefore prepare for incidents before they happen.
 
@@ -187,7 +187,7 @@ Incident response plans and emergency contact information should remain accessib
 
 For example, if a ransomware attack makes internal systems inaccessible, an organization may also lose access to employee contact information. Maintaining an independent and securely stored copy of this information can support incident response.
 
-### Availability
+**Availability**
 
 Availability can be affected without an attacker gaining access to confidential information.
 
@@ -208,7 +208,7 @@ Common threats to availability include:
 
 External dependencies can also introduce availability risks. For example, if an external authentication provider becomes unavailable, users may be unable to access otherwise functional systems.
 
-### Recovery Objectives
+**Recovery Objectives**
 
 Recovery objectives define how much data loss and downtime an organization can tolerate.
 
@@ -223,7 +223,7 @@ An RTO of two hours means that the system should be restored within two hours.
 
 These objectives influence backup frequency, infrastructure design and recovery procedures.
 
-### The 3-2-1 Backup Rule
+**The 3-2-1 Backup Rule**
 
 The 3-2-1 backup rule provides a general approach to protecting data:
 
@@ -237,9 +237,9 @@ An off-site backup may still be vulnerable if an attacker gains access to the cr
 
 Backups must also be tested regularly to ensure that the data can actually be restored.
 
-## Ethical Hacking and Responsible Disclosure
+**Ethical Hacking and Responsible Disclosure**
 
-### Capture the Flag (CTF)
+Capture the Flag (CTF):
 
 CTFs provide controlled and authorized environments where participants can develop cybersecurity skills.
 
@@ -254,7 +254,7 @@ Examples of CTF and cybersecurity training platforms include picoCTF, TryHackMe,
 
 Attack-defense competitions demonstrate the importance of balancing security and availability. Disabling a vulnerable service may prevent an attack, but it also makes the service unavailable to legitimate users.
 
-### Bug Bounties
+**Bug Bounties**
 
 Bug bounty programs allow independent security researchers to discover and responsibly report vulnerabilities, potentially receiving financial rewards.
 
@@ -271,7 +271,7 @@ Vulnerabilities should be reported through appropriate disclosure channels, such
 
 Security testing must only be performed with appropriate authorization. Discovering a vulnerability does not automatically grant permission to exploit it or access private information.
 
-## Zero Trust
+**Zero Trust**
 
 Zero Trust is a security model based on the principle:
 
@@ -351,7 +351,7 @@ The following commands are practical examples of tools relevant to defensive sec
 
 ## Additional Research
 
-### Google's BeyondCorp Architecture
+**Google's BeyondCorp Architecture**
 
 Google's BeyondCorp architecture provides an example of implementing Zero Trust in an enterprise environment.
 
@@ -378,7 +378,7 @@ An outage could prevent legitimate users and incident response teams from access
 Source: [BeyondCorp: A New Approach to Enterprise Security (2014)](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/)
 
 
-### Discussion Questions
+## Discussion Questions
 
 - Why can overly restrictive security policies reduce overall security?
 - How does least privilege reduce the impact of a compromised application?
