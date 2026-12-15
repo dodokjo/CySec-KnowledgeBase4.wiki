@@ -76,24 +76,166 @@ Can be predicted if its internal state is known | Observing previous outputs sho
 
 ## Additional Research
 
+### Weak Private Keys and Certificate Authorities
+
 **The eMudhra keys were valid for about eighteen months before anyone noticed. What check would have caught a one-byte private key at issuance, and why does no authority appear to run it?**
 
-Normal certificiate validation does not guarantee a secure private key - a weak key check at issuance could have detected the problem.
+A weak-key screening check could have detected that the private keys belonged to an extremely small and predictable range of values.
 
+Normal certificate validation checks whether a certificate is valid, correctly signed and connected to a trusted Certificate Authority. However, it does not necessarily verify that the private key was generated using sufficient randomness.
 
-**Why is a password manager’s master password not subject to the work-factor argument in the same way?**
+A weak private key can still produce mathematically valid signatures. Therefore, normal functionality tests may not detect the weakness.
 
-They are often human selected, the security depends on it being unpredictable - added security with Argon2id to make pw guessing expensive for an attacker.
+This problem demonstrates that strong cryptographic algorithms cannot guarantee security if key generation is insecure.
+
+Possible preventive measures include:
+
+- Using a Cryptographically Secure Pseudorandom Number Generator (CSPRNG).
+- Using trusted cryptographic libraries and secure key generation procedures.
+- Screening public keys for known weak-key patterns.
+- Using Hardware Security Modules (HSMs) to generate and protect sensitive keys.
+- Revoking and replacing certificates associated with compromised keys.
+
+The lecture does not establish why individual Certificate Authorities failed to perform this specific check.
+
+Sources:
+- Lecture 05 slides.
+- [Red Hat – eMudhra Security Advisory](https://access.redhat.com/security/vulnerabilities/RHSB-2026-012)
+- [NIST – Key Management](https://csrc.nist.gov/projects/key-management)
+
+### Password Managers and Work Factors
+
+**Why is a password manager's master password not subject to the work-factor argument in the same way?**
+
+A normal authentication server must process login requests from many users. Therefore, an excessively expensive password hashing function could increase server resource consumption and affect performance.
+
+A password manager typically derives an encryption key when the user unlocks the vault. Because this operation happens less frequently and often locally, a higher computational cost may be acceptable.
+
+However, the work-factor argument still applies. If an attacker obtains an encrypted password vault, they may attempt to guess the master password offline.
+
+Security depends on:
+
+- A strong, long and unpredictable master password.
+- A secure password-based key derivation function.
+- An appropriate work factor.
+- A unique random salt.
+- Secure protection of the encrypted vault.
+
+Argon2id increases the computational and memory costs of password guessing.
+
+A high work factor improves security but does not compensate completely for a weak master password.
+
+Sources:
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [RFC 9106 – Argon2](https://www.rfc-editor.org/rfc/rfc9106)
+
+### Post-Quantum Cryptography
 
 **Post-quantum key exchange: which rows of the table above are actually threatened, and which are not?**
 
-Symmetric cartography - Alice and bob share the same secret key
+Large-scale quantum computers would affect different cryptographic mechanisms in different ways.
 
-Asymmetric cartography - related key pairs, one is public, the other is secret - More threatened by quantum computing 
+Shor's algorithm threatens traditional public-key cryptography based on integer factorization and discrete logarithms, including RSA, Diffie-Hellman and elliptic-curve cryptography.
 
-**What stops an attacker who records today’s traffic from reading it after stealing the server’s key next year?**
+Grover's algorithm provides a theoretical speed improvement for searching possible values, affecting the security margins of symmetric encryption and hash functions.
 
-The permanent server key is not the key used to encrypt all your traffic. Temporary session keys are established and discarded after use.
+| Cryptographic Mechanism | Quantum Computing Impact |
+| --- | --- |
+| Cryptographic Hash | Reduced security margins, but not completely broken. |
+| Password Hashing | Password guessing may become more efficient, but strong passwords and expensive key derivation remain important. |
+| Symmetric Encryption | Reduced effective security against theoretical quantum search. Larger keys, such as AES-256, provide stronger security margins. |
+| Asymmetric Encryption | Traditional RSA and elliptic-curve encryption are seriously threatened by sufficiently powerful quantum computers. |
+| MAC / HMAC | Generally less affected than traditional public-key cryptography when appropriate algorithms and key sizes are used. |
+| Digital Signature | Traditional RSA, DSA and elliptic-curve signatures are threatened. Post-quantum signature algorithms are needed. |
+| Key Agreement | Traditional Diffie-Hellman and ECDH are threatened. Post-quantum alternatives are needed. |
 
+NIST has standardized post-quantum algorithms, including:
 
+- ML-KEM: A mechanism for establishing shared secrets.
+- ML-DSA: A post-quantum digital signature algorithm.
+- SLH-DSA: A hash-based digital signature algorithm.
 
+The main conclusion is that traditional public-key cryptography requires replacement, while symmetric encryption and hashing generally require appropriate security parameters rather than complete replacement.
+
+Sources:
+- [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [FIPS 203 – ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+- [FIPS 204 – ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
+- [FIPS 205 – SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+
+### Forward Secrecy
+
+**What stops an attacker who records today's traffic from reading it after stealing the server's key next year?**
+
+Forward Secrecy, also called Perfect Forward Secrecy (PFS), protects previous encrypted communications against the later compromise of long-term private keys.
+
+Instead of using the server's permanent private key directly to encrypt all communication, modern protocols can establish temporary session keys using ephemeral key agreement.
+
+Examples include:
+
+- DHE: Ephemeral Diffie-Hellman.
+- ECDHE: Ephemeral Elliptic-Curve Diffie-Hellman.
+
+The temporary key agreement secrets are discarded after use.
+
+If the server's long-term private key is compromised later, previously recorded communications remain protected, provided that the temporary secrets were securely erased and the underlying cryptography remains secure.
+
+However, forward secrecy does not protect a session if its session keys are compromised directly.
+
+It also does not automatically protect traditional Diffie-Hellman exchanges against future quantum computers.
+
+Sources:
+- [RFC 8446 – TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+- Lecture 05 slides.
+
+### Lab 5 – Privilege Escalation
+
+**What is privilege escalation, and why is it dangerous?**
+
+Privilege escalation occurs when a user or process obtains permissions beyond those originally intended.
+
+In Lab 5, the virtual machine contains three independent security misconfigurations involving SUID, sudo and cron.
+
+These weaknesses demonstrate how incorrect system configuration can undermine operating system security, even when authentication mechanisms are working correctly.
+
+**What are the differences between the three privilege escalation vectors?**
+
+| Vector | Security Misconfiguration | Prevention |
+| --- | --- | --- |
+| SUID | An insecure privileged executable has the SUID permission enabled. | Remove unnecessary SUID permissions, audit privileged executables and keep software updated. |
+| Sudo | A low-privilege user has excessive permissions through sudo. | Restrict sudo permissions to necessary administrative operations and apply least privilege. |
+| Cron | A privileged scheduled task depends on a file that an unauthorized user can modify. | Restrict ownership and write permissions on scheduled scripts and their directories. |
+
+**What is LinPEAS, and what are its limitations?**
+
+LinPEAS is a Linux security enumeration tool that identifies potential privilege escalation weaknesses and insecure system configurations.
+
+However, automated security enumeration has limitations:
+
+- A reported finding does not automatically prove that a vulnerability is exploitable.
+- Some findings may be false positives.
+- Automated tools may miss unusual or application-specific weaknesses.
+- Findings require manual investigation and verification.
+- Security enumeration should only be performed on authorized systems.
+
+**How does privilege escalation relate to cryptographic security?**
+
+Strong cryptography cannot fully protect information if an unauthorized user obtains administrative privileges.
+
+A compromised privileged account may expose sensitive information such as:
+
+- Private cryptographic keys.
+- Password databases.
+- Application secrets.
+- Decrypted information in memory.
+- Security configurations.
+
+Therefore, cryptography must be combined with operating system security, access control, least privilege, secure key storage and system monitoring.
+
+Sources:
+- Lab 5: The Root of Chaos.
+- [PEASS-ng Documentation](https://github.com/peass-ng/PEASS-ng)
+- [Sudo Documentation](https://www.sudo.ws/docs/man/sudoers.man/)
+- [Linux Manual – File Permissions](https://man7.org/linux/man-pages/man2/chmod.2.html)
+- [Linux Manual – Crontab](https://man7.org/linux/man-pages/man5/crontab.5.html)
+- [NIST – Key Management](https://csrc.nist.gov/projects/key-management)
