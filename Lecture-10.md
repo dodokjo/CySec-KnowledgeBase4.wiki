@@ -2,7 +2,7 @@
 
 ## Lecture notes
 
-### Important concepts
+**Important concepts**
 
 __RIP__ (Return Instruction pointer)
 - Points to the next instructions the CPU will execute.
@@ -16,7 +16,7 @@ __RSP__ (Stack Pointer)
 __please not that on linux stack grows down-wards__
 
 
-### Different register categories
+**Different register categories**
 
 __Special-purpose registers__
 - RIP (Control flow), RSP (Stack management), RBP (stack frame reference).
@@ -25,7 +25,7 @@ __General-purpose registers__
 __Calling conventions__
 - Some registers are used for passing function arguments (RDI, RSI,...)
 
-### OS and Architecture differences
+**OS and Architecture differences**
 - Same architecture (for example x86_64) will use same registers regardless of OS.
 - Different Operating Systems might follow different calling conventions.
 - Linux/macOS uses RDI, RSI, RDX, RCX, R8, R9 for arguments.
@@ -33,7 +33,7 @@ __Calling conventions__
 - System call mechanisms might differ for example Linux uses specific registers while Windows has internal APIs.
 most of the times the bugs that happen on x86_64 doesnt mean its the same on another operating system but it can happen(low chance).
 
-### Memory layout
+**Memory layout**
 Process memory, high to low addresses (Linux):
 - __Stack__ - call frames, local variables, return addresses, saved registers. Grows down.
 - __Heap__ - dynamic allocation (malloc/new). Grows up, freed manually.
@@ -41,36 +41,36 @@ Process memory, high to low addresses (Linux):
 - __Data__ - initialized globals/statics, read/write.
 - __Text__ - the code itself, usually read-only, lowest addresses.
 
-### The stack frame
+**The stack frame**
 - A function's frame holds: return address, saved RBP, local variables, saved registers.
 - On return, the saved return address is popped into RIP and execution continues there.
 - That saved return address is exactly what a buffer overflow overwrites.
 
-### IMPORTANT
+**IMPORTANT**
 - Instruction pointer (RIP/EIP) determines where program goes next.
 - When writing function address, we change order of the
 numbers and split them into parts with \x.
 - Example: address 0x0000123456 becomes \x56\x34\x12\x00\x00
 
-### Buffer overflow basics
+**Buffer overflow basics**
 - As we saw in previous image we apply special compiler flags.
 - Important take a way is that we did this to make this attack showcase possible without making it extremely complicated.
 - Technique we are about to demonstrate is called ret2win (return to win) which is really common in CTFs
 
-### Ret2Win
+**Ret2Win**
 
 - Ret2Win is one of the most well known and simple techniques.
 - It overwrites the address that program is supposed to go to next and changes it to another function’s address.
 - In CTFs and our example we will do it just to print the flag.
 - In real-world attackers can combine this technique with ROP (Return-oriented programming) to gain code execution
 
-### Finding the offset
+**Finding the offset**
 - Character 'A' = 0x41 in hex, easy to spot in a crashed address.
 - Feed 31*A, crash, check if the faulting address ends in 41 -> one byte into RIP.
 - Confirm with 32*A -> last four digits are 4141.
 - Or calculate it from input size + alignment + architecture.
 
-### Crafting the exploit (ret2win demo)
+**Crafting the exploit (ret2win demo)**
 Goal: call reachMe(), which is never called normally.
 - reachMe address -> 0x401156
 - Offset to reach RIP -> 40
@@ -86,7 +86,7 @@ print(chr(0x41) * offset + reachMe)
 
 Note: the fixed address `\x56\x11\x40...` only works because the binary is compiled `-no-pie` (fixed load address). With PIE on, the address would change every run.
 
-### Pwntools exploit
+**Pwntools exploit**
 Same exploit, cleaner:
 ```python
 from pwn import *
@@ -107,7 +107,7 @@ out = p.recvall(timeout=1)
 print(out.decode(errors="ignore"))
 ```
 
-### Mitigations - compilers & libc
+**Mitigations - compilers & libc**
 - Demo binary compiled with protections off on purpose: -fno-stack-protector -no-pie -g
 - Modern compilers warn on unsafe reads (e.g. read into an undersized buffer triggers -Wstringop-overflow). Use -Wall / -Wextra for more.
 - gets was removed from newer glibc (unsafe); fgets is the safe alternative.
@@ -153,7 +153,7 @@ print(out.decode(errors="ignore"))
 
 ## Additional research
 
-### 1. Stack layout and offset calculation
+**1. Stack layout and offset calculation**
 
 The offset depends on how the compiler organizes the stack frame, including local variables, saved registers, memory alignment and the CPU architecture.
 
@@ -161,7 +161,7 @@ The offset demonstrated in the lecture is specific to that compiled program. Kno
 
 Understanding stack organization helps explain why buffer overflows can corrupt nearby memory and affect program execution.
 
-### 2. fflush() and the impact of \n
+**2. fflush() and the impact of \n**
 
 The C standard library uses buffering to temporarily store output before displaying or transmitting it.
 
@@ -171,7 +171,7 @@ The C standard library uses buffering to temporarily store output before display
 
 Understanding output buffering is important when debugging programs and communicating with interactive applications.
 
-### 3. Network communication using Pwntools
+**3. Network communication using Pwntools**
 
 Pwntools is a Python library that supports communication with local processes and remote network services.
 
