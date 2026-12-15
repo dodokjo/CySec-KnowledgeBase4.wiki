@@ -1,15 +1,15 @@
 
 ### Group members:
 - Diana Al Barouki  , RU email: diana25@ru.is  , ID: 3005062400
-- Agnar Bjarki Garðarsson  , RU email:  , ID: 3005062400
-- Atli Ívar Sævarsson   , RU email:  , ID: 3005062400
-- Bjartur Freyr Guðjónsson   , RU email:  , ID: 3005062400
-- Bragi Þór Halldórsson   , RU email:  , ID: 3005062400
-- Hilmir Ægir Ómarsson   , RU email:  , ID: 3005062400
-- Jakob Máni Magnússon   , RU email:  , ID: 3005062400
-- Steinar Helgi Halldórsson   , RU email:  , ID: 3005062400
-- Þórdís Rún Heimisdóttir  , RU email:  , ID: 3005062400
-- Þorvaldur Kristjánsson  , RU email:  , ID: 3005062400
+- Agnar Bjarki Garðarsson  , RU email:  , ID: 
+- Atli Ívar Sævarsson   , RU email:  , ID: 
+- Bjartur Freyr Guðjónsson   , RU email:  , ID: 
+- Bragi Þór Halldórsson   , RU email:  , ID: 
+- Hilmir Ægir Ómarsson   , RU email:  , ID: 
+- Jakob Máni Magnússon   , RU email:  , ID: 
+- Steinar Helgi Halldórsson   , RU email:  , ID: 
+- Þórdís Rún Heimisdóttir  , RU email:  , ID:
+- Þorvaldur Kristjánsson  , RU email:  , ID: 
   
 ### Wiki Structure
 Our Cyber Security Knowledge Base is organised into five main sections to make the course material easy to access, understand and review.
