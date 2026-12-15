@@ -1,3 +1,4 @@
+## Lecture notes
 **Operating Systems**
 An operating system (OS) manages hardware, software and system resources. It acts as a bridge between applications and hardware.
 * Kernel Mode (Ring 0): Full access to hardware and memory.
@@ -55,7 +56,7 @@ Logs are useful for forensic investigations but can be modified or deleted by pr
 * DEP/NX: Prevents execution in certain memory areas.
 * Defense in Depth: Uses multiple layers of security.
 
-### System Administration
+**System Administration**
 **Linux File Permissions**
 Permissions are divided between User (u), Group (g) and Others (o).
 * Read: symbol (r) and value (4).
@@ -74,7 +75,7 @@ Example: 755
 Incorrectly configured SUID, sudo and cron permissions can create security vulnerabilities
 
 
-### DAC vs MAC
+**DAC vs MAC**
 
 | Feature | DAC | MAC |
 |---|---|---|
@@ -84,7 +85,7 @@ Incorrectly configured SUID, sudo and cron permissions can create security vulne
 | Example | Linux file permissions | SELinux |
 | Security benefit | User-controlled resource sharing | Enforced security restrictions |
 
-### Time and Space Multiplexing
+**Time and Space Multiplexing**
 
 - **Time Multiplexing:** Multiple processes share CPU time through scheduling and context switching.
 - **Space Multiplexing:** Memory and storage are divided between different processes and users.
@@ -144,7 +145,7 @@ A content hash alone cannot detect permission or ownership changes. Therefore, A
 | SUID (Set User ID) | A Unix permission mechanism that allows an executable to run with the effective user ID of its file owner. | The passwd program temporarily obtains the privileges needed to update password information. | File Permissions, Privilege Escalation | [Linux Manual – execve](https://man7.org/linux/man-pages/man2/execve.2.html) |
 
 
-**Tools & Commands**
+## Tools & Commands
 
 **Linux:**
 * `less`: Reads text files.
@@ -217,9 +218,9 @@ A content hash alone cannot detect permission or ownership changes. Therefore, A
 `pull "Changed " | grep -v do_not_include_me > changed.txt`
 `pull "Added " | grep -v do_not_include_me > created.txt`
 
-### Additional Research
+## Additional Research
 
-#### Sudo and Least Privilege (Slide 46)
+**Sudo and Least Privilege (Slide 46)**
 
 **What is the risk of granting students unrestricted sudo access to find?**
 
@@ -233,7 +234,7 @@ Provide restricted read-only access to the required logs or use a carefully cont
 
 Not necessarily. Appropriate group permissions or Access Control Lists (ACLs) can provide access to the required logs without granting root privileges.
 
-#### How can SUID privilege escalation be prevented?
+**How can SUID privilege escalation be prevented?**
 
 - Remove unnecessary SUID permissions.
 - Regularly audit SUID executables.
@@ -247,7 +248,7 @@ Sources:
 - [Linux ACL Manual](https://man7.org/linux/man-pages/man5/acl.5.html)
 - [Linux Mount Manual](https://man7.org/linux/man-pages/man8/mount.8.html)
 
-#### Attacks from Outside the CPU
+**Attacks from Outside the CPU**
 
 DMA (Direct Memory Access) allows hardware devices to access physical memory without requiring the CPU to handle every memory operation.
 
@@ -278,7 +279,7 @@ Sources:
 - [Thunderspy](https://thunderspy.io/)
 - [Microsoft Kernel DMA Protection](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt)
 
-#### Spycheck and DMA Protection
+**Spycheck and DMA Protection**
 
 **Run Spycheck on your own laptop: is it affected, and now what?**
 
@@ -293,7 +294,7 @@ Practical test result: Not documented.
 Source:
 - [Thunderspy](https://thunderspy.io/)
 
-#### File Integrity Monitoring and AIDE (Lab 4)
+**File Integrity Monitoring and AIDE (Lab 4)**
 
 **Why is a content hash alone insufficient for file integrity monitoring?**
 
@@ -333,7 +334,7 @@ Sources:
 - [Linux Audit Manual](https://man7.org/linux/man-pages/man8/auditctl.8.html)
 - Lab 4: Monitoring, Logging & Reporting
 
-### Online Resources
+## Online Resources
 
 - [AIDE Documentation](https://aide.github.io/) - File integrity monitoring and baseline configuration.
 - [Linux Audit Documentation](https://man7.org/linux/man-pages/man8/auditctl.8.html) - System auditing and monitoring.
