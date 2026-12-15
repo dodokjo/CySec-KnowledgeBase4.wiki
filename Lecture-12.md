@@ -13,9 +13,9 @@
   - Cellars audit closes at 16:00.
   - Update the playbook with what you found and did.
 
-## Threat Modelling
+**Threat Modelling**
 
-### Terminology
+## Terminology
 [View in the central Terminology Glossary](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Terminology-Glossary#lecture-12---threat-modelling)
 
 | Term | Definition | Context / Example | Related Concepts | Source |
@@ -40,7 +40,7 @@
 **Control PreNoRec (Prevent, Notice, Recover)**
 Every control does one of three jobs: it prevents (**preventive**), it notices (**detective**) or it lets you recover afterwards (**corrective**). Most only prevent, but a control that only prevents tells you nothing if/when it fails.
 
-### The Four Questions And Answers
+## The Four Questions And Answers
 - Choose a habit as a starting point.
 - Answer using preventive/detective/corrective and what a measure buys vs. what it costs.
 - "A habit that protects against everything is one nobody has tested."
@@ -71,7 +71,7 @@ Every control/habit is analyzed by answering these, in this order
 - you, once (turning it on); then it's the owner's job to keep the process running.
 - the machine with no owner stays unpatched.
 
-#### STRIDE
+**STRIDE**
 - **S**poofing: pretending to be someone/something else (breaks authentication)
 - **T**ampering: modifying data or code (breaks integrity)
 - **R**epudiation: denying you did something, with no proof otherwise (breaks non-repudiation)
@@ -80,15 +80,15 @@ Every control/habit is analyzed by answering these, in this order
 - **E**levation of privilege: gaining rights you shouldn't have (breaks authorization)
 
 ## Definitions
-### Threat modelling:
+**Threat modelling:**
 - Systematically working out what you protect, what could happen to it, who would do it, and what your controls do and don't cover.
-### Trust boundary:
+**Trust boundary:**
 - A point where data or code passes from something you control to something you don't (or the other way round), so you have to trust the other side.
 - Context: automatic updates cross one, because you run code built by someone else.
-### STRIDE:
+**STRIDE:**
 - A threat categorization model: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
 - Context: used here as a checklist for "what does it not protect against?"
-### Preventive / Detective / Corrective control:
+**Preventive / Detective / Corrective control:**
 - Stops an attack / notices an attack / lets you recover afterwards.
 
 ## Terminology Glossary
@@ -115,13 +115,13 @@ Every control/habit is analyzed by answering these, in this order
 
 ## Additional Research
 
-### What are the limitations of STRIDE?
+**What are the limitations of STRIDE?**
 
 STRIDE helps identify and categorize security threats. However, it does not determine their likelihood, impact or priority. It should be combined with risk assessment.
 
-### How can organisations reduce the risks associated with automatic software updates?
+**How can organisations reduce the risks associated with automatic software updates?**
 
 Organisations should use trusted software sources, verify update integrity, test updates before deployment and maintain backups and recovery procedures.
 
-### Sources
+**Sources**
 - [STRIDE Model](https://en.wikipedia.org/wiki/STRIDE_model)
