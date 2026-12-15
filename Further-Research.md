@@ -151,3 +151,13 @@
 
 - [South China Morning Post – Arup Deepfake Scam](https://www.scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe)
 - [C2PA – Content Provenance and Authenticity](https://c2pa.org/)
+
+## Lecture 10 - Binary Exploitation
+
+| **Research Question** | **Main Findings** |
+|---|---|
+| Why does the stack offset differ from the buffer size? | The stack frame contains additional information, including saved registers and alignment padding. The offset depends on the architecture, compiler settings and stack organization. |
+| How do fflush() and newline characters affect program output? | `fflush(stdout)` forces buffered output to be written. A newline normally flushes line-buffered output but does not guarantee immediate output in fully buffered streams. |
+| How does Pwntools support network communication? | Pwntools supports communication with local processes and remote services. Network communication requires handling latency, timeouts, data reception and output buffering. |
+
+[View full research questions, answers and sources in Lecture 10](https://github.com/dodokjo/CySec-KnowledgeBase4/wiki/Lecture-10#additional-research)
