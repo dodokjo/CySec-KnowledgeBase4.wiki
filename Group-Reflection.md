@@ -1,6 +1,6 @@
 # Group 4 Reflection
 ### Group members:
-- Diana Al Barouki  , RU email: diana25@ru.is  , ID: 3005062400
+- Diana Al Barouki  , RU email: diana25@ru.is  , ID:
 - Agnar Bjarki Garðarsson  , RU email:  , ID: 
 - Atli Ívar Sævarsson   , RU email:  , ID: 
 - Bjartur Freyr Guðjónsson   , RU email:  , ID: 
